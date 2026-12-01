@@ -176,7 +176,9 @@ class StabilityRunner:
         noise = torch.randn(baseline.shape, dtype=baseline.dtype, generator=generator)
         return self._maybe_distribution(baseline + noise * float(scale))
 
-    def probe_distributions(self, img_emb, txt_emb, *, noise_seed=None):
+    def run(
+        self, img_emb: torch.Tensor, txt_emb: torch.Tensor, *, noise_seed: int | None = None
+    ) -> Dict[str, Any]:
         baseline_fused  = self._infer(img_emb, txt_emb)
         no_text_fused   = self._infer(img_emb, self._neutral_text_emb(txt_emb))
         no_image_fused  = self._infer(self._neutral_image_emb(img_emb), txt_emb)
@@ -189,14 +191,6 @@ class StabilityRunner:
         noisy_by_scale: Dict[str, Dict[str, Any]] = {}
         for scale in self.perturbation_scales:
             noisy_by_scale[str(scale)] = self._noisy_distribution(baseline_fused, img_emb, txt_emb, scale, generator)
-        return baseline_fused, baseline, no_text, no_image, noisy_by_scale
-
-    def run(
-        self, img_emb: torch.Tensor, txt_emb: torch.Tensor, *, noise_seed: int | None = None
-    ) -> Dict[str, Any]:
-        baseline_fused, baseline, no_text, no_image, noisy_by_scale = self.probe_distributions(
-            img_emb, txt_emb, noise_seed=noise_seed,
-        )
 
         noisy_default = noisy_by_scale.get(
             str(self._default_noisy_scale), baseline

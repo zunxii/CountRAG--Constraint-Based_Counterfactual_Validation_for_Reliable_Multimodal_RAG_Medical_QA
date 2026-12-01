@@ -1,6 +1,5 @@
 """Run one isolated study with shared manifests, model settings and outputs."""
 
-import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -11,7 +10,7 @@ from configs.eval_contract import load_eval_contract
 from core.kb.image_loader import content_hash
 
 
-STAGES = ("prepare", "lora", "fusion", "kb", "kb-flat", "eval-dev", "masked-ranker", "selective-ranker", "gate-features", "crossfit", "train-gate", "eval", "eval-gate")
+STAGES = ("prepare", "lora", "fusion", "kb", "eval-dev", "masked-ranker", "selective-ranker", "gate-features", "crossfit", "train-gate", "eval", "eval-gate")
 DEFAULT_STAGES = {
     "clipsyntel": ("prepare", "lora", "fusion", "kb", "eval-dev"),
     "slake": ("prepare", "lora", "masked-ranker"),
@@ -31,9 +30,6 @@ def add_arguments(parser):
                         help="Default ends at development evaluation. Request eval for the test split.")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--split-seed", type=int, help="Hold split assignments fixed when changing the training seed")
-    parser.add_argument("--balance-image-groups", action="store_true",
-                        help="Prepare CLIPSyntel with per-category image group quotas")
-    parser.add_argument("--dry-run", action="store_true", help="Print commands for an already prepared study")
     parser.add_argument("--lora-epochs", type=int, default=15)
     parser.add_argument("--fusion-epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=16)
@@ -42,7 +38,7 @@ def add_arguments(parser):
 
 
 def prepare(args, root):
-    from scripts.utils.study_data import balanced_image_splits, grouped_splits, official_splits, read_dataset, write_splits
+    from scripts.utils.study_data import grouped_splits, official_splits, read_dataset, write_splits
 
     if root.exists():
         raise FileExistsError(f"{root} already exists. Omit prepare to continue a study.")
@@ -79,7 +75,6 @@ def prepare(args, root):
         eval_queries_csv=str(manifest_dir / "test.csv"),
         image_root=str(image_root.resolve()),
         kb_concept_dir=str(root / "kb"),
-        kb_flat_dir=str(root / "kb_flat"),
         kb_dir=str(root / "kb"),
         outputs_root=str(root),
         models={
@@ -98,21 +93,10 @@ def prepare(args, root):
     rows = read_dataset(args.dataset, metadata, image_root, args.duplicate_pairs)
     split_seed = args.seed if args.split_seed is None else args.split_seed
     contract["study"]["split_seed"] = split_seed
-    if args.balance_image_groups:
-        splits = balanced_image_splits(rows, split_seed)
-        contract["study"]["protocol"] = "category-stratified, image-group-disjoint train, development and test splits"
-        unique_instances = {}
-        for row in splits["train"]:
-            key = (row["image_hash"], row["category"], row["context"], row["description"])
-            unique_instances.setdefault(key, row)
-        paths["flat_kb_train_csv"] = str(manifest_dir / "flat_kb_train.csv")
-        manifests = {**splits, "flat_kb_train": list(unique_instances.values())}
-    else:
-        splits = official_splits(rows) if args.dataset == "slake" else grouped_splits(rows, split_seed)
-        manifests = splits
-    write_splits(manifest_dir, manifests)
+    splits = official_splits(rows) if args.dataset == "slake" else grouped_splits(rows, split_seed)
+    write_splits(manifest_dir, splits)
     contract["study"]["manifests_sha256"] = {
-        name: content_hash(manifest_dir / f"{name}.csv") for name in manifests
+        name: content_hash(manifest_dir / f"{name}.csv") for name in splits
     }
     (root / "contract.yaml").write_text(yaml.safe_dump(contract, sort_keys=False))
     for name, subset in splits.items():
@@ -126,10 +110,6 @@ def run(args):
     stages = args.stages or DEFAULT_STAGES[args.dataset]
     if len(set(stages)) != len(stages) or list(stages) != sorted(stages, key=STAGES.index):
         raise ValueError(f"Run each requested stage once in this order: {', '.join(STAGES)}")
-    if args.balance_image_groups and (args.dataset != "clipsyntel" or "prepare" not in stages):
-        raise ValueError("Image-group balancing is a CLIPSyntel preparation option")
-    if args.dry_run and "prepare" in stages:
-        raise ValueError("Prepare the manifests first, then use --dry-run to list later commands")
     if args.reuse_models_from and {"lora", "fusion"}.intersection(stages):
         raise ValueError("Omit lora and fusion when reusing source models")
     if "prepare" in stages:
@@ -165,48 +145,29 @@ def run(args):
     if args.eval_limit is not None:
         eval_args += ["--limit", args.eval_limit]
 
-    def execute(module, options):
-        command = [sys.executable, "-m", module, *map(str, options)]
-        if args.dry_run:
-            print(shlex.join(command), flush=True)
-        else:
-            subprocess.run(command, check=True)
-
     def launch(module, output, options, requires=()):
-        if args.dry_run:
-            execute(module, options)
-            return
         if output.exists():
             raise FileExistsError(f"{output} already exists. Choose fresh output or skip its stage.")
         for path in requires:
             if not path.is_file():
                 raise FileNotFoundError(f"Required input is missing: {path}")
-        execute(module, options)
+        subprocess.run([sys.executable, "-m", module, *map(str, options)], check=True)
 
     for stage in stages:
         if stage == "lora":
             launch("scripts.training.train_lora", lora, [
                 *training, "--epochs", args.lora_epochs, "--output-dir", lora,
                 "--plots-dir", root / "training_plots" / "lora",
-                *(["--min-clinical-length", 1] if args.dataset == "slake" else []),
             ])
         elif stage == "fusion":
             launch("scripts.training.train_fusion", fusion.parent, [
                 *training, "--epochs", args.fusion_epochs, "--output-path", fusion,
                 "--lora-dir", lora, "--plots-dir", root / "training_plots" / "fusion",
             ], requires=(lora / "adapter_model.safetensors",))
-        elif stage in {"kb", "kb-flat"}:
-            mode = "concept" if stage == "kb" else "flat"
-            output = kb if mode == "concept" else root / "kb_flat"
-            manifest = paths["train_split_csv"]
-            if mode == "flat" and "flat_kb_train_csv" in paths:
-                manifest = paths["flat_kb_train_csv"]
-                if content_hash(manifest) != contract["study"]["manifests_sha256"]["flat_kb_train"]:
-                    raise ValueError("The flat KB training manifest changed. Prepare a fresh study.")
-            launch("scripts.kb.build_kb", output, [
-                "--train-csv", manifest, "--image-root", paths["image_root"], "--device", device,
-                "--output-dir", output, "--lora-dir", lora, "--fusion-file", fusion, "--mode", mode,
-                *(["--group-by-category", "--aggregation", "mean"] if mode == "concept" else []),
+        elif stage == "kb":
+            launch("scripts.kb.build_kb", kb, [
+                *train, "--output-dir", kb, "--lora-dir", lora,
+                "--fusion-file", fusion, "--group-by-category",
             ], requires=(lora / "adapter_model.safetensors", fusion))
         elif stage in {"masked-ranker", "selective-ranker"}:
             output = masked if stage == "masked-ranker" else root / "models" / "selective_ranker.pt"
@@ -221,12 +182,12 @@ def run(args):
                 *gate_eval_args, "--split", "dev", "--output-dir", gate_inputs,
             ], requires=(gate_retriever_file,))
         elif stage == "crossfit":
-            execute("scripts.pipeline.crossfit", [
-                "--contract", contract_path, "--output", crossfit_root,
-                "--device", device, "--batch-size", args.batch_size,
-                "--lora-epochs", args.lora_epochs, "--fusion-epochs", args.fusion_epochs,
-                *(["--masked-retriever"] if args.masked_retriever else []),
-            ])
+            subprocess.run([sys.executable, "-m", "scripts.pipeline.crossfit",
+                            "--contract", str(contract_path), "--output", str(crossfit_root),
+                            "--device", device, "--batch-size", str(args.batch_size),
+                            "--lora-epochs", str(args.lora_epochs), "--fusion-epochs", str(args.fusion_epochs),
+                            *(["--masked-retriever"] if args.masked_retriever else [])],
+                           check=True)
         elif stage == "train-gate":
             launch("scripts.training.train_reliability", gate_file, [
                 "--contract", contract_path, "--crossfit", crossfit_root,
