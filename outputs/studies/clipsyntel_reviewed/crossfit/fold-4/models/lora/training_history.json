@@ -1,0 +1,68 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 2.2558543197179244,
+    "val_loss": 2.2174595753351847,
+    "train_contrastive": 2.187738855006331,
+    "val_contrastive": 2.1666020790735883,
+    "train_cycle": 0.00655337917555313,
+    "val_cycle": 0.0037074908924599487,
+    "train_alignment": 1.3360960230988972,
+    "val_alignment": 1.002319880326589
+  },
+  {
+    "epoch": 2,
+    "train_loss": 1.8529299133915011,
+    "val_loss": 2.1176191488901774,
+    "train_contrastive": 1.8144998004881001,
+    "val_contrastive": 2.080218029022217,
+    "train_cycle": 0.0049190203150166045,
+    "val_cycle": 0.0040668878238648174,
+    "train_alignment": 0.74892623444735,
+    "val_alignment": 0.7317545215288798
+  },
+  {
+    "epoch": 3,
+    "train_loss": 1.6262460947036743,
+    "val_loss": 2.087819536526998,
+    "train_contrastive": 1.5955569360215784,
+    "val_contrastive": 2.054510982831319,
+    "train_cycle": 0.005572594088596939,
+    "val_cycle": 0.004758707069170972,
+    "train_alignment": 0.5914925516156827,
+    "val_alignment": 0.6471361935138702
+  },
+  {
+    "epoch": 4,
+    "train_loss": 1.4984737978143208,
+    "val_loss": 2.08792667388916,
+    "train_contrastive": 1.4706797680612338,
+    "val_contrastive": 2.056644090016683,
+    "train_cycle": 0.005904005848313287,
+    "val_cycle": 0.005129202587219576,
+    "train_alignment": 0.5322647673093667,
+    "val_alignment": 0.6051349639892578
+  },
+  {
+    "epoch": 5,
+    "train_loss": 1.3822818853087344,
+    "val_loss": 2.0945031722386678,
+    "train_contrastive": 1.3566113488148834,
+    "val_contrastive": 2.0651235898335774,
+    "train_cycle": 0.00604517924228399,
+    "val_cycle": 0.005573741688082615,
+    "train_alignment": 0.4892300900261281,
+    "val_alignment": 0.5652964075406393
+  },
+  {
+    "epoch": 6,
+    "train_loss": 1.3000797588946456,
+    "val_loss": 2.100208274523417,
+    "train_contrastive": 1.2753884519560863,
+    "val_contrastive": 2.0718186934789022,
+    "train_cycle": 0.006262677861772225,
+    "val_cycle": 0.005739905553249021,
+    "train_alignment": 0.46877553503392105,
+    "val_alignment": 0.5448324233293533
+  }
+]
