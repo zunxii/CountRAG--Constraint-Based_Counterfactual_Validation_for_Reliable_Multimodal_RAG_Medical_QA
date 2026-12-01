@@ -1,0 +1,13 @@
+{
+  "contract_sha256": "0f21ad18efd659b828ef6a55b4a9ca6a2e2a212895326db2f476c56c57d9ef61",
+  "lora_epochs": 15,
+  "fusion_epochs": 10,
+  "batch_size": 16,
+  "predictions_sha256": {
+    "fold-0/evaluation/test/predictions.jsonl": "cb268343f342cd884be5ae9d71174f9afbb0d8f3304f3defb5342970bee8a954",
+    "fold-1/evaluation/test/predictions.jsonl": "822ae728bae9d256e4ae631aef9ebb35665df57559b99adbfdd7982589a580ea",
+    "fold-2/evaluation/test/predictions.jsonl": "40c7a8ab61498b609b536f9224bf959c924b5056b375f033214eb72064d8795e",
+    "fold-3/evaluation/test/predictions.jsonl": "ad2d3576f4651e78c567605deb1627a3842264e43e8e6788792fcf992eac1258",
+    "fold-4/evaluation/test/predictions.jsonl": "870e0451f0622cd50e7edc222312bb01def34468aa100124cf3ece0c902f4f2b"
+  }
+}
