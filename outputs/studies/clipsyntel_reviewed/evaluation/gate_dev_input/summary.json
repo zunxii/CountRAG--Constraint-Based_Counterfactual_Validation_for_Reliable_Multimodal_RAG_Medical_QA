@@ -1,0 +1,629 @@
+{
+  "protocol": "group-disjoint train, development and test splits",
+  "smoke_test": false,
+  "device": "cuda",
+  "contract": {
+    "path": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/contract.yaml",
+    "sha256": "0f21ad18efd659b828ef6a55b4a9ca6a2e2a212895326db2f476c56c57d9ef61"
+  },
+  "out_of_vocabulary_queries": 0,
+  "test_manifest": {
+    "path": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/manifests/dev.csv",
+    "sha256": "0421d0c1e7acf317057b6ea54ce80b9a34f4dee8d4fde9caf1bc276286bb2388"
+  },
+  "knowledge_base": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/kb",
+  "knowledge_base_unique_image_support": {
+    "swollen tonsils": 12,
+    "neck swelling": 15,
+    "lip swelling": 17,
+    "mouth ulcers": 13,
+    "swollen eye": 10,
+    "skin rash": 48,
+    "skin irritation": 10,
+    "skin growth": 16,
+    "skin dryness": 5,
+    "foot swelling": 15,
+    "knee swelling": 13,
+    "itichy eyelid": 6,
+    "hand lump": 9,
+    "eye redness": 10,
+    "edema": 9,
+    "dry scalp": 6,
+    "cyanosis": 5,
+    "eye inflamation": 7
+  },
+  "artifact_sha256": {
+    "lora_adapter": "11ad40c10719321d32bbbb11dbe49462458ef3cb66f45b3c1a66b0d8c0aae988",
+    "lora_config": "93e99dc619c1eb8ec9174ea1e51c1da211e6b088e6f3d19971dcea343365ae72",
+    "fusion_checkpoint": "60d509fa4535e543fa4d9bd7e7708adc459a8a51f49ef792b1d5952c07d6bfbb",
+    "metadata.json": "8ddf5283aabccb90eb9b90506c049c05d9e3eb3a2cff68bc14b2a0eedc2998c7",
+    "concept_index.faiss": "104247980640481485b03eeb40dac3b8ba767c59b18cf56252aa414618d1707d",
+    "image_index.faiss": "969a8b633d92a15d835b3879386a425e3a1875f33979f38f1b26bae8e89efba1",
+    "text_index.faiss": "e4a9472245a3ee2010063e973929a069e492aebfa700e4ba65527332ba099dd1",
+    "image_embeddings.npy": "21ed388ca97cfab50a21fbb61c06773b55750d39836ac30ab7c6177dcb537852",
+    "text_embeddings.npy": "a96433a1cfd24b10524dc538c6f8f9893ad09316874bb23167fdbe7abd8277a2"
+  },
+  "exact_image_overlap": {
+    "groups": 0,
+    "training_manifest_queries": 0,
+    "evaluated_queries": 0
+  },
+  "subsets": {
+    "dev": {
+      "queries": 505,
+      "image_groups": 65,
+      "reference_category_counts": {
+        "swollen tonsils": 34,
+        "swollen eye": 27,
+        "skin rash": 126,
+        "skin irritation": 15,
+        "skin growth": 16,
+        "neck swelling": 55,
+        "mouth ulcers": 39,
+        "lip swelling": 37,
+        "knee swelling": 23,
+        "itichy eyelid": 3,
+        "hand lump": 32,
+        "foot swelling": 33,
+        "eye redness": 18,
+        "dry scalp": 8,
+        "cyanosis": 3,
+        "skin dryness": 7,
+        "edema": 25,
+        "eye inflamation": 4
+      },
+      "retrieval": {
+        "adaptive_fusion": {
+          "recall_at_1": 0.8495049504950495,
+          "recall_at_5": 0.9920792079207921,
+          "mean_reciprocal_rank": 0.9130905233380481,
+          "correct_top_1": 429,
+          "group_weighted_recall_at_1": 0.7881172376386113,
+          "class_macro_recall_at_1": 0.7313801422502405,
+          "per_category": {
+            "cyanosis": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "dry scalp": {
+              "queries": 8,
+              "recall_at_1": 1.0
+            },
+            "edema": {
+              "queries": 25,
+              "recall_at_1": 0.64
+            },
+            "eye inflamation": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "eye redness": {
+              "queries": 18,
+              "recall_at_1": 0.5
+            },
+            "foot swelling": {
+              "queries": 33,
+              "recall_at_1": 0.9696969696969697
+            },
+            "hand lump": {
+              "queries": 32,
+              "recall_at_1": 0.90625
+            },
+            "itichy eyelid": {
+              "queries": 3,
+              "recall_at_1": 0.3333333333333333
+            },
+            "knee swelling": {
+              "queries": 23,
+              "recall_at_1": 1.0
+            },
+            "lip swelling": {
+              "queries": 37,
+              "recall_at_1": 0.8918918918918919
+            },
+            "mouth ulcers": {
+              "queries": 39,
+              "recall_at_1": 0.9743589743589743
+            },
+            "neck swelling": {
+              "queries": 55,
+              "recall_at_1": 1.0
+            },
+            "skin dryness": {
+              "queries": 7,
+              "recall_at_1": 0.42857142857142855
+            },
+            "skin growth": {
+              "queries": 16,
+              "recall_at_1": 0.6875
+            },
+            "skin irritation": {
+              "queries": 15,
+              "recall_at_1": 0.4
+            },
+            "skin rash": {
+              "queries": 126,
+              "recall_at_1": 0.8253968253968254
+            },
+            "swollen eye": {
+              "queries": 27,
+              "recall_at_1": 1.0
+            },
+            "swollen tonsils": {
+              "queries": 34,
+              "recall_at_1": 0.9411764705882353
+            }
+          }
+        },
+        "image_only": {
+          "recall_at_1": 0.7762376237623763,
+          "recall_at_5": 0.9920792079207921,
+          "mean_reciprocal_rank": 0.8652876001885904,
+          "correct_top_1": 392,
+          "group_weighted_recall_at_1": 0.7301587301587301,
+          "class_macro_recall_at_1": 0.5978850939448767,
+          "per_category": {
+            "cyanosis": {
+              "queries": 3,
+              "recall_at_1": 0.3333333333333333
+            },
+            "dry scalp": {
+              "queries": 8,
+              "recall_at_1": 1.0
+            },
+            "edema": {
+              "queries": 25,
+              "recall_at_1": 0.0
+            },
+            "eye inflamation": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "eye redness": {
+              "queries": 18,
+              "recall_at_1": 0.5
+            },
+            "foot swelling": {
+              "queries": 33,
+              "recall_at_1": 1.0
+            },
+            "hand lump": {
+              "queries": 32,
+              "recall_at_1": 0.46875
+            },
+            "itichy eyelid": {
+              "queries": 3,
+              "recall_at_1": 0.3333333333333333
+            },
+            "knee swelling": {
+              "queries": 23,
+              "recall_at_1": 0.8695652173913043
+            },
+            "lip swelling": {
+              "queries": 37,
+              "recall_at_1": 0.3783783783783784
+            },
+            "mouth ulcers": {
+              "queries": 39,
+              "recall_at_1": 1.0
+            },
+            "neck swelling": {
+              "queries": 55,
+              "recall_at_1": 1.0
+            },
+            "skin dryness": {
+              "queries": 7,
+              "recall_at_1": 0.42857142857142855
+            },
+            "skin growth": {
+              "queries": 16,
+              "recall_at_1": 0.25
+            },
+            "skin irritation": {
+              "queries": 15,
+              "recall_at_1": 0.2
+            },
+            "skin rash": {
+              "queries": 126,
+              "recall_at_1": 1.0
+            },
+            "swollen eye": {
+              "queries": 27,
+              "recall_at_1": 1.0
+            },
+            "swollen tonsils": {
+              "queries": 34,
+              "recall_at_1": 1.0
+            }
+          }
+        },
+        "text_only": {
+          "recall_at_1": 0.7029702970297029,
+          "recall_at_5": 0.9405940594059405,
+          "mean_reciprocal_rank": 0.8059278122382374,
+          "correct_top_1": 355,
+          "group_weighted_recall_at_1": 0.6441501741401267,
+          "class_macro_recall_at_1": 0.5880544620854369,
+          "per_category": {
+            "cyanosis": {
+              "queries": 3,
+              "recall_at_1": 0.3333333333333333
+            },
+            "dry scalp": {
+              "queries": 8,
+              "recall_at_1": 0.875
+            },
+            "edema": {
+              "queries": 25,
+              "recall_at_1": 0.52
+            },
+            "eye inflamation": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "eye redness": {
+              "queries": 18,
+              "recall_at_1": 0.7222222222222222
+            },
+            "foot swelling": {
+              "queries": 33,
+              "recall_at_1": 0.8484848484848485
+            },
+            "hand lump": {
+              "queries": 32,
+              "recall_at_1": 0.75
+            },
+            "itichy eyelid": {
+              "queries": 3,
+              "recall_at_1": 1.0
+            },
+            "knee swelling": {
+              "queries": 23,
+              "recall_at_1": 0.5652173913043478
+            },
+            "lip swelling": {
+              "queries": 37,
+              "recall_at_1": 0.8108108108108109
+            },
+            "mouth ulcers": {
+              "queries": 39,
+              "recall_at_1": 0.8205128205128205
+            },
+            "neck swelling": {
+              "queries": 55,
+              "recall_at_1": 0.9636363636363636
+            },
+            "skin dryness": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "skin growth": {
+              "queries": 16,
+              "recall_at_1": 0.125
+            },
+            "skin irritation": {
+              "queries": 15,
+              "recall_at_1": 0.06666666666666667
+            },
+            "skin rash": {
+              "queries": 126,
+              "recall_at_1": 0.7222222222222222
+            },
+            "swollen eye": {
+              "queries": 27,
+              "recall_at_1": 0.8148148148148148
+            },
+            "swollen tonsils": {
+              "queries": 34,
+              "recall_at_1": 0.6470588235294118
+            }
+          }
+        },
+        "mean_modal_scores": {
+          "recall_at_1": 0.8594059405940594,
+          "recall_at_5": 0.9920792079207921,
+          "mean_reciprocal_rank": 0.9178429985855728,
+          "correct_top_1": 434,
+          "group_weighted_recall_at_1": 0.8064538304990138,
+          "class_macro_recall_at_1": 0.7232922743870457,
+          "per_category": {
+            "cyanosis": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "dry scalp": {
+              "queries": 8,
+              "recall_at_1": 1.0
+            },
+            "edema": {
+              "queries": 25,
+              "recall_at_1": 0.32
+            },
+            "eye inflamation": {
+              "queries": 4,
+              "recall_at_1": 0.5
+            },
+            "eye redness": {
+              "queries": 18,
+              "recall_at_1": 0.5
+            },
+            "foot swelling": {
+              "queries": 33,
+              "recall_at_1": 0.9696969696969697
+            },
+            "hand lump": {
+              "queries": 32,
+              "recall_at_1": 0.875
+            },
+            "itichy eyelid": {
+              "queries": 3,
+              "recall_at_1": 0.3333333333333333
+            },
+            "knee swelling": {
+              "queries": 23,
+              "recall_at_1": 1.0
+            },
+            "lip swelling": {
+              "queries": 37,
+              "recall_at_1": 0.8918918918918919
+            },
+            "mouth ulcers": {
+              "queries": 39,
+              "recall_at_1": 0.9743589743589743
+            },
+            "neck swelling": {
+              "queries": 55,
+              "recall_at_1": 1.0
+            },
+            "skin dryness": {
+              "queries": 7,
+              "recall_at_1": 0.42857142857142855
+            },
+            "skin growth": {
+              "queries": 16,
+              "recall_at_1": 0.25
+            },
+            "skin irritation": {
+              "queries": 15,
+              "recall_at_1": 0.4
+            },
+            "skin rash": {
+              "queries": 126,
+              "recall_at_1": 0.9761904761904762
+            },
+            "swollen eye": {
+              "queries": 27,
+              "recall_at_1": 0.9629629629629629
+            },
+            "swollen tonsils": {
+              "queries": 34,
+              "recall_at_1": 0.9705882352941176
+            }
+          }
+        }
+      },
+      "rule_gate": {
+        "coverage": 0.6514851485148515,
+        "accepted_risk": 0.1276595744680851,
+        "accepted_wrong": 42,
+        "accepted_correct": 287,
+        "abstained_wrong": 34,
+        "abstained_correct": 142
+      },
+      "rule_gate_trigger_ablations": {
+        "low_aggregate": {
+          "coverage": 0.6514851485148515,
+          "accepted_risk": 0.1276595744680851,
+          "accepted_wrong": 42,
+          "accepted_correct": 287,
+          "abstained_wrong": 34,
+          "abstained_correct": 142
+        },
+        "multiple_axis_violations": {
+          "coverage": 0.6534653465346535,
+          "accepted_risk": 0.1303030303030303,
+          "accepted_wrong": 43,
+          "accepted_correct": 287,
+          "abstained_wrong": 33,
+          "abstained_correct": 142
+        },
+        "high_perturbation_sensitivity": {
+          "coverage": 0.9267326732673268,
+          "accepted_risk": 0.13034188034188035,
+          "accepted_wrong": 61,
+          "accepted_correct": 407,
+          "abstained_wrong": 15,
+          "abstained_correct": 22
+        },
+        "moderate_sensitivity_with_axis_violation": {
+          "coverage": 0.7128712871287128,
+          "accepted_risk": 0.14166666666666666,
+          "accepted_wrong": 51,
+          "accepted_correct": 309,
+          "abstained_wrong": 25,
+          "abstained_correct": 120
+        }
+      },
+      "confidence_baselines": {
+        "max_probability": {
+          "area_under_risk_coverage": 0.03781185540488826,
+          "risk_at_rule_gate_coverage": 0.03951367781155015,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.06930693069306931,
+            "0.9": 0.1013215859030837,
+            "0.95": 0.125
+          },
+          "error_detection_average_precision": 0.5275542920862979,
+          "error_detection_auroc": 0.8592197276407803
+        },
+        "probability_margin": {
+          "area_under_risk_coverage": 0.03776976719230418,
+          "risk_at_rule_gate_coverage": 0.0425531914893617,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.07178217821782178,
+            "0.9": 0.0947136563876652,
+            "0.95": 0.12083333333333333
+          },
+          "error_detection_average_precision": 0.5694713219768762,
+          "error_detection_auroc": 0.8596184517237149
+        },
+        "negative_entropy": {
+          "area_under_risk_coverage": 0.03880696543627649,
+          "risk_at_rule_gate_coverage": 0.04559270516717325,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.06188118811881188,
+            "0.9": 0.1013215859030837,
+            "0.95": 0.125
+          },
+          "error_detection_average_precision": 0.4995432158730345,
+          "error_detection_auroc": 0.853882959146117
+        },
+        "negative_max_perturbation_js": {
+          "area_under_risk_coverage": 0.19840204161120123,
+          "risk_at_rule_gate_coverage": 0.15501519756838905,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.14356435643564355,
+            "0.9": 0.14977973568281938,
+            "0.95": 0.15625
+          },
+          "error_detection_average_precision": 0.1411842440508287,
+          "error_detection_auroc": 0.43399582873267084
+        },
+        "constraint_aggregate": {
+          "area_under_risk_coverage": 0.03675867616513188,
+          "risk_at_rule_gate_coverage": 0.03951367781155015,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.0594059405940594,
+            "0.9": 0.09911894273127753,
+            "0.95": 0.12291666666666666
+          },
+          "error_detection_average_precision": 0.5810884003493271,
+          "error_detection_auroc": 0.8665194454668139
+        },
+        "random_rejection": {
+          "area_under_risk_coverage": 0.15049504950494993,
+          "risk_at_rule_gate_coverage": 0.15049504950494935,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.15049504950494894,
+            "0.9": 0.15049504950494919,
+            "0.95": 0.15049504950494944
+          },
+          "error_detection_average_precision": 0.1504950495049505,
+          "error_detection_auroc": 0.5
+        }
+      },
+      "perturbations": {
+        "gaussian_0.01": {
+          "mean_js_nats": 0.0003278684352248057,
+          "top_category_change_rate": 0.007920792079207921,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 2,
+          "wrong_to_different_wrong": 2
+        },
+        "gaussian_0.05": {
+          "mean_js_nats": 0.019784986469498635,
+          "top_category_change_rate": 0.09306930693069307,
+          "correct_to_wrong": 25,
+          "wrong_to_correct": 8,
+          "wrong_to_different_wrong": 14
+        },
+        "gaussian_0.1": {
+          "mean_js_nats": 0.09334966350202452,
+          "top_category_change_rate": 0.13465346534653466,
+          "correct_to_wrong": 39,
+          "wrong_to_correct": 10,
+          "wrong_to_different_wrong": 19
+        },
+        "image_only": {
+          "mean_js_nats": 0.07510365938074046,
+          "top_category_change_rate": 0.22574257425742575,
+          "correct_to_wrong": 67,
+          "wrong_to_correct": 30,
+          "wrong_to_different_wrong": 17
+        },
+        "replace_image_with_text_prototype_mean": {
+          "mean_js_nats": 0.1565717049815603,
+          "top_category_change_rate": 0.33663366336633666,
+          "correct_to_wrong": 124,
+          "wrong_to_correct": 11,
+          "wrong_to_different_wrong": 35
+        },
+        "replace_text_with_image_prototype_mean": {
+          "mean_js_nats": 0.17917271075003807,
+          "top_category_change_rate": 0.502970297029703,
+          "correct_to_wrong": 212,
+          "wrong_to_correct": 21,
+          "wrong_to_different_wrong": 21
+        },
+        "text_only": {
+          "mean_js_nats": 0.09188521342385231,
+          "top_category_change_rate": 0.24158415841584158,
+          "correct_to_wrong": 82,
+          "wrong_to_correct": 8,
+          "wrong_to_different_wrong": 32
+        },
+        "zero_image": {
+          "mean_js_nats": 0.07955070598834614,
+          "top_category_change_rate": 0.22772277227722773,
+          "correct_to_wrong": 79,
+          "wrong_to_correct": 10,
+          "wrong_to_different_wrong": 26
+        },
+        "zero_text": {
+          "mean_js_nats": 0.06435589326790904,
+          "top_category_change_rate": 0.18613861386138614,
+          "correct_to_wrong": 44,
+          "wrong_to_correct": 34,
+          "wrong_to_different_wrong": 16
+        }
+      },
+      "paired_group_bootstrap_95_ci": {
+        "replicates": 1000,
+        "adaptive_minus_image_recall_at_1": [
+          -0.05358349420849424,
+          0.25130398181426516
+        ],
+        "rule_gate_minus_baseline_risk_at_matched_coverage": {
+          "max_probability": [
+            0.024489795918367356,
+            0.14428385561875023
+          ],
+          "probability_margin": [
+            0.0244623463420456,
+            0.1478920639219935
+          ],
+          "negative_entropy": [
+            0.022883799830364728,
+            0.13955612701252235
+          ],
+          "negative_max_perturbation_js": [
+            -0.04562122519413285,
+            0.01762114537444931
+          ],
+          "constraint_aggregate": [
+            0.018171717171717172,
+            0.14239593188268684
+          ],
+          "random_rejection": [
+            -0.06871585612979417,
+            0.009915328656980603
+          ]
+        }
+      },
+      "evaluation_groups": 63
+    }
+  },
+  "study": {
+    "dataset": "clipsyntel",
+    "protocol": "group-disjoint train, development and test splits",
+    "source_model_contract": null,
+    "reviewed_duplicate_pairs_sha256": "2e3095aa187421e5a3281617b7f42e9b67457fae5151b288aa9ed12788ea65ef",
+    "near_duplicate_detection": true,
+    "manifests_sha256": {
+      "train": "c23efb6595b44e01c72a2544e833b8770f6f47c458bcd0e8d196826abcbb9027",
+      "dev": "0421d0c1e7acf317057b6ea54ce80b9a34f4dee8d4fde9caf1bc276286bb2388",
+      "test": "954d6eabaf79279b93c3d96b74b46cc763aa320f3a96b0d579bc33c4414c61b5"
+    }
+  },
+  "evaluated_split": "dev"
+}

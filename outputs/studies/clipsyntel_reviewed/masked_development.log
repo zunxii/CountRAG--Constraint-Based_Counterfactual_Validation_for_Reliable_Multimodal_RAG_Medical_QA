@@ -1,0 +1,104 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+✓ Loaded 1461 evaluation queries from /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/manifests/train.csv
+✓ Loaded 505 evaluation queries from /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/manifests/dev.csv
+Encoded 16/297 images
+Encoded 160/297 images
+Encoded 297/297 images
+Encoded 16/1966 questions
+Encoded 160/1966 questions
+Encoded 320/1966 questions
+Encoded 480/1966 questions
+Encoded 640/1966 questions
+Encoded 800/1966 questions
+Encoded 960/1966 questions
+Encoded 1120/1966 questions
+Encoded 1280/1966 questions
+Encoded 1440/1966 questions
+Encoded 1600/1966 questions
+Encoded 1760/1966 questions
+Encoded 1920/1966 questions
+Encoded 1966/1966 questions
+Epoch 1: development loss=0.8011, top1=0.8337
+Epoch 2: development loss=0.7765, top1=0.8277
+Epoch 3: development loss=0.8230, top1=0.8257
+Epoch 4: development loss=0.8252, top1=0.8158
+Epoch 5: development loss=0.9176, top1=0.7762
+Epoch 6: development loss=0.9477, top1=0.7743
+Epoch 7: development loss=0.9313, top1=0.7644
+Epoch 8: development loss=0.9984, top1=0.7683
+Epoch 9: development loss=1.0202, top1=0.7881
+Epoch 10: development loss=1.0165, top1=0.7842
+Epoch 11: development loss=1.0180, top1=0.7743
+Epoch 12: development loss=1.0258, top1=0.7960
+Epoch 13: development loss=1.0299, top1=0.8079
+Epoch 14: development loss=1.0182, top1=0.7842
+Epoch 15: development loss=1.0569, top1=0.8257
+Epoch 16: development loss=1.0291, top1=0.7881
+Epoch 17: development loss=1.0336, top1=0.8099
+Epoch 18: development loss=1.0201, top1=0.7842
+Epoch 19: development loss=1.0859, top1=0.8000
+Epoch 20: development loss=1.0589, top1=0.8040
+Saved masked retriever to /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/models/masked_ranker.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+✓ Loaded 1461 evaluation queries from /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/manifests/train.csv
+✓ Loaded 505 evaluation queries from /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/manifests/dev.csv
+Encoded 16/297 images
+Encoded 160/297 images
+Encoded 297/297 images
+Encoded 16/1966 questions
+Encoded 160/1966 questions
+Encoded 320/1966 questions
+Encoded 480/1966 questions
+Encoded 640/1966 questions
+Encoded 800/1966 questions
+Encoded 960/1966 questions
+Encoded 1120/1966 questions
+Encoded 1280/1966 questions
+Encoded 1440/1966 questions
+Encoded 1600/1966 questions
+Encoded 1760/1966 questions
+Encoded 1920/1966 questions
+Encoded 1966/1966 questions
+Epoch 1: development loss=0.8311, top1=0.8119
+Epoch 2: development loss=0.7368, top1=0.8356
+Epoch 3: development loss=0.8169, top1=0.7960
+Epoch 4: development loss=0.9217, top1=0.7723
+Epoch 5: development loss=0.9501, top1=0.7743
+Epoch 6: development loss=0.9220, top1=0.7663
+Epoch 7: development loss=0.9199, top1=0.7822
+Epoch 8: development loss=0.9992, top1=0.7683
+Epoch 9: development loss=1.0241, top1=0.7723
+Epoch 10: development loss=1.0460, top1=0.7644
+Epoch 11: development loss=1.0329, top1=0.7743
+Epoch 12: development loss=1.0307, top1=0.7683
+Epoch 13: development loss=1.0829, top1=0.7703
+Epoch 14: development loss=1.0776, top1=0.7723
+Epoch 15: development loss=1.0473, top1=0.7366
+Epoch 16: development loss=1.0925, top1=0.7604
+Epoch 17: development loss=1.0924, top1=0.7584
+Epoch 18: development loss=1.1000, top1=0.7307
+Epoch 19: development loss=1.1039, top1=0.7307
+Epoch 20: development loss=1.1131, top1=0.7842
+Saved masked retriever to /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/models/selective_ranker.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+✓ Loaded 1461 evaluation queries from /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/manifests/train.csv
+✓ Loaded 505 evaluation queries from /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/manifests/dev.csv
+Encoded 16/282 images
+Encoded 160/282 images
+Encoded 282/282 images
+Encoded 16/722 questions
+Encoded 160/722 questions
+Encoded 320/722 questions
+Encoded 480/722 questions
+Encoded 640/722 questions
+Encoded 722/722 questions
+Encoded 16/65 image_blur
+Encoded 65/65 image_blur
+Encoded 16/65 image_compression
+Encoded 65/65 image_compression
+Encoded 16/505 truncated text
+Encoded 160/505 truncated text
+Encoded 320/505 truncated text
+Encoded 480/505 truncated text
+Encoded 505/505 truncated text
+Saved 505 predictions, calibration, and summary in /home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel_reviewed/evaluation/gate_dev_input_masked

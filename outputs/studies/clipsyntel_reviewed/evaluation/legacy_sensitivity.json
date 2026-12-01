@@ -1,0 +1,131 @@
+{
+  "split": "development",
+  "sweep": {
+    "published": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "uniform_weights": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:evidence_concentration:0.75": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:evidence_concentration:1.25": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:modality_consistency:0.75": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:modality_consistency:1.25": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:decision_boundary_proximity:0.75": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:decision_boundary_proximity:1.25": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:evidence_diversity:0.75": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:evidence_diversity:1.25": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:ood_validity:0.75": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "weight:ood_validity:1.25": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "margin:0.75": {
+      "group_weighted_coverage": 0.6117910338014466,
+      "group_weighted_accepted_error": 0.16498143865330586,
+      "group_weighted_risk_at_70": 0.18020562988554512,
+      "wrong_accepted": 43,
+      "correct_rejected": 142
+    },
+    "margin:1.25": {
+      "group_weighted_coverage": 0.6049127269231397,
+      "group_weighted_accepted_error": 0.1581106750840491,
+      "group_weighted_risk_at_70": 0.17659860165940983,
+      "wrong_accepted": 42,
+      "correct_rejected": 143
+    },
+    "remove:low_aggregate": {
+      "group_weighted_coverage": 0.6065000285104413,
+      "group_weighted_accepted_error": 0.15769687572092853,
+      "group_weighted_risk_at_70": 0.1760899750968451,
+      "wrong_accepted": 42,
+      "correct_rejected": 142
+    },
+    "remove:multiple_axis_violations": {
+      "group_weighted_coverage": 0.6077210297314426,
+      "group_weighted_accepted_error": 0.15938918698363463,
+      "group_weighted_risk_at_70": 0.17702988749348478,
+      "wrong_accepted": 43,
+      "correct_rejected": 142
+    },
+    "remove:high_perturbation_sensitivity": {
+      "group_weighted_coverage": 0.9101847182799564,
+      "group_weighted_accepted_error": 0.15770183520137776,
+      "group_weighted_risk_at_70": 0.1577018352013778,
+      "wrong_accepted": 61,
+      "correct_rejected": 22
+    },
+    "remove:moderate_sensitivity_with_axis_violation": {
+      "group_weighted_coverage": 0.6652328829575815,
+      "group_weighted_accepted_error": 0.19978822104125063,
+      "group_weighted_risk_at_70": 0.20158261273388478,
+      "wrong_accepted": 51,
+      "correct_rejected": 120
+    }
+  }
+}
