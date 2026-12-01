@@ -1,0 +1,37 @@
+{
+  "centroid": [
+    8.591946601867676,
+    7.9183855056762695,
+    8.558345794677734,
+    6.862995147705078,
+    6.9974260330200195,
+    7.8107075691223145,
+    8.697529792785645,
+    6.902036666870117,
+    7.749075412750244,
+    6.795319557189941,
+    6.942135334014893,
+    8.61548137664795,
+    8.911786079406738,
+    9.648345947265625,
+    10.606305122375488,
+    10.546182632446289,
+    7.328839302062988,
+    6.593328475952148
+  ],
+  "distance_p95": 18.503214836120605,
+  "distance_quantiles": {
+    "90": 17.23653793334961,
+    "95": 18.503214836120605,
+    "99": 19.06781139373779
+  },
+  "num_training_queries": 131,
+  "num_training_image_groups": 131,
+  "selection": "one seeded training question per independent group, excluding image overlaps",
+  "train_manifest_sha256": "77024eeadec749803f13b3884a13efdd127879ed174bc1812bd9cad8493dd673",
+  "artifacts": {
+    "masked_retriever": "76f7cf52aad3b89f56c418f5c83a9028dc162e19583d4dbdd6691cf13fd1f05e",
+    "lora_adapter": "cae27220b37c614373f490b5411b48fbdf234073cfefc116f71f6ef29c3ce229",
+    "lora_config": "1ea3fe9cba1168e94bd55dc91ae2933fb4860683ad735ef448eab57437402f58"
+  }
+}

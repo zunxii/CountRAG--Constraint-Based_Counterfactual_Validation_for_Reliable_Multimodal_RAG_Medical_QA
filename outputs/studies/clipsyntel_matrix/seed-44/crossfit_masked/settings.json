@@ -1,0 +1,7 @@
+{
+  "contract_sha256": "595f202050f511205ef771f38a2e0c038ca0625c9476aa5b9aba1262698bc95e",
+  "lora_epochs": 15,
+  "fusion_epochs": 10,
+  "batch_size": 16,
+  "masked_retriever": true
+}
