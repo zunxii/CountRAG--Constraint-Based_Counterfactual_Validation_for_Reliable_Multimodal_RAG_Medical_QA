@@ -38,7 +38,7 @@ def js_divergence(p: dict, q: dict) -> float:
     we have M(i)>0, so no epsilon is needed in the denominator.  We add a tiny
     epsilon only to guard against floating-point underflow, not to mask zeros.
     """
-    keys = set(p) | set(q)
+    keys = sorted(set(p) | set(q))
     p_vec = np.array([p.get(k, 0.0) for k in keys], dtype=np.float64)
     q_vec = np.array([q.get(k, 0.0) for k in keys], dtype=np.float64)
 

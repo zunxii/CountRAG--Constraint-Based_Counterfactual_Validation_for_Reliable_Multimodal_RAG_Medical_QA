@@ -108,7 +108,7 @@ Examples:
     current = subparsers.add_parser(
         "eval-current", help="Evaluate the existing concept model and reliability gate together"
     )
-    for option in ("contract", "kb-dir", "device", "output-dir"):
+    for option in ("contract", "kb-dir", "device", "output-dir", "gate-bundle", "masked-retriever", "challenge"):
         current.add_argument(f"--{option}")
     current.add_argument("--split", choices=("dev", "test"))
     for option in ("limit", "batch-size", "threads", "bootstrap-repeats"):
@@ -170,9 +170,9 @@ Examples:
         ("reason-full", "Run calibrated reasoning with an explanation for accepted results"),
     ):
         reason_parser = subparsers.add_parser(name, help=help_text)
-        reason_parser.add_argument("--query-text", required=True)
-        reason_parser.add_argument("--query-image", required=True)
-        for option in ("contract", "kb-dir", "device", "calibration"):
+        reason_parser.add_argument("--query-text")
+        reason_parser.add_argument("--query-image")
+        for option in ("contract", "kb-dir", "device", "calibration", "gate-bundle", "masked-retriever"):
             reason_parser.add_argument(f"--{option}")
     
     # # ========================================

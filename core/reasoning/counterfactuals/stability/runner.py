@@ -161,6 +161,9 @@ class StabilityRunner:
             raise ValueError("The stability retriever returned an empty distribution")
         return result
 
+    def score_pair(self, image, text):
+        return self._maybe_distribution(self._infer(image, text))
+
     def _query_distance(self, fused: torch.Tensor) -> float:
         q = fused.detach().cpu().numpy().astype("float32").reshape(-1)
         if self.train_centroid is not None:
@@ -168,6 +171,10 @@ class StabilityRunner:
             if c.shape == q.shape:
                 return float(np.linalg.norm(q - c))
         return 1.0
+
+    def _noisy_distribution(self, baseline, image, text, scale, generator):
+        noise = torch.randn(baseline.shape, dtype=baseline.dtype, generator=generator)
+        return self._maybe_distribution(baseline + noise * float(scale))
 
     def run(
         self, img_emb: torch.Tensor, txt_emb: torch.Tensor, *, noise_seed: int | None = None
@@ -183,9 +190,7 @@ class StabilityRunner:
         generator = None if noise_seed is None else torch.Generator().manual_seed(noise_seed)
         noisy_by_scale: Dict[str, Dict[str, Any]] = {}
         for scale in self.perturbation_scales:
-            noise = torch.randn(baseline_fused.shape, dtype=baseline_fused.dtype, generator=generator)
-            noisy_fused = baseline_fused + noise * float(scale)
-            noisy_by_scale[str(scale)] = self._maybe_distribution(noisy_fused)
+            noisy_by_scale[str(scale)] = self._noisy_distribution(baseline_fused, img_emb, txt_emb, scale, generator)
 
         noisy_default = noisy_by_scale.get(
             str(self._default_noisy_scale), baseline
@@ -257,3 +262,15 @@ class StabilityRunner:
             "constraints": constraints,
             "retrieved": retrieved,
         }
+
+
+class MaskedStabilityRunner(StabilityRunner):
+    def _noisy_distribution(self, baseline, image, text, scale, generator):
+        def perturb(embedding):
+            value = embedding.detach().cpu()
+            if not torch.any(value):
+                return value
+            noise = torch.randn(value.shape, dtype=value.dtype, generator=generator)
+            return torch.nn.functional.normalize(value + float(scale) * noise)
+
+        return self._maybe_distribution(self._infer(perturb(image), perturb(text)))

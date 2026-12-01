@@ -1,0 +1,14 @@
+left,right,hamming_distance
+eye inflamation_Image_138.jpg,eye inflamation_Image_3.jpg,6
+foot swelling_Image_1.jpg,foot swelling_Image_34.jpg,0
+foot swelling_Image_1.jpg,foot swelling_Image_45.jpg,0
+foot swelling_Image_34.jpg,foot swelling_Image_45.jpg,0
+knee swelling_Image_1.jpg,knee swelling_Image_39.jpg,0
+knee swelling_Image_1.jpg,knee swelling_Image_68.jpg,0
+knee swelling_Image_38.jpg,knee swelling_Image_50.jpg,2
+knee swelling_Image_39.jpg,knee swelling_Image_68.jpg,0
+lip swelling_Image_104.jpg,lip swelling_Image_19.jpg,0
+lip swelling_Image_112.jpg,lip swelling_Image_97.jpg,0
+lip swelling_Image_23.jpg,lip swelling_Image_70.jpg,6
+mouth ulcers_Image_29.jpg,mouth ulcers_Image_66.jpg,0
+swollen eye_Image_2.jpg,swollen eye_Image_98.jpg,0

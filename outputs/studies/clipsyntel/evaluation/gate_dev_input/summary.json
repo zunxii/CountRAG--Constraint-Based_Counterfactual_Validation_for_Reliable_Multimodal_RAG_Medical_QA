@@ -1,0 +1,323 @@
+{
+  "protocol": "group-disjoint train, development and test splits",
+  "smoke_test": false,
+  "device": "cuda",
+  "contract": {
+    "path": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel/contract.yaml",
+    "sha256": "e6da69840250595f8f15d93b2c209d7dcf0407db4c330a05b8c8d200b620352d"
+  },
+  "test_manifest": {
+    "path": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel/manifests/dev.csv",
+    "sha256": "44c25d1ad9f2985e2769d40d4e01febe8a4b5bbcc5bdd849cab675a66fd83a21"
+  },
+  "knowledge_base": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/clipsyntel/kb",
+  "knowledge_base_unique_image_support": {
+    "swollen tonsils": 11,
+    "neck swelling": 15,
+    "lip swelling": 13,
+    "mouth ulcers": 14,
+    "swollen eye": 10,
+    "skin rash": 48,
+    "skin irritation": 9,
+    "skin growth": 16,
+    "skin dryness": 7,
+    "foot swelling": 14,
+    "knee swelling": 12,
+    "itichy eyelid": 6,
+    "hand lump": 9,
+    "eye redness": 10,
+    "edema": 6,
+    "dry scalp": 6,
+    "cyanosis": 5,
+    "eye inflamation": 7
+  },
+  "artifact_sha256": {
+    "lora_adapter": "46d277cf6cc0795d268bf48f4f4cd5a716f11643abcaf670ccc1c3853077daf8",
+    "lora_config": "d3f43a6e0afd9aa979f5fc41b27cdb078891717bd84631e0e756cd959eb38b74",
+    "fusion_checkpoint": "36624a059bb0eaf7baefdc6f5e03d9dbb1a3b3f537ee11fd37af4b49684a1d39",
+    "metadata.json": "8849dc9b024990249588294f8ba536197a9d417d1b1d7d14b77c8ceee8138ac8",
+    "concept_index.faiss": "a30978998fa5dc219025e3e8e1450545fd406a35ed049934988a08067d7bc0b2",
+    "image_index.faiss": "cfe3eb03f2a1bc85e45706f91de7ebc1b1e6fc5e95376afb3a7c6a28e0f9de84",
+    "text_index.faiss": "a2a6043ee36c63be64d5a76b985b126b60e13cf953cfb777961e6a6055127312",
+    "image_embeddings.npy": "738b5a991ae558e5817d4f790d76f9379fbc53a915264da7dbe73be5647b7324",
+    "text_embeddings.npy": "34af163cfb66616493fb5a8aab6244ea5fa1ac3405c8bdab7b2e21bd046ba061"
+  },
+  "exact_image_overlap": {
+    "groups": 0,
+    "training_manifest_queries": 0,
+    "evaluated_queries": 0
+  },
+  "subsets": {
+    "dev": {
+      "queries": 508,
+      "image_groups": 68,
+      "reference_category_counts": {
+        "swollen tonsils": 35,
+        "swollen eye": 27,
+        "skin rash": 126,
+        "skin irritation": 15,
+        "skin growth": 16,
+        "skin dryness": 11,
+        "neck swelling": 55,
+        "mouth ulcers": 39,
+        "lip swelling": 37,
+        "knee swelling": 23,
+        "itichy eyelid": 3,
+        "hand lump": 32,
+        "foot swelling": 33,
+        "eye redness": 18,
+        "edema": 22,
+        "cyanosis": 3,
+        "dry scalp": 8,
+        "eye inflamation": 5
+      },
+      "retrieval": {
+        "adaptive_fusion": {
+          "recall_at_1": 0.8661417322834646,
+          "recall_at_5": 0.9921259842519685,
+          "mean_reciprocal_rank": 0.9213692038495188,
+          "correct_top_1": 440
+        },
+        "image_only": {
+          "recall_at_1": 0.8090551181102362,
+          "recall_at_5": 0.9488188976377953,
+          "mean_reciprocal_rank": 0.8724661821118513,
+          "correct_top_1": 411
+        },
+        "text_only": {
+          "recall_at_1": 0.7204724409448819,
+          "recall_at_5": 0.9409448818897638,
+          "mean_reciprocal_rank": 0.8146624845356897,
+          "correct_top_1": 366
+        },
+        "mean_modal_scores": {
+          "recall_at_1": 0.8503937007874016,
+          "recall_at_5": 0.9901574803149606,
+          "mean_reciprocal_rank": 0.9074912510936134,
+          "correct_top_1": 432
+        }
+      },
+      "rule_gate": {
+        "coverage": 0.6712598425196851,
+        "accepted_risk": 0.12903225806451613,
+        "accepted_wrong": 44,
+        "accepted_correct": 297,
+        "abstained_wrong": 24,
+        "abstained_correct": 143
+      },
+      "rule_gate_trigger_ablations": {
+        "low_aggregate": {
+          "coverage": 0.6712598425196851,
+          "accepted_risk": 0.12903225806451613,
+          "accepted_wrong": 44,
+          "accepted_correct": 297,
+          "abstained_wrong": 24,
+          "abstained_correct": 143
+        },
+        "multiple_axis_violations": {
+          "coverage": 0.6751968503937008,
+          "accepted_risk": 0.13119533527696792,
+          "accepted_wrong": 45,
+          "accepted_correct": 298,
+          "abstained_wrong": 23,
+          "abstained_correct": 142
+        },
+        "high_perturbation_sensitivity": {
+          "coverage": 0.9507874015748031,
+          "accepted_risk": 0.11594202898550725,
+          "accepted_wrong": 56,
+          "accepted_correct": 427,
+          "abstained_wrong": 12,
+          "abstained_correct": 13
+        },
+        "moderate_sensitivity_with_axis_violation": {
+          "coverage": 0.702755905511811,
+          "accepted_risk": 0.1400560224089636,
+          "accepted_wrong": 50,
+          "accepted_correct": 307,
+          "abstained_wrong": 18,
+          "abstained_correct": 133
+        }
+      },
+      "confidence_baselines": {
+        "max_probability": {
+          "area_under_risk_coverage": 0.031127361963566916,
+          "risk_at_rule_gate_coverage": 0.03519061583577713,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.06157635467980296,
+            "0.9": 0.0962800875273523,
+            "0.95": 0.11387163561076605
+          },
+          "error_detection_average_precision": 0.4385432770464477,
+          "error_detection_auroc": 0.8585895721925134
+        },
+        "probability_margin": {
+          "area_under_risk_coverage": 0.031209933893519195,
+          "risk_at_rule_gate_coverage": 0.03519061583577713,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.059113300492610835,
+            "0.9": 0.08533916849015317,
+            "0.95": 0.11594202898550725
+          },
+          "error_detection_average_precision": 0.42314548766509164,
+          "error_detection_auroc": 0.8591243315508021
+        },
+        "negative_entropy": {
+          "area_under_risk_coverage": 0.03153815849961395,
+          "risk_at_rule_gate_coverage": 0.03519061583577713,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.07389162561576355,
+            "0.9": 0.08971553610503283,
+            "0.95": 0.10973084886128365
+          },
+          "error_detection_average_precision": 0.4416459469302926,
+          "error_detection_auroc": 0.8566844919786096
+        },
+        "negative_max_perturbation_js": {
+          "area_under_risk_coverage": 0.16966756095303176,
+          "risk_at_rule_gate_coverage": 0.1466275659824047,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.14532019704433496,
+            "0.9": 0.13785557986870897,
+            "0.95": 0.13457556935817805
+          },
+          "error_detection_average_precision": 0.11464031776349591,
+          "error_detection_auroc": 0.41537433155080217
+        },
+        "constraint_aggregate": {
+          "area_under_risk_coverage": 0.0330721568255803,
+          "risk_at_rule_gate_coverage": 0.04398826979472141,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.06157635467980296,
+            "0.9": 0.0962800875273523,
+            "0.95": 0.10766045548654245
+          },
+          "error_detection_average_precision": 0.49300529074982874,
+          "error_detection_auroc": 0.8560828877005348
+        },
+        "random_rejection": {
+          "area_under_risk_coverage": 0.13385826771653542,
+          "risk_at_rule_gate_coverage": 0.1338582677165353,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.133858267716535,
+            "0.9": 0.13385826771653483,
+            "0.95": 0.13385826771653478
+          },
+          "error_detection_average_precision": 0.13385826771653545,
+          "error_detection_auroc": 0.5
+        }
+      },
+      "perturbations": {
+        "replace_text_with_image_prototype_mean": {
+          "mean_js_nats": 0.17021486389265025,
+          "top_category_change_rate": 0.2677165354330709,
+          "correct_to_wrong": 92,
+          "wrong_to_correct": 26,
+          "wrong_to_different_wrong": 18
+        },
+        "replace_image_with_text_prototype_mean": {
+          "mean_js_nats": 0.17592813863496626,
+          "top_category_change_rate": 0.4271653543307087,
+          "correct_to_wrong": 164,
+          "wrong_to_correct": 19,
+          "wrong_to_different_wrong": 34
+        },
+        "zero_text": {
+          "mean_js_nats": 0.05372820058912924,
+          "top_category_change_rate": 0.1377952755905512,
+          "correct_to_wrong": 38,
+          "wrong_to_correct": 20,
+          "wrong_to_different_wrong": 12
+        },
+        "zero_image": {
+          "mean_js_nats": 0.07861856759749242,
+          "top_category_change_rate": 0.234251968503937,
+          "correct_to_wrong": 78,
+          "wrong_to_correct": 14,
+          "wrong_to_different_wrong": 27
+        },
+        "image_only": {
+          "mean_js_nats": 0.06724683589902036,
+          "top_category_change_rate": 0.15748031496062992,
+          "correct_to_wrong": 46,
+          "wrong_to_correct": 17,
+          "wrong_to_different_wrong": 17
+        },
+        "text_only": {
+          "mean_js_nats": 0.08688535160859813,
+          "top_category_change_rate": 0.25196850393700787,
+          "correct_to_wrong": 88,
+          "wrong_to_correct": 14,
+          "wrong_to_different_wrong": 26
+        },
+        "gaussian_0.01": {
+          "mean_js_nats": 0.0003110198611518689,
+          "top_category_change_rate": 0.011811023622047244,
+          "correct_to_wrong": 4,
+          "wrong_to_correct": 1,
+          "wrong_to_different_wrong": 1
+        },
+        "gaussian_0.05": {
+          "mean_js_nats": 0.019106665802507285,
+          "top_category_change_rate": 0.08858267716535433,
+          "correct_to_wrong": 24,
+          "wrong_to_correct": 9,
+          "wrong_to_different_wrong": 12
+        },
+        "gaussian_0.1": {
+          "mean_js_nats": 0.09130993336384197,
+          "top_category_change_rate": 0.12598425196850394,
+          "correct_to_wrong": 41,
+          "wrong_to_correct": 11,
+          "wrong_to_different_wrong": 12
+        }
+      },
+      "paired_group_bootstrap_95_ci": {
+        "replicates": 1000,
+        "adaptive_minus_image_recall_at_1": [
+          -0.023648447785280535,
+          0.19561116430623246
+        ],
+        "rule_gate_minus_baseline_risk_at_matched_coverage": {
+          "max_probability": [
+            0.04859798277324051,
+            0.2000228310502283
+          ],
+          "probability_margin": [
+            0.04823291288639441,
+            0.19883202481341475
+          ],
+          "negative_entropy": [
+            0.04522252656726254,
+            0.20093698814914732
+          ],
+          "negative_max_perturbation_js": [
+            -0.04951042065532519,
+            0.004149377593360995
+          ],
+          "constraint_aggregate": [
+            0.05065886456744202,
+            0.1818181818181818
+          ],
+          "random_rejection": [
+            -0.026348734423049858,
+            0.03901063217963926
+          ]
+        }
+      },
+      "evaluation_groups": 68
+    }
+  },
+  "study": {
+    "dataset": "clipsyntel",
+    "protocol": "group-disjoint train, development and test splits",
+    "source_model_contract": null,
+    "near_duplicate_detection": false,
+    "manifests_sha256": {
+      "train": "d6b383ab70a31c4792bde33650108d1afafe631d24a2f04e2ea7075200905dd7",
+      "dev": "44c25d1ad9f2985e2769d40d4e01febe8a4b5bbcc5bdd849cab675a66fd83a21",
+      "test": "2d4106c4754cb4bddca2a15a641344eac7e8522f77a3cdb9568f753673414b33"
+    }
+  },
+  "evaluated_split": "dev"
+}
