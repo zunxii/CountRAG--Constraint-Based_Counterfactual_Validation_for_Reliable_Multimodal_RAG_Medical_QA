@@ -4,6 +4,7 @@ Usage:
     python scripts/kb/build_kb.py --mode flat      # Original flat KB
     python scripts/kb/build_kb.py --mode concept   # NEW concept KB
 """
+import json
 import torch
 import sys
 import argparse
@@ -12,8 +13,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from core.kb.builder import KBBuilder
+from core.kb.image_loader import content_hash
 from core.embeddings.biomedclip import BioMedCLIPEncoder
 from core.fusion.adaptive_fusion import AdaptiveFusion
+from configs.eval_contract import model_artifact_paths
 from configs.kb_config import KB_BUILD_CONFIG
 
 
@@ -36,60 +39,47 @@ def main():
         default="",
         help="Suffix for output directory (e.g., '_v2')"
     )
+    parser.add_argument("--train-csv", default=KB_BUILD_CONFIG["csv_path"])
+    parser.add_argument("--image-root", default=KB_BUILD_CONFIG["image_root"])
+    parser.add_argument("--output-dir")
+    parser.add_argument("--device", default=KB_BUILD_CONFIG["device"])
+    parser.add_argument("--lora-dir", default=KB_BUILD_CONFIG["lora_path"])
+    parser.add_argument("--fusion-file", default=KB_BUILD_CONFIG["fusion_path"])
+    parser.add_argument("--group-by-category", action="store_true")
     args = parser.parse_args()
     
-    # Determine output directory
-    if args.mode == "flat":
-        output_dir = KB_BUILD_CONFIG["output_dir"]
-    else:
-        output_dir = KB_BUILD_CONFIG["output_dir"].replace("_v2", "_concept" + args.output_suffix)
-    
-    print("="*70)
-    print(f"BUILDING KB - MODE: {args.mode.upper()}")
-    print("="*70)
-    print(f"Output: {output_dir}")
-    if args.mode == "concept":
-        print(f"Aggregation: {args.aggregation}")
-    print()
-    
-    # Load trained fusion
-    print("[1/3] Loading trained models...")
+    output_dir = args.output_dir or KB_BUILD_CONFIG["output_dir"]
+    if args.output_dir is None and args.mode == "concept":
+        output_dir = output_dir.replace("_v2", "_concept" + args.output_suffix)
+
     fusion = AdaptiveFusion()
-    fusion.load_state_dict(
-        torch.load(
-            KB_BUILD_CONFIG["fusion_path"],
-            map_location=KB_BUILD_CONFIG["device"]
-        )
-    )
+    fusion.load_state_dict(torch.load(args.fusion_file, map_location=args.device, weights_only=True))
     fusion.eval()
-    
-    # Load encoders WITH LoRA
-    image_encoder = BioMedCLIPEncoder(
-        device=KB_BUILD_CONFIG["device"],
-        lora_path=KB_BUILD_CONFIG["lora_path"]
-    )
-    
-    text_encoder = BioMedCLIPEncoder(
-        device=KB_BUILD_CONFIG["device"],
-        lora_path=KB_BUILD_CONFIG["lora_path"]
-    )
-    
+    encoder = BioMedCLIPEncoder(device=args.device, lora_path=args.lora_dir)
     print("✓ Models loaded")
     
     # Build KB
     print(f"\n[2/3] Building {args.mode} KB...")
     builder = KBBuilder(
-        image_encoder=image_encoder,
-        text_encoder=text_encoder,
+        image_encoder=encoder,
+        text_encoder=encoder,
         fusion_model=fusion,
         output_dir=output_dir,
-        image_root=KB_BUILD_CONFIG["image_root"],
-        device=KB_BUILD_CONFIG["device"],
+        image_root=args.image_root,
+        device=args.device,
         mode=args.mode,
         aggregation_method=args.aggregation,
+        group_by_category=args.group_by_category,
     )
     
-    builder.build(KB_BUILD_CONFIG["csv_path"])
+    builder.build(args.train_csv)
+    if args.group_by_category:
+        model_files = model_artifact_paths(args.lora_dir, args.fusion_file)
+        provenance = {
+            "train_manifest_sha256": content_hash(args.train_csv),
+            "model_sha256": {name: content_hash(path) for name, path in model_files.items()},
+        }
+        (Path(output_dir) / "build_inputs.json").write_text(json.dumps(provenance, indent=2) + "\n")
     
     # Verify
     print("\n[3/3] Verifying KB...")

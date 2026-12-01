@@ -1,18 +1,24 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import numpy as np
 import torch
 
-from .stability_metrics import stability_report
-from collections import Counter
+from core.reasoning.constraints.extractor import ConstraintExtractor
 
-try:
-    from core.reasoning.constraints.extractor import ConstraintExtractor
-except Exception:
-    ConstraintExtractor = None
+from .stability_metrics import stability_report
+
+
+def gate_decision(candidate, triggers):
+    reasons = [name for name, active in triggers.items() if active]
+    return {
+        "status": "abstain" if reasons else "accept",
+        "candidate_category": candidate,
+        "released_category": None if reasons else candidate,
+        "reasons": reasons,
+    }
 
 
 class StabilityRunner:
@@ -26,13 +32,15 @@ class StabilityRunner:
         kb_centroid=None,
         support_reference=None,
         ood_threshold=None,
+        perturbation_reference="prototype",
+        query_centroid=None,
     ):
         self.retriever = retriever
         self.fusion = fusion.eval() if hasattr(fusion, "eval") else fusion
         self.device = device
         self.top_k = top_k
         self.contract = contract or {}
-        self.constraint_extractor = ConstraintExtractor(self.contract) if ConstraintExtractor is not None else None
+        self.constraint_extractor = ConstraintExtractor(self.contract)
 
         self.perturbation_scales = list(
             self.contract.get("counterfactual", {}).get("perturbation_scales", [0.01, 0.05, 0.1])
@@ -43,9 +51,9 @@ class StabilityRunner:
             self.perturbation_scales, key=lambda s: abs(float(s) - target_scale)
         ) if self.perturbation_scales else target_scale
 
-        self.train_centroid = None
+        self.train_centroid = query_centroid
         centroid_path = self.contract.get("paths", {}).get("train_centroid_file")
-        if centroid_path and Path(centroid_path).exists():
+        if self.train_centroid is None and centroid_path and Path(centroid_path).exists():
             self.train_centroid = np.load(centroid_path).astype(np.float32)
 
         if self.train_centroid is None and kb_centroid is not None:
@@ -54,77 +62,39 @@ class StabilityRunner:
         self.support_reference = float(support_reference) if support_reference is not None else None
         self.ood_threshold = float(ood_threshold) if ood_threshold is not None else None
 
-        self._text_neutral_emb: Optional[torch.Tensor] = None
-        self._image_neutral_emb: Optional[torch.Tensor] = None
-        self._build_neutral_embeddings()
+        self.perturbation_reference = perturbation_reference
+        self._references = self._build_references()
 
-    def _build_neutral_embeddings(self):
-        if not hasattr(self.retriever, "metadata"):
-            return
+    def _build_references(self):
+        if self.perturbation_reference == "zero":
+            return {}
+        if self.perturbation_reference != "prototype":
+            raise ValueError(f"Unknown perturbation reference: {self.perturbation_reference}")
 
-        metadata = self.retriever.metadata
-        img_vecs: List[np.ndarray] = []
-        txt_vecs: List[np.ndarray] = []
-        all_vecs: List[np.ndarray] = []
+        prototypes = getattr(self.retriever, "modality_prototypes", None)
+        if prototypes is None:
+            raise ValueError("Prototype perturbations require image and text prototype arrays")
 
-        for entry in metadata:
-            if not isinstance(entry, dict):
-                continue
-            for key in ("aggregated_image_embedding", "image_embedding"):
-                v = entry.get(key)
-                if v is not None:
-                    try:
-                        arr = np.asarray(v, dtype=np.float32).reshape(-1)
-                        if arr.size > 0:
-                            img_vecs.append(arr)
-                    except Exception:
-                        pass
-            for key in ("canonical_text_embedding", "text_embedding"):
-                v = entry.get(key)
-                if v is not None:
-                    try:
-                        arr = np.asarray(v, dtype=np.float32).reshape(-1)
-                        if arr.size > 0:
-                            txt_vecs.append(arr)
-                    except Exception:
-                        pass
-            for key in ("concept_embedding", "embedding"):
-                v = entry.get(key)
-                if v is not None:
-                    try:
-                        arr = np.asarray(v, dtype=np.float32).reshape(-1)
-                        if arr.size > 0:
-                            all_vecs.append(arr)
-                    except Exception:
-                        pass
-
-        def _mean_normalise(vecs: List[np.ndarray]) -> Optional[torch.Tensor]:
-            if not vecs:
-                return None
-            mat = np.stack(vecs, axis=0)
-            mean = mat.mean(axis=0).astype(np.float32)
+        references = {}
+        # Use the complementary modality mean for each legacy prototype intervention.
+        for replaced, source in (("text", "image"), ("image", "text")):
+            mean = prototypes[source].mean(axis=0)
             norm = float(np.linalg.norm(mean))
-            if norm > 0:
-                mean = mean / norm
-            return torch.from_numpy(mean).unsqueeze(0)
+            if not np.isfinite(norm) or norm <= 0.0:
+                raise ValueError(f"Invalid {source} prototype mean")
+            references[replaced] = torch.from_numpy(mean / norm).unsqueeze(0)
+        return references
 
-        fallback = _mean_normalise(all_vecs)
-        self._text_neutral_emb = _mean_normalise(img_vecs) or fallback
-        self._image_neutral_emb = _mean_normalise(txt_vecs) or fallback
+    def _reference(self, modality: str, embedding: torch.Tensor) -> torch.Tensor:
+        if self.perturbation_reference == "zero":
+            return torch.zeros_like(embedding)
+        return self._references[modality].to(embedding).expand_as(embedding)
 
     def _neutral_text_emb(self, ref_emb: torch.Tensor) -> torch.Tensor:
-        if self._text_neutral_emb is not None:
-            n = self._text_neutral_emb.to(ref_emb.device)
-            if n.shape[-1] == ref_emb.shape[-1]:
-                return n.expand_as(ref_emb)
-        return torch.zeros_like(ref_emb)
+        return self._reference("text", ref_emb)
 
     def _neutral_image_emb(self, ref_emb: torch.Tensor) -> torch.Tensor:
-        if self._image_neutral_emb is not None:
-            n = self._image_neutral_emb.to(ref_emb.device)
-            if n.shape[-1] == ref_emb.shape[-1]:
-                return n.expand_as(ref_emb)
-        return torch.zeros_like(ref_emb)
+        return self._reference("image", ref_emb)
 
     def _call_kb_search(self, fused_embedding: torch.Tensor) -> List[Dict]:
         q = fused_embedding.detach().cpu().numpy().astype("float32")
@@ -155,7 +125,7 @@ class StabilityRunner:
         return results
 
     def _call_legacy_retrieve(self, fused_embedding: torch.Tensor) -> List[Dict]:
-        out = self.retriever.retrieve(fused_embedding)
+        out = self.retriever.retrieve(fused_embedding, top_k=self.top_k)
         normalized: List[Dict] = []
         for r in out:
             meta = r.get("metadata", {}) if isinstance(r, dict) else {}
@@ -184,29 +154,12 @@ class StabilityRunner:
         return out.detach().cpu()
 
     def _maybe_distribution(self, fused_embedding: torch.Tensor) -> Dict[str, Any]:
-        if hasattr(self.retriever, "posterior_distribution"):
-            try:
-                result = self.retriever.posterior_distribution(fused_embedding)
-                return result
-            except Exception:
-                pass
-
-        retrieved = self._call_retriever(fused_embedding)
-
-        if not retrieved:
-            return {"distribution": {}, "num_clusters": 0, "top_label": "unknown", "top_prob": 0.0}
-
-        counts = Counter(r.get("diagnosis_label", "unknown") for r in retrieved)
-        total = sum(counts.values()) or 1
-        distribution = {k: round(v / total, 4) for k, v in counts.items()}
-        top_label, top_count = counts.most_common(1)[0]
-
-        return {
-            "distribution": distribution,
-            "num_clusters": len(counts),
-            "top_label": top_label,
-            "top_prob": round(top_count / total, 4),
-        }
+        if not hasattr(self.retriever, "posterior_distribution"):
+            raise TypeError("The stability retriever must provide score-based distributions")
+        result = self.retriever.posterior_distribution(fused_embedding)
+        if not result["distribution"]:
+            raise ValueError("The stability retriever returned an empty distribution")
+        return result
 
     def _query_distance(self, fused: torch.Tensor) -> float:
         q = fused.detach().cpu().numpy().astype("float32").reshape(-1)
@@ -216,7 +169,9 @@ class StabilityRunner:
                 return float(np.linalg.norm(q - c))
         return 1.0
 
-    def run(self, img_emb: torch.Tensor, txt_emb: torch.Tensor) -> Dict[str, Any]:
+    def run(
+        self, img_emb: torch.Tensor, txt_emb: torch.Tensor, *, noise_seed: int | None = None
+    ) -> Dict[str, Any]:
         baseline_fused  = self._infer(img_emb, txt_emb)
         no_text_fused   = self._infer(img_emb, self._neutral_text_emb(txt_emb))
         no_image_fused  = self._infer(self._neutral_image_emb(img_emb), txt_emb)
@@ -225,9 +180,11 @@ class StabilityRunner:
         no_text  = self._maybe_distribution(no_text_fused)
         no_image = self._maybe_distribution(no_image_fused)
 
+        generator = None if noise_seed is None else torch.Generator().manual_seed(noise_seed)
         noisy_by_scale: Dict[str, Dict[str, Any]] = {}
         for scale in self.perturbation_scales:
-            noisy_fused = baseline_fused + torch.randn_like(baseline_fused) * float(scale)
+            noise = torch.randn(baseline_fused.shape, dtype=baseline_fused.dtype, generator=generator)
+            noisy_fused = baseline_fused + noise * float(scale)
             noisy_by_scale[str(scale)] = self._maybe_distribution(noisy_fused)
 
         noisy_default = noisy_by_scale.get(
@@ -268,30 +225,22 @@ class StabilityRunner:
         else:
             percentile_95 = float(np.percentile([1.0 - s for s in top_scores], 95)) if top_scores else 1.0
 
-        constraints = {}
-        if self.constraint_extractor is not None:
-            try:
-                constraints = self.constraint_extractor.extract(
-                    retrieved_metadata=[r.get("metadata", {}) for r in retrieved],
-                    retrieved=retrieved,
-                    baseline_distribution=baseline["distribution"],
-                    img_emb=img_emb,
-                    txt_emb=txt_emb,
-                    top1_prob=top1_prob,
-                    top2_prob=top2_prob,
-                    query_distance=query_distance,
-                    percentile_95=percentile_95,
-                    support_reference=self.support_reference,
-                    # KEY FIX: pass stability signals so overall_violation
-                    # can incorporate JSD / robustness level
-                    robustness_level=robustness_level,
-                    max_js_divergence=max_js_divergence,
-                )
-            except Exception as exc:
-                import traceback
-                constraints = {"error": str(exc), "traceback": traceback.format_exc()}
-
+        constraints = self.constraint_extractor.extract(
+            retrieved_metadata=[r.get("metadata", {}) for r in retrieved],
+            retrieved=retrieved,
+            baseline_distribution=baseline["distribution"],
+            img_emb=img_emb,
+            txt_emb=txt_emb,
+            top1_prob=top1_prob,
+            top2_prob=top2_prob,
+            query_distance=query_distance,
+            percentile_95=percentile_95,
+            support_reference=self.support_reference,
+            robustness_level=robustness_level,
+            max_js_divergence=max_js_divergence,
+        )
         return {
+            "decision": gate_decision(baseline["top_label"], constraints["triggers"]),
             "baseline": baseline["distribution"],
             "no_text": no_text["distribution"],
             "no_image": no_image["distribution"],
@@ -302,6 +251,8 @@ class StabilityRunner:
             "noisy_distribution": noisy_default,
             "noisy_by_scale": {k: v for k, v in noisy_by_scale.items()},
             "perturbation_scales": self.perturbation_scales,
+            "perturbation_reference": self.perturbation_reference,
+            "query_distance": query_distance,
             "stability": stability,
             "constraints": constraints,
             "retrieved": retrieved,

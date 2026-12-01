@@ -1,0 +1,6 @@
+{
+  "num_entries": 3,
+  "embedding_dim": 512,
+  "device": "cpu",
+  "mode": "flat"
+}

@@ -1,6 +1,7 @@
 import torch
 import torch.nn.functional as F
 import open_clip
+from open_clip.hf_model import HFTextEncoder
 from typing import List, Optional
 from PIL import Image
 from pathlib import Path
@@ -102,9 +103,7 @@ class BioMedCLIPEncoder:
         Returns:
             Tensor of shape (512,)
         """
-        tokens = self.tokenizer([text]).to(self.device)
-        emb = self.model.encode_text(tokens)
-        return self._l2norm(emb).squeeze(0)
+        return self.encode_text_batch([text]).squeeze(0)
 
     @torch.no_grad()
     def encode_text_batch(self, texts: List[str]) -> torch.Tensor:
@@ -112,6 +111,12 @@ class BioMedCLIPEncoder:
         Returns:
             Tensor of shape (B, 512)
         """
-        tokens = self.tokenizer(texts).to(self.device)
-        emb = self.model.encode_text(tokens)
+        tokens = self.tokenizer(texts)
+        tower = getattr(self.model, "text", None)
+        if isinstance(tower, HFTextEncoder) and tower.config.pad_token_id is not None:
+            occupied = (tokens != tower.config.pad_token_id).any(dim=0).nonzero()
+            if occupied.numel():
+                # The transformer masks these trailing columns and its pooler ignores them.
+                tokens = tokens[:, :int(occupied[-1].item()) + 1].contiguous()
+        emb = self.model.encode_text(tokens.to(self.device))
         return self._l2norm(emb)

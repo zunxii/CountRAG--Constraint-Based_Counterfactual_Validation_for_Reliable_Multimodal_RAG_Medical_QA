@@ -4,7 +4,7 @@ Robust LoRA training with cycle-consistency for patient-question <-> clinical-de
 Fixes: consistent keys, no hidden exceptions, clear loss definitions, safe tokenization & device handling.
 """
 
-import os
+import argparse
 import json
 import sys
 import random
@@ -61,23 +61,6 @@ USE_CLINICAL_AS_KB = True
 # --------------------
 # UTIL / SEED
 # --------------------
-os.makedirs(OUTPUT_DIR, exist_ok=True)
-os.makedirs(PLOTS_DIR, exist_ok=True)
-
-random.seed(SEED)
-np.random.seed(SEED)
-torch.manual_seed(SEED)
-if torch.cuda.is_available():
-    torch.cuda.manual_seed_all(SEED)
-
-if DEVICE == "mps":
-    print(f"Device: {DEVICE} (Apple Silicon GPU)")
-else:
-    print(f"Device: {DEVICE}")
-print(f"Model: {MODEL_NAME}")
-print(f"Cycle consistency: {'ON' if USE_CYCLE_CONSISTENCY and USE_CLINICAL_AS_KB else 'OFF'}")
-print(f"Using clinical text as KB: {'YES' if USE_CLINICAL_AS_KB else 'NO'}")
-
 # --------------------
 # DATASET
 # --------------------
@@ -327,11 +310,21 @@ def plot_history(history: List[dict], save_path: str):
     plt.savefig(save_path.replace(".png", "_cycle.png"), dpi=200)
     plt.close()
 
-def train():
+def train(args):
+    output_dir = Path(args.output_dir)
+    plots_dir = Path(args.plots_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    plots_dir.mkdir(parents=True, exist_ok=True)
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
+    device = args.device
     # Load model & tokenizer
     model, _, preprocess = open_clip.create_model_and_transforms(MODEL_NAME)
     tokenizer = open_clip.get_tokenizer(MODEL_NAME)
-    model = model.to(DEVICE)
+    model = model.to(device)
 
     # Apply LoRA (PEFT)
     lora_conf = LoraConfig(r=8, lora_alpha=16, lora_dropout=0.05,
@@ -341,40 +334,47 @@ def train():
     model.print_trainable_parameters()
 
     # Dataset / loaders
-    full_ds = CycleTrainingDataset(CSV_PATH, IMAGE_ROOT, preprocess)
-    val_size = int(VAL_SPLIT * len(full_ds))
-    train_size = len(full_ds) - val_size
-    train_ds, val_ds = random_split(full_ds, [train_size, val_size], generator=torch.Generator().manual_seed(SEED))
+    train_ds = CycleTrainingDataset(args.train_csv, args.image_root, preprocess)
+    if args.dev_csv:
+        val_ds = CycleTrainingDataset(args.dev_csv, args.image_root, preprocess)
+    else:
+        val_size = int(VAL_SPLIT * len(train_ds))
+        train_ds, val_ds = random_split(
+            train_ds, [len(train_ds) - val_size, val_size],
+            generator=torch.Generator().manual_seed(args.seed),
+        )
+    if len(train_ds) < args.batch_size or not len(val_ds):
+        raise ValueError("LoRA needs one full training batch and a nonempty development split")
 
-    train_loader = DataLoader(train_ds, batch_size=BATCH_SIZE, shuffle=True,
+    train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True,
                               collate_fn=cycle_collate_fn, num_workers=NUM_WORKERS,
-                              pin_memory=(DEVICE=="cuda"), drop_last=DROP_LAST)
-    val_loader = DataLoader(val_ds, batch_size=BATCH_SIZE, shuffle=False,
+                              pin_memory=(device=="cuda"), drop_last=DROP_LAST)
+    val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False,
                             collate_fn=cycle_collate_fn, num_workers=NUM_WORKERS,
-                            pin_memory=(DEVICE=="cuda"))
+                            pin_memory=(device=="cuda"))
 
-    print(f"Train samples: {train_size}, Val samples: {val_size}")
+    print(f"Train samples: {len(train_ds)}, Val samples: {len(val_ds)}")
 
     # Loss modules
-    cycle_criterion = CycleConsistencyLoss().to(DEVICE)
-    alignment_criterion = AlignmentLoss(temperature=TEMPERATURE).to(DEVICE)
+    cycle_criterion = CycleConsistencyLoss().to(device)
+    alignment_criterion = AlignmentLoss(temperature=TEMPERATURE).to(device)
 
     # Optimizer/scheduler
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=LR, weight_decay=0.01)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
 
     best_val = float('inf')
     patience = 0
     history = []
 
-    for epoch in range(1, EPOCHS+1):
-        print(f"\n=== Epoch {epoch}/{EPOCHS} ===")
+    for epoch in range(1, args.epochs+1):
+        print(f"\n=== Epoch {epoch}/{args.epochs} ===")
         train_loss, train_contr, train_cycle, train_align = train_epoch(
-            model, train_loader, optimizer, DEVICE, tokenizer, cycle_criterion, alignment_criterion
+            model, train_loader, optimizer, device, tokenizer, cycle_criterion, alignment_criterion
         )
 
         val_loss, val_contr, val_cycle, val_align = validate_epoch(
-            model, val_loader, DEVICE, tokenizer, cycle_criterion, alignment_criterion
+            model, val_loader, device, tokenizer, cycle_criterion, alignment_criterion
         )
 
         scheduler.step()
@@ -395,8 +395,8 @@ def train():
         if val_loss < best_val:
             best_val = val_loss
             patience = 0
-            model.save_pretrained(OUTPUT_DIR)
-            print(f"Saved best model to {OUTPUT_DIR}")
+            model.save_pretrained(output_dir)
+            print(f"Saved best model to {output_dir}")
         else:
             patience += 1
             print(f"Patience: {patience}/{PATIENCE}")
@@ -405,10 +405,27 @@ def train():
                 break
 
     # Save history & plots
-    with open(Path(OUTPUT_DIR)/"training_history.json", "w") as f:
+    with open(output_dir/"training_history.json", "w") as f:
         json.dump(history, f, indent=2)
-    plot_history(history, str(Path(PLOTS_DIR)/"lora_cycle_training.png"))
+    plot_history(history, str(plots_dir/"lora_cycle_training.png"))
     print("Training done.")
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--train-csv", default=CSV_PATH)
+    parser.add_argument("--dev-csv")
+    parser.add_argument("--image-root", default=IMAGE_ROOT)
+    parser.add_argument("--device", default=DEVICE)
+    parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    parser.add_argument("--seed", type=int, default=SEED)
+    parser.add_argument("--plots-dir", default=PLOTS_DIR)
+    parser.add_argument("--output-dir", default=OUTPUT_DIR)
+    args = parser.parse_args()
+    if args.epochs < 1 or args.batch_size < 2:
+        parser.error("Use at least one epoch and a batch size of at least two")
+    train(args)
+
+
 if __name__ == "__main__":
-    train()
+    main()

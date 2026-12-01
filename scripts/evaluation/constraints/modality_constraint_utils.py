@@ -114,7 +114,7 @@ class ModalityConstraintStudy:
         self.fusion.eval()
 
         self.kb_retriever = KBRetriever(str(self.kb_dir))
-        self.stability_retriever = StabilityRetriever(self.kb_retriever.index, self.kb_retriever.metadata)
+        self.stability_retriever = StabilityRetriever.from_kb(self.kb_retriever)
         self.image_loader = ImageLoader()
 
         self._kb_centroid = self._compute_kb_centroid()
@@ -131,6 +131,7 @@ class ModalityConstraintStudy:
             kb_centroid=self._kb_centroid,
             support_reference=self._support_reference,
             ood_threshold=self._ood_threshold_95,
+            perturbation_reference="prototype" if self.kb_retriever.kb_mode == "concept" else "zero",
         )
         self.constraint_extractor: Optional[ConstraintExtractor] = self.runner.constraint_extractor
 

@@ -1,87 +1,56 @@
-"""
-Counterfactual reasoning
-"""
+"""Run the same calibrated concept predictor used by current-model evaluation."""
 
-import json
-import torch
-import faiss
-import numpy as np
-from PIL import Image
-import sys
-from pathlib import Path
 import argparse
+import json
+import os
+from pathlib import Path
+import sys
 
-from core.retrieval.retriever import KBRetriever
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-# Fix imports
-sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+import torch
 
 from configs.eval_contract import load_eval_contract
-from core.embeddings.biomedclip import BioMedCLIPEncoder
-from core.fusion.adaptive_fusion import AdaptiveFusion
-from core.reasoning.counterfactuals.stability.retrieval import StabilityRetriever
-from core.reasoning.counterfactuals.stability.runner import StabilityRunner
-from core.reasoning.counterfactuals.diagnostics.scorer import CounterfactualScorer
-from configs.inference_config import INFERENCE_CONFIG
+from core.kb.image_loader import content_hash
+from core.reasoning.counterfactuals.model_stack import (
+    DEFAULT_CALIBRATION, ConceptModelStack,
+)
+from core.reasoning.counterfactuals.orchestrator import CounterfactualReasoner
 
 
-def main():
-    parser = argparse.ArgumentParser()
+def main(*, explain=False):
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--query-text", required=True)
     parser.add_argument("--query-image", required=True)
     parser.add_argument("--contract", default="configs/evaluation_contract.yaml")
-    parser.add_argument("--kb-dir", default=INFERENCE_CONFIG["kb_dir"])
+    parser.add_argument("--kb-dir")
+    parser.add_argument("--device")
+    parser.add_argument("--calibration", type=Path, default=DEFAULT_CALIBRATION)
     args = parser.parse_args()
+    if not args.calibration.is_file():
+        parser.error(f"Calibration {args.calibration} is missing. Run eval-current first.")
+    calibration = json.loads(args.calibration.read_text())
+
     contract = load_eval_contract(args.contract)
+    stack = ConceptModelStack(contract, kb_dir=args.kb_dir, device=args.device)
+    runner = stack.make_runner(calibration)
+    explainer = None
+    if explain:
+        from core.reasoning.counterfactuals.explanation.gemini_explainer import (
+            GeminiCounterfactualExplainer,
+        )
+        explainer = GeminiCounterfactualExplainer(api_key=os.getenv("GEMINI_API_KEY"))
 
-
-    KB_DIR = args.kb_dir or contract["paths"]["kb_concept_dir"]
-    QUERY_TEXT = args.query_text
-    QUERY_IMAGE_PATH = args.query_image
-    DEVICE = INFERENCE_CONFIG["device"]
-
-    print("  Loading KB...")
-    index = faiss.read_index(f"{KB_DIR}/index.faiss")
-    with open(f"{KB_DIR}/metadata.json") as f:
-        metadata = json.load(f)
-
-    print("  Loading encoders + trained fusion...")
-    encoder = BioMedCLIPEncoder(
-    device=contract["environment"]["device"],
-    lora_path=contract["paths"]["models"]["lora_dir"],
-)
-
-    fusion = AdaptiveFusion().to(contract["environment"]["device"])
-    fusion.load_state_dict(torch.load(contract["paths"]["models"]["fusion_model_file"], map_location=contract["environment"]["device"]))
-    fusion.eval()
-    kb = KBRetriever(KB_DIR)
-    retriever = StabilityRetriever(kb.index, kb.metadata)
-
-    # ---------------- Encode query (original) ----------------
-    print("\n✓ Encoding query...")
-
-    img = Image.open(QUERY_IMAGE_PATH).convert("RGB")
-
-    with torch.no_grad():
-        img_emb = encoder.encode_image(img).unsqueeze(0)
-        txt_emb = encoder.encode_text(QUERY_TEXT).unsqueeze(0)
-
-    # ---------------- Level 1: Stability (original) ----------------
-    print("\n✓ Running Level 1: Counterfactual Stability...")
-    stability_runner = StabilityRunner(retriever, fusion)
-    stability_output = stability_runner.run(img_emb, txt_emb)
-
-    print("\n=== STABILITY OUTPUT ===")
-    print(json.dumps(stability_output, indent=2))
-
-    # ---------------- Level 2: Diagnostic Scoring (original) ----------------
-    print("\n✓ Running Level 2: Diagnostic Scoring...")
-    scorer = CounterfactualScorer()
-    scored = scorer.score(stability_output)
-
-    print("\n=== DIAGNOSTIC SCORES ===")
-    for s in scored:
-        print(s)
+    path = stack.resolve_image(args.query_image)
+    question = args.query_text.strip()
+    if not question:
+        parser.error("Query text must be nonempty")
+    with torch.inference_mode():
+        image = stack.encoder.encode_image_batch([stack.image_loader.load(path)])
+        text = stack.encoder.encode_text_batch([question])
+    reasoner = CounterfactualReasoner(runner, explainer=explainer)
+    output = reasoner.run(image, text, noise_seed=stack.noise_seed(content_hash(path), question))
+    print(json.dumps(output, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

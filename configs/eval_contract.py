@@ -8,6 +8,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONTRACT_PATH = REPO_ROOT / "configs" / "evaluation_contract.yaml"
 
 
+def model_artifact_paths(lora_dir, fusion_file):
+    lora_dir = Path(lora_dir)
+    return {
+        "lora_adapter": lora_dir / "adapter_model.safetensors",
+        "lora_config": lora_dir / "adapter_config.json",
+        "fusion_checkpoint": Path(fusion_file),
+    }
+
+
 def load_eval_contract(contract_path: Union[str, Path] = DEFAULT_CONTRACT_PATH) -> Dict[str, Any]:
     path = Path(contract_path)
 

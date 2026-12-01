@@ -75,6 +75,8 @@ class ConstraintExtractor:
     def _prototype_support(top_metadata: Optional[Dict[str, Any]]) -> float:
         if not isinstance(top_metadata, dict):
             return 0.0
+        if "unique_image_support" in top_metadata:
+            return float(top_metadata["unique_image_support"])
         if "num_images" in top_metadata:
             try:
                 return float(top_metadata["num_images"])
@@ -83,6 +85,26 @@ class ConstraintExtractor:
         if isinstance(top_metadata.get("image_paths"), list):
             return float(len([p for p in top_metadata["image_paths"] if p]))
         return 1.0
+
+    def evaluate_gate(self, scores, robustness_level):
+        violations = {axis: score < self.thresholds[axis] for axis, score in scores.items()}
+        weighted_total = sum(scores[axis] * self.weights[axis] for axis in scores)
+        aggregate = float(weighted_total / max(sum(self.weights[axis] for axis in scores), 1e-9))
+        violation_count = sum(violations.values())
+        triggers = {
+            "low_aggregate": aggregate < self.overall_threshold,
+            "multiple_axis_violations": violation_count >= 2,
+            "high_perturbation_sensitivity": robustness_level == "low",
+            "moderate_sensitivity_with_axis_violation": (
+                robustness_level == "medium" and violation_count >= 1
+            ),
+        }
+        return {
+            "violations": violations,
+            "aggregate_score": aggregate,
+            "overall_violation": any(triggers.values()),
+            "triggers": triggers,
+        }
 
     def extract(
         self,
@@ -124,45 +146,6 @@ class ConstraintExtractor:
             "ood_validity":                 float(np.clip(ood_validity, 0.0, 1.0)),
         }
 
-        violations       = {k: bool(v < self.thresholds.get(k, 0.5)) for k, v in scores.items()}
-        aggregate        = float(
-            sum(scores[k] * self.weights.get(k, 0.0) for k in scores)
-            / max(sum(self.weights.get(k, 0.0) for k in scores), 1e-9)
-        )
-        critical_failures = sum(1 for v in violations.values() if v)
-
-        # ── Overall violation: four independent triggers ──────────────────────
-        #
-        # THE BUG IN THE PREVIOUS VERSION:
-        # Trigger 3 was: (unstable AND critical_failures >= 1)
-        # This never fired for itichy eyelid / skin growth / swollen eye because
-        # they had critical_failures = 0 — none of the 5 constraint axes (concentration,
-        # modality_consistency, boundary_proximity, diversity, ood_validity) actually
-        # measures JSD. The constraint axes and the JSD probing are completely
-        # decoupled by design. So a case can have no_image JSD = 0.43 (robustness=low)
-        # while all 5 axes pass, giving critical_failures = 0 and Trigger 3 = False.
-        #
-        # THE FIX:
-        # robustness_level="low" is itself a direct trigger, with no additional
-        # condition on critical_failures. This correctly cross-links the JSD probing
-        # result into the overall_violation flag.
-        # robustness_level="medium" + any single constraint axis failure also triggers,
-        # since medium robustness means the system is borderline and an axis failure
-        # confirms it is unsafe.
-        #
-        # Why not flag medium robustness unconditionally?
-        # skin rash has medium robustness (JSD 0.11-0.12) but aggregate 0.71 and
-        # no axis failures — it is a genuinely borderline case where the system is
-        # uncertain but not clearly broken. Requiring a constraint failure to confirm
-        # before flagging is the right conservative choice for medium cases.
-        overall_violation = bool(
-            aggregate < self.overall_threshold              # T1: weighted score failed
-            or critical_failures >= 2                       # T2: multiple axes failed
-            or robustness_level == "low"                    # T3: JSD probing says unstable
-            or (robustness_level == "medium"                # T4: borderline + any axis
-                and critical_failures >= 1)
-        )
-
         return {
             "cluster_distribution": cluster_distribution_constraint(retrieved_metadata),
             "modality_consistency": modality,
@@ -170,9 +153,7 @@ class ConstraintExtractor:
             "evidence_diversity":   evidence_diversity_constraint(retrieved_metadata),
             "distribution_check":   dist_check,
             "scores":               scores,
-            "violations":           violations,
-            "aggregate_score":      aggregate,
-            "overall_violation":    overall_violation,
+            **self.evaluate_gate(scores, robustness_level),
             "thresholds":           self.thresholds,
             "weights":              self.weights,
             "robustness_level":     robustness_level,

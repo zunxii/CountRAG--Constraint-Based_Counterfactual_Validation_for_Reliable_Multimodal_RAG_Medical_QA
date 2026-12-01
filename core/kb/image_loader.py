@@ -1,5 +1,7 @@
-from PIL import Image
+import hashlib
+
 from pathlib import Path
+from PIL import Image
 
 
 class ImageLoader:
@@ -7,23 +9,21 @@ class ImageLoader:
         self.image_root = Path(image_root)
 
     def load(self, image_path: str):
-        """
-        image_path may be:
-        - filename only (e.g. xxx.jpg)
-        - relative path
-        - absolute path
-        """
+        with Image.open(resolve_image_path(self.image_root, image_path)) as image:
+            return image.convert("RGB")
 
-        p = Path(image_path)
 
-        # Case 1: absolute or relative path exists
-        if p.exists():
-            final_path = p
+def content_hash(path):
+    with Path(path).open("rb") as stream:
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
-        # Case 2: filename only → prepend image_root
-        else:
-            final_path = self.image_root / p
-            if not final_path.exists():
-                raise FileNotFoundError(f"Image not found: {image_path}")
 
-        return Image.open(final_path).convert("RGB")
+def resolve_image_path(image_root, image_path):
+    path = Path(image_path)
+    for candidate in (path, image_root / path, image_root / path.name):
+        if candidate.is_file():
+            return candidate.resolve()
+    raise FileNotFoundError(f"Image not found: {image_path}")

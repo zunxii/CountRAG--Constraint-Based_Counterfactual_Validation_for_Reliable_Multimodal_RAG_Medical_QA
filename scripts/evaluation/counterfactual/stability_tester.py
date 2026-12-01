@@ -43,10 +43,7 @@ class StabilityTester:
         self.kb_mode = self.kb_retriever.kb_mode
         self.kb_metadata = self.kb_retriever.metadata
 
-        self.stability_retriever = StabilityRetriever(
-            self.kb_retriever.index,
-            self.kb_retriever.metadata,
-        )
+        self.stability_retriever = StabilityRetriever.from_kb(self.kb_retriever)
 
         self._kb_centroid = self._compute_kb_centroid()
         self._support_reference = self._compute_support_reference()
@@ -78,6 +75,7 @@ class StabilityTester:
             kb_centroid=self._kb_centroid,
             support_reference=self._support_reference,
             ood_threshold=self._ood_threshold_95,
+            perturbation_reference="prototype" if self.kb_retriever.kb_mode == "concept" else "zero",
         )
 
     def _extract_vector(self, entry: Dict[str, Any]) -> Optional[np.ndarray]:

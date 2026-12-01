@@ -13,7 +13,7 @@ from tqdm import tqdm
 
 from core.kb.schema import KBEntry
 from core.kb.text_processor import TextProcessor
-from core.kb.image_loader import ImageLoader
+from core.kb.image_loader import ImageLoader, content_hash
 from core.kb.index import KBIndex
 from core.kb.storage import KBStorage
 from core.kb.report import BuildReport
@@ -37,10 +37,12 @@ class KBBuilder:
         device: str = "cpu",
         mode: str = "concept",  # 'flat' or 'concept'
         aggregation_method: str = "mean",  # for concept mode
+        group_by_category: bool = False,
     ):
         self.device = device
         self.mode = mode
         self.aggregation_method = aggregation_method
+        self.group_by_category = group_by_category
 
         self.image_encoder = image_encoder
         self.text_encoder = text_encoder
@@ -74,7 +76,8 @@ class KBBuilder:
         print("\n" + "="*70)
         print(f"BUILDING KB - MODE: {self.mode.upper()}")
         if self.mode == "concept":
-            print("Grouping images by canonical descriptions")
+            print("Grouping images by category" if self.group_by_category else
+                  "Grouping images by canonical descriptions")
         print("="*70 + "\n")
 
         if self.mode == "flat":
@@ -111,7 +114,7 @@ class KBBuilder:
         """NEW concept-based KB building (groups by description)"""
         
         # PHASE 1: Group by description
-        print("[1/4] Grouping by canonical description...")
+        print("[1/4] Preparing concept groups...")
         description_groups = self._group_by_description(csv_path)
         
         print(f"✓ Found {len(description_groups)} unique concepts")
@@ -144,16 +147,22 @@ class KBBuilder:
                 description = row.get("description", "").strip()
                 canonical_text = self.text_processor.combine_text(context, description)
                 
-                if len(canonical_text) < 10:
+                category = row.get("category", "").strip()
+                if self.group_by_category:
+                    if not category:
+                        raise ValueError("Category is missing from the training manifest")
+                    canonical_text = canonical_text or category
+                elif len(canonical_text) < 10:
                     continue
                 
                 # Hash for grouping
                 desc_hash = hashlib.md5(canonical_text.encode()).hexdigest()[:12]
                 
-                groups[desc_hash].append({
+                group_key = category if self.group_by_category else desc_hash
+                groups[group_key].append({
                     'image_path': row.get("image_path", "").strip(),
                     'canonical_text': canonical_text,
-                    'diagnosis': row.get("category", "").strip(),
+                    'diagnosis': category,
                     'context': context,
                     'description': description,
                 })
@@ -172,7 +181,7 @@ class KBBuilder:
             diagnosis = first_row['diagnosis']
             canonical_text = first_row['canonical_text']
             
-            concept_id = f"{diagnosis}_{desc_hash}"
+            concept_id = diagnosis if self.group_by_category else f"{diagnosis}_{desc_hash}"
             
             # Initialize concept
             self.concepts[concept_id] = {
@@ -186,11 +195,22 @@ class KBBuilder:
             }
             
             # Encode all images for this concept
+            seen_images = set()
+            hashes = {}
             for row in rows:
                 img_path = self.image_root / row['image_path']
                 
                 if not img_path.exists():
+                    if self.group_by_category:
+                        raise FileNotFoundError(img_path)
                     continue
+                if self.group_by_category:
+                    if img_path not in hashes:
+                        hashes[img_path] = content_hash(img_path)
+                    image_hash = hashes[img_path]
+                    if image_hash in seen_images:
+                        continue
+                    seen_images.add(image_hash)
                 
                 try:
                     image = self.image_loader.load(img_path)
@@ -203,6 +223,8 @@ class KBBuilder:
                     self.concepts[concept_id]['image_embeddings'].append(img_emb_np)
                     
                 except Exception as e:
+                    if self.group_by_category:
+                        raise
                     self.report.log_failure(-1, f"Image error: {e}")
                     continue
             

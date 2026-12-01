@@ -230,8 +230,9 @@ def countrag_retrieve(query_text: str, image_path: str,
 
     # Counterfactual stability
     try:
-        stab_retriever = StabilityRetriever(retriever.index, retriever.metadata)
-        runner = StabilityRunner(stab_retriever, fusion, device=device, top_k=10)
+        stab_retriever = StabilityRetriever.from_kb(retriever)
+        runner = StabilityRunner(stab_retriever, fusion, device=device, top_k=10,
+                                 perturbation_reference="prototype" if retriever.kb_mode == "concept" else "zero")
         stab_out = runner.run(img_emb, txt_emb)
 
         js_no_text = stab_out["stability"]["js_divergence"].get("no_text", 0.5)

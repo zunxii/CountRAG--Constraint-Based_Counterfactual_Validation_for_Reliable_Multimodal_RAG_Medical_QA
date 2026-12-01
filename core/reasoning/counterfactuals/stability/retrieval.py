@@ -5,9 +5,24 @@ import numpy as np
 
 
 class StabilityRetriever:
-    def __init__(self, index, metadata):
+    def __init__(self, index, metadata, modality_prototypes=None):
         self.index = index
         self.metadata = metadata
+        if not metadata or index.ntotal != len(metadata):
+            raise ValueError("The stability index and metadata must contain the same nonzero number of entries")
+        self.modality_prototypes = modality_prototypes
+
+    @classmethod
+    def from_kb(cls, kb):
+        prototypes = None
+        if kb.kb_mode == "concept":
+            prototypes = {}
+            for modality in ("image", "text"):
+                vectors = np.load(kb.kb_dir / f"{modality}_embeddings.npy")
+                if vectors.shape != (len(kb.metadata), kb.index.d) or not np.isfinite(vectors).all():
+                    raise ValueError(f"Invalid {modality} prototypes in {kb.kb_dir}")
+                prototypes[modality] = vectors
+        return cls(kb.index, kb.metadata, prototypes)
 
     def retrieve(self, emb, top_k=10):
         q = emb.detach().cpu().numpy().astype("float32")
@@ -46,15 +61,18 @@ class StabilityRetriever:
         probs = probs / (probs.sum() + 1e-12)
 
         dist = {}
-        for p, i in zip(probs, idxs[0]):
+        category_scores = {}
+        for score, p, i in zip(raw, probs, idxs[0]):
             if i < 0 or i >= len(self.metadata):
                 continue
             meta = self.metadata[int(i)]
             label = meta.get("diagnosis_label", "unknown")
             dist[label] = dist.get(label, 0.0) + float(p)
+            category_scores.setdefault(label, float(score))
 
         return {
             "distribution": dist,
+            "scores": category_scores,
             "num_clusters": len(dist),
             "top_label": max(dist, key=dist.get) if dist else "unknown",
             "top_prob": max(dist.values()) if dist else 0.0,

@@ -47,6 +47,8 @@ class EvaluationQueryDataset:
                     'combined_text': question,  # ✅ ONLY QUESTION!
                     'original_index': idx
                 }
+                if row.get("group_id"):
+                    query["group_id"] = row["group_id"].strip()
                 queries.append(query)
         
         return queries

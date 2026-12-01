@@ -1,50 +1,27 @@
-"""
-CounterfactualReasoner Orchestrator - UPDATED with constraints
+"""Release the canonical retrieval result according to the shared gate."""
 
-Changes:
-1. Pass constraints through to output
-2. Maintain backward compatibility
-3. Include constraints in explanation input
-"""
 
 class CounterfactualReasoner:
-    def __init__(self, stability_runner, scorer, explainer=None):
+    def __init__(self, stability_runner, scorer=None, explainer=None):
         self.stability_runner = stability_runner
         self.scorer = scorer
-        self.explainer = explainer  # Gemini (optional)
+        self.explainer = explainer
 
-    def run(self, img_emb, txt_emb):
-        """
-        Run counterfactual reasoning with constraints.
-        
-        Returns stability, ranked hypotheses, constraints, and optional explanation.
-        """
-        # Run stability analysis (now includes constraints)
-        stability = self.stability_runner.run(img_emb, txt_emb)
-        
-        # Score hypotheses
-        ranked = self.scorer.score(stability)
-
-        # Build output
+    def run(self, img_emb, txt_emb, *, noise_seed=None):
+        stability = self.stability_runner.run(img_emb, txt_emb, noise_seed=noise_seed)
+        decision = stability["decision"]
         output = {
+            "decision": decision,
             "stability": stability,
-            "ranked_hypotheses": [h.__dict__ for h in ranked],
+            "constraints": stability["constraints"],
+            "retrieved_metadata": stability["retrieved"],
+            "ranked_hypotheses": stability["retrieved"],
         }
-        
-        # NEW: Include constraints if available
-        if "constraints" in stability:
-            output["constraints"] = stability["constraints"]
-        
-        # NEW: Include retrieved metadata if available
-        if "retrieved" in stability:
-            output["retrieved_metadata"] = stability["retrieved"]
-
-        # Generate explanation if explainer provided
-        if self.explainer:
+        if self.scorer is not None:
+            output["diagnostic_scores"] = [item.__dict__ for item in self.scorer.score(stability)]
+        if self.explainer is not None and decision["status"] == "accept":
             try:
-                explanation = self.explainer.explain(output)
-                output["explanation"] = explanation.__dict__
-            except Exception as e:
-                output["explanation_error"] = str(e)
-
+                output["explanation"] = self.explainer.explain(output).__dict__
+            except Exception as exc:
+                output["explanation_error"] = str(exc)
         return output

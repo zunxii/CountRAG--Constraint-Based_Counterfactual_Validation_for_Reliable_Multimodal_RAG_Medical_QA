@@ -1,13 +1,13 @@
 """
 Fusion Training - FIXED: Uses ONLY question + image (NO LEAKAGE)
 """
-import os
+import argparse
 import csv
 import json
 from pathlib import Path
 import torch
 import torch.nn.functional as F
-from torch.utils.data import Dataset, DataLoader, random_split
+from torch.utils.data import Dataset, DataLoader, TensorDataset, random_split
 from tqdm import tqdm
 from PIL import Image
 import matplotlib.pyplot as plt
@@ -33,15 +33,6 @@ LR = 1e-4
 TEMPERATURE = 0.07
 VAL_SPLIT = 0.1
 PATIENCE = 3
-
-os.makedirs(Path(OUTPUT_PATH).parent, exist_ok=True)
-os.makedirs(PLOTS_DIR, exist_ok=True)
-
-if DEVICE == "mps":
-    print(f"Device: {DEVICE} (Apple Silicon GPU)")
-else:
-    print(f"Device: {DEVICE}")
-print("✓ FIXED: Using ONLY question + image (no context/description)")
 
 # ============================================================================
 # DATASET - FIXED TO USE ONLY QUESTION
@@ -96,61 +87,40 @@ def contrastive_loss(a, b, temperature):
 # ============================================================================
 # TRAINING
 # ============================================================================
-def train_epoch(fusion, encoder, loader, optimizer, device):
-    fusion.train()
-    total_loss = 0.0
-    num_batches = 0
-    
-    pbar = tqdm(loader, desc="Training")
-    for image_paths, texts in pbar:
-        try:
-            images = [Image.open(p).convert("RGB") for p in image_paths]
-            
-            with torch.no_grad():
-                img_emb = encoder.encode_image_batch(images)
-                txt_emb = encoder.encode_text_batch(texts)
-            
-            fused = fusion(img_emb, txt_emb)
-            loss = contrastive_loss(fused, txt_emb, TEMPERATURE)
-            
-            optimizer.zero_grad()
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(fusion.parameters(), 1.0)
-            optimizer.step()
-            
-            total_loss += loss.item()
-            num_batches += 1
-            pbar.set_postfix({'loss': f'{loss.item():.4f}'})
-            
-        except Exception as e:
-            print(f"\nBatch error: {e}")
-            continue
-    
-    return total_loss / num_batches if num_batches > 0 else 0.0
+def cache_embeddings(dataset, encoder, batch_size):
+    loader = DataLoader(dataset, batch_size=batch_size, collate_fn=fusion_collate_fn)
+    images, texts = {}, {}
+    for paths, questions in tqdm(loader, desc="Encoding frozen inputs"):
+        new_paths = list(dict.fromkeys(path for path in paths if path not in images))
+        new_questions = list(dict.fromkeys(text for text in questions if text not in texts))
+        if new_paths:
+            batch = [Image.open(path).convert("RGB") for path in new_paths]
+            images.update(zip(new_paths, encoder.encode_image_batch(batch).cpu(), strict=True))
+        if new_questions:
+            texts.update(zip(new_questions, encoder.encode_text_batch(new_questions).cpu(), strict=True))
+    return TensorDataset(
+        torch.stack([images[path] for path, _ in dataset]),
+        torch.stack([texts[text] for _, text in dataset]),
+    )
 
-def validate(fusion, encoder, loader, device):
-    fusion.eval()
-    total_loss = 0.0
-    num_batches = 0
-    
-    with torch.no_grad():
-        for image_paths, texts in tqdm(loader, desc="Validating"):
-            try:
-                images = [Image.open(p).convert("RGB") for p in image_paths]
-                
-                img_emb = encoder.encode_image_batch(images)
-                txt_emb = encoder.encode_text_batch(texts)
-                
-                fused = fusion(img_emb, txt_emb)
-                loss = contrastive_loss(fused, txt_emb, TEMPERATURE)
-                
-                total_loss += loss.item()
-                num_batches += 1
-                
-            except:
-                continue
-    
-    return total_loss / num_batches if num_batches > 0 else 0.0
+
+def run_epoch(fusion, loader, device, optimizer=None):
+    fusion.train(optimizer is not None)
+    losses = []
+    with torch.set_grad_enabled(optimizer is not None):
+        for images, texts in loader:
+            images, texts = images.to(device), texts.to(device)
+            loss = contrastive_loss(fusion(images, texts), texts, TEMPERATURE)
+            if optimizer is not None:
+                optimizer.zero_grad()
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(fusion.parameters(), 1.0)
+                optimizer.step()
+            losses.append(loss.item())
+    if not losses:
+        raise ValueError("No batches were processed")
+    return sum(losses) / len(losses)
+
 
 def plot_training_curves(history, save_path):
     epochs = [h['epoch'] for h in history]
@@ -172,7 +142,13 @@ def plot_training_curves(history, save_path):
 # ============================================================================
 # MAIN
 # ============================================================================
-def train():
+def train(args):
+    output_path = Path(args.output_path)
+    plots_dir = Path(args.plots_dir)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    plots_dir.mkdir(parents=True, exist_ok=True)
+    torch.manual_seed(args.seed)
+    device = args.device
     print("="*70)
     print("FUSION TRAINING - FIXED VERSION")
     print("Uses ONLY: question + image (NO context/description)")
@@ -180,54 +156,50 @@ def train():
     
     # Load encoder
     print("\n[1/4] Loading frozen encoder...")
-    encoder = BioMedCLIPEncoder(device=DEVICE)
+    encoder = BioMedCLIPEncoder(device=device, lora_path=args.lora_dir)
     encoder.model.eval()
     for p in encoder.model.parameters():
         p.requires_grad = False
     
     # Init fusion
     print("\n[2/4] Initializing fusion...")
-    fusion = AdaptiveFusion().to(DEVICE)
+    fusion = AdaptiveFusion().to(device)
     print(f"✓ Params: {sum(p.numel() for p in fusion.parameters()):,}")
     
     # Load dataset
     print("\n[3/4] Loading dataset...")
-    full_dataset = FusionDataset(CSV_PATH, IMAGE_ROOT)
-    
-    val_size = int(VAL_SPLIT * len(full_dataset))
-    train_size = len(full_dataset) - val_size
-    train_dataset, val_dataset = random_split(
-        full_dataset, [train_size, val_size],
-        generator=torch.Generator().manual_seed(42)
-    )
-    
-    train_loader = DataLoader(
-        train_dataset, batch_size=BATCH_SIZE,
-        shuffle=True, collate_fn=fusion_collate_fn, num_workers=2
-    )
-    val_loader = DataLoader(
-        val_dataset, batch_size=BATCH_SIZE,
-        shuffle=False, collate_fn=fusion_collate_fn, num_workers=2
-    )
-    
-    print(f"✓ Train: {train_size}, Val: {val_size}")
-    
-    # Train
-    print("\n[4/4] Starting training...")
+    train_dataset = FusionDataset(args.train_csv, args.image_root)
+    if args.dev_csv:
+        val_dataset = FusionDataset(args.dev_csv, args.image_root)
+    else:
+        val_size = int(VAL_SPLIT * len(train_dataset))
+        train_dataset, val_dataset = random_split(
+            train_dataset, [len(train_dataset) - val_size, val_size],
+            generator=torch.Generator().manual_seed(args.seed),
+        )
+    if not len(train_dataset) or not len(val_dataset):
+        raise ValueError("Fusion needs nonempty training and development splits")
+
+    train_features = cache_embeddings(train_dataset, encoder, args.batch_size)
+    dev_features = cache_embeddings(val_dataset, encoder, args.batch_size)
+    train_loader = DataLoader(train_features, batch_size=args.batch_size, shuffle=True)
+    val_loader = DataLoader(dev_features, batch_size=args.batch_size)
+    print(f"Train: {len(train_features)}, development: {len(dev_features)}")
+
     optimizer = torch.optim.AdamW(fusion.parameters(), lr=LR, weight_decay=0.01)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     
     best_val_loss = float('inf')
     patience_counter = 0
     history = []
     
-    for epoch in range(EPOCHS):
+    for epoch in range(args.epochs):
         print(f"\n{'='*70}")
-        print(f"Epoch {epoch+1}/{EPOCHS}")
+        print(f"Epoch {epoch+1}/{args.epochs}")
         print(f"{'='*70}")
         
-        train_loss = train_epoch(fusion, encoder, train_loader, optimizer, DEVICE)
-        val_loss = validate(fusion, encoder, val_loader, DEVICE)
+        train_loss = run_epoch(fusion, train_loader, device, optimizer)
+        val_loss = run_epoch(fusion, val_loader, device)
         scheduler.step()
         
         print(f"\nEpoch {epoch+1}:")
@@ -245,7 +217,7 @@ def train():
             best_val_loss = val_loss
             patience_counter = 0
             print(f"  ✓ Best! Saving...")
-            torch.save(fusion.state_dict(), OUTPUT_PATH)
+            torch.save(fusion.state_dict(), output_path)
         else:
             patience_counter += 1
         
@@ -254,17 +226,35 @@ def train():
             break
     
     # Save history
-    with open(Path(OUTPUT_PATH).parent / "training_history.json", 'w') as f:
+    with open(Path(output_path).parent / "training_history.json", 'w') as f:
         json.dump(history, f, indent=2)
     
     # Plot
-    plot_training_curves(history, Path(PLOTS_DIR) / "fusion_training_curves.png")
+    plot_training_curves(history, plots_dir / "fusion_training_curves.png")
     
     print("\n" + "="*70)
     print("✓ TRAINING COMPLETE")
     print(f"✓ Best val: {best_val_loss:.4f}")
-    print(f"✓ Model: {OUTPUT_PATH}")
+    print(f"✓ Model: {output_path}")
     print("="*70)
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--train-csv", default=CSV_PATH)
+    parser.add_argument("--dev-csv")
+    parser.add_argument("--image-root", default=IMAGE_ROOT)
+    parser.add_argument("--device", default=DEVICE)
+    parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--plots-dir", default=PLOTS_DIR)
+    parser.add_argument("--output-path", default=OUTPUT_PATH)
+    parser.add_argument("--lora-dir")
+    args = parser.parse_args()
+    if args.epochs < 1 or args.batch_size < 2:
+        parser.error("Use at least one epoch and a batch size of at least two")
+    train(args)
+
+
 if __name__ == "__main__":
-    train()
+    main()

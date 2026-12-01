@@ -52,6 +52,12 @@ Examples:
     
     subparsers = parser.add_subparsers(dest="command", help="Command to execute")
     
+    from scripts.pipeline import study
+
+    study.add_arguments(subparsers.add_parser(
+        "study", help="Prepare and run a grouped benchmark in one output directory"
+    ))
+
     # ========================================
     # TRAINING COMMANDS
     # ========================================
@@ -99,11 +105,20 @@ Examples:
     # ========================================
     # COMPREHENSIVE EVALUATION COMMANDS 
     # ========================================
+    current = subparsers.add_parser(
+        "eval-current", help="Evaluate the existing concept model and reliability gate together"
+    )
+    for option in ("contract", "kb-dir", "device", "output-dir"):
+        current.add_argument(f"--{option}")
+    current.add_argument("--split", choices=("dev", "test"))
+    for option in ("limit", "batch-size", "threads", "bootstrap-repeats"):
+        current.add_argument(f"--{option}", type=int)
+
     eval_retrieval_parser = subparsers.add_parser(
         "eval-retrieval",
         help="Comprehensive retrieval evaluation"
     )
-    eval_retrieval_parser.add_argument("--kb-dir", default="outputs/kb/kb_final_v2")
+    eval_retrieval_parser.add_argument("--kb-dir")
     eval_retrieval_parser.add_argument("--output-dir", default="outputs/evaluation/retrieval")
     
     eval_encoders_parser = subparsers.add_parser(
@@ -150,18 +165,15 @@ Examples:
     infer_parser.add_argument("--kb-dir", default="outputs/kb/kb_final_v2")
     infer_parser.add_argument("--top-k", type=int, default=5)
     
-    reason_parser = subparsers.add_parser(
-        "reason",
-        help="Run counterfactual reasoning"
-    )
-    reason_parser.add_argument("--query-text", required=True)
-    reason_parser.add_argument("--query-image", required=True)
-    reason_parser.add_argument("--kb-dir", default="outputs/kb/kb_final_v2")
-    
-    subparsers.add_parser(
-        "reason-full",
-        help="Run full pipeline with Gemini explanation"
-    )
+    for name, help_text in (
+        ("reason", "Run calibrated counterfactual reasoning"),
+        ("reason-full", "Run calibrated reasoning with an explanation for accepted results"),
+    ):
+        reason_parser = subparsers.add_parser(name, help=help_text)
+        reason_parser.add_argument("--query-text", required=True)
+        reason_parser.add_argument("--query-image", required=True)
+        for option in ("contract", "kb-dir", "device", "calibration"):
+            reason_parser.add_argument(f"--{option}")
     
     # # ========================================
     # # EVALUATION COMMANDS (Altered to avoid confusion)
@@ -190,6 +202,10 @@ Examples:
     # ========================================
     # Execute Commands (just call existing scripts)
     # ========================================
+    if args.command == "study":
+        study.run(args)
+        return 0
+
     if args.command == "train-lora":
         print(" Running: scripts/training/train_lora.py")
         return run_script("scripts/training/train_lora.py")
@@ -225,18 +241,12 @@ Examples:
         
         return run_script("scripts/inference/run_single_query.py", script_args)
         
-    elif args.command == "reason":
-        print(" Running: scripts/inference/run_counterfactuals.py")
-        script_args = [
-            "--query-text", args.query_text,
-            "--query-image", args.query_image,
-            "--kb-dir", args.kb_dir
-        ]
-        return run_script("scripts/inference/run_counterfactuals.py", script_args)
-        
-    elif args.command == "reason-full":
-        print(" Running: scripts/inference/run_counterfactual_pipeline.py")
-        return run_script("scripts/inference/run_counterfactual_pipeline.py")
+    elif args.command in {"reason", "reason-full"}:
+        script = (
+            "run_counterfactuals.py" if args.command == "reason"
+            else "run_counterfactual_pipeline.py"
+        )
+        return run_script(f"scripts/inference/{script}", _forward_options(args))
         
     # elif args.command == "evaluate-retrieval": (REMOVED TO AVOID CONFUSION)
     #     print(" Running: scripts/evaluation/run_retrieval_eval.py")
@@ -260,10 +270,13 @@ Examples:
         return run_script("scripts/pipeline/run_pipeline.py", 
                          _build_pipeline_args(args))
     
+    elif args.command == "eval-current":
+        return subprocess.run([sys.executable, "-m", "scripts.evaluation.current_model",
+                               *_forward_options(args)]).returncode
+
     elif args.command == "eval-retrieval":
         print(" Running Retrieval Evaluation")
-        return run_script("scripts/evaluation/retrieval/run_eval.py",
-                         ["--kb-dir", args.kb_dir, "--output-dir", args.output_dir])
+        return run_script("scripts/evaluation/retrieval/run_eval.py", _forward_options(args))
     
     elif args.command == "eval-encoders":
         print(" Running Encoder Evaluation")
@@ -294,6 +307,15 @@ Examples:
         if args.no_noisy:
             script_args.append("--no-noisy")
         return run_script("scripts/evaluation/constraints/run_eval.py", script_args)
+
+def _forward_options(args):
+    return [
+        token
+        for key, value in vars(args).items()
+        if key != "command" and value is not None
+        for token in (f"--{key.replace('_', '-')}", str(value))
+    ]
+
 
 def _build_pipeline_args(args):
     script_args = []

@@ -103,14 +103,16 @@ contract = load_eval_contract("configs/evaluation_contract.yaml")
 kb_dir = contract["paths"]["kb_concept_dir"]
 
 kb_retriever = KBRetriever(kb_dir)
-stability_retriever = StabilityRetriever(kb_retriever.index, kb_retriever.metadata)
+stability_retriever = StabilityRetriever.from_kb(kb_retriever)
 
 fusion = AdaptiveFusion()
 fusion.load_state_dict(torch.load(contract["paths"]["models"]["fusion_model_file"], map_location="cpu"))
 fusion.eval()
 
-runner_base = StabilityRunner(stability_retriever, fusion, contract=contract, device="cpu", top_k=10)
-runner_lora = StabilityRunner(stability_retriever, fusion, contract=contract, device="cpu", top_k=10)
+runner_base = StabilityRunner(stability_retriever, fusion, contract=contract, device="cpu", top_k=10,
+                              perturbation_reference="prototype" if kb_retriever.kb_mode == "concept" else "zero")
+runner_lora = StabilityRunner(stability_retriever, fusion, contract=contract, device="cpu", top_k=10,
+                              perturbation_reference="prototype" if kb_retriever.kb_mode == "concept" else "zero")
 
 with torch.no_grad():
     img_emb_base = base_encoder.encode_image(__import__("PIL.Image", fromlist=["Image"]).new("RGB", (224,224))).unsqueeze(0)

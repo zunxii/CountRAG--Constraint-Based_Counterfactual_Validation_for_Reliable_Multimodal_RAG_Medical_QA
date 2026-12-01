@@ -66,7 +66,8 @@ The repository uses `main.py` as the entry point. The documented commands includ
 - `python main.py infer --query-text "..."`
 - `python main.py infer --query-text "..." --query-image path/to/image.jpg`
 - `python main.py reason --query-text "..." --query-image path/to/image.jpg`
-- `python main.py reason-full`
+- `python main.py reason-full --query-text "..." --query-image path/to/image.jpg`
+- `python main.py eval-current`
 - `python main.py eval-retrieval`
 - `python main.py eval-encoders`
 - `python main.py eval-counterfactual`
@@ -106,6 +107,38 @@ The `kb.md` document describes the dataset split used in this codebase as:
 It also shows outputs being written to `outputs/models/` and `outputs/kb/`. citeturn431453view2turn916758view0
 
 ## Evaluation
+
+### Grouped studies
+
+Run these commands from the repository root on the GPU system. Each study keeps its split manifests, model checkpoints or checkpoint references, knowledge base, and evaluation artifacts under a single run directory.
+
+```bash
+python main.py study --dataset clipsyntel --run-dir outputs/studies/clipsyntel
+```
+
+This prepares grouped manifests, trains LoRA and adaptive fusion, builds the concept knowledge base from training data, and evaluates the development split. Fusion uses cached features from the same adapted encoder that builds and queries the knowledge base. If the encoder or fusion weights change, rebuild the knowledge base. A successful stage can be reused by omitting it from a later `--stages` list.
+
+Once the experimental choices are frozen, evaluate the held-out split.
+
+```bash
+python main.py study --dataset clipsyntel --run-dir outputs/studies/clipsyntel --stages eval
+```
+
+For PAD-UFES-20, supply the extracted image directory and the original metadata CSV. The same pipeline creates patient-grouped manifests and uses the CLIPSyntel weights to construct a PAD-UFES-20 knowledge base from its training patients. The PAD development run uses a distance cutoff computed from its training patients, so this protocol measures transfer with a target-domain knowledge base and calibration.
+
+```bash
+python main.py study --dataset pad-ufes-20 --run-dir outputs/studies/pad +  --metadata /path/to/metadata.csv --image-root /path/to/images +  --reuse-models-from outputs/studies/clipsyntel/contract.yaml
+
+python main.py study --dataset pad-ufes-20 --run-dir outputs/studies/pad --stages eval
+```
+
+Use `--device cpu` for a local smoke test and `--eval-limit 8` to write a small evaluation alongside the full-run directories. Image grouping checks exact file contents. Near-duplicate detection is a separate analysis.
+
+### Historical evaluation
+
+Run `python main.py eval-current` to evaluate the existing LoRA checkpoint, fusion checkpoint, and concept knowledge base on the full historical CLIPSyntel holdout. The run writes retrieval and abstention metrics, per-query predictions, and inference calibration to `outputs/evaluation/current_model/`. The summary includes a sensitivity analysis that excludes exact train-image duplicates. Use `--output-dir` to write a fresh rerun and `--limit` for a smoke test.
+
+`python main.py reason` uses the same concept predictor and gate with the saved calibration. Pass `--calibration path/to/calibration.json` when using calibration from a custom evaluation directory.
 
 The evaluation guide reports these outputs and metrics:
 

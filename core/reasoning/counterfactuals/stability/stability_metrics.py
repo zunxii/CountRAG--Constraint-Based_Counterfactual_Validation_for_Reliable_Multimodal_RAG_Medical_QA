@@ -75,9 +75,11 @@ def stability_report(baseline: dict, variants: dict) -> dict:
 
     return {
         "js_divergence": divergences,
-        "robustness_level": (
-            "high" if max_div < 0.15
-            else "medium" if max_div < 0.30
-            else "low"
-        ),
+        "robustness_level": robustness_level(max_div),
     }
+
+
+def robustness_level(max_div: float) -> str:
+    if max_div < 0.15:
+        return "high"
+    return "medium" if max_div < 0.30 else "low"
