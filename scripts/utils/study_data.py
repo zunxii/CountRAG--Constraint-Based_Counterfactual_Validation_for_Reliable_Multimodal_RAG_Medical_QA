@@ -2,6 +2,9 @@
 
 import csv
 import hashlib
+import json
+import re
+import unicodedata
 from pathlib import Path
 
 from sklearn.model_selection import StratifiedGroupKFold
@@ -9,7 +12,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from core.kb.image_loader import content_hash, resolve_image_path
 
 
-FIELDS = ("Question", "Question_summ", "image_path", "category", "context", "description", "group_id")
+FIELDS = ("Question", "Question_summ", "image_path", "category", "context", "description", "group_id", "question_type", "source_id")
 PAD_LABELS = {
     "ACK": "Actinic keratosis", "BCC": "Basal cell carcinoma", "MEL": "Melanoma",
     "NEV": "Melanocytic nevus", "SCC": "Squamous cell carcinoma", "SEK": "Seborrheic keratosis",
@@ -47,11 +50,52 @@ def pad_ufes_row(row):
     }
 
 
-def read_dataset(dataset, metadata, image_root):
-    with Path(metadata).open(encoding="utf-8-sig", newline="") as stream:
-        raw = [{key.strip(): (value or "").strip() for key, value in row.items()}
-               for row in csv.DictReader(stream)]
-    rows = [pad_ufes_row(row) for row in raw] if dataset == "pad-ufes-20" else raw
+def read_slake(directory):
+    directory = Path(directory)
+    for split, filename in (("train", "train.json"), ("dev", "validation.json"), ("test", "test.json")):
+        path = directory / filename
+        if split == "dev" and not path.exists():
+            path = directory / "validate.json"
+        for row in json.loads(path.read_text()):
+            if row["q_lang"] != "en" or row["base_type"].casefold() != "vqa":
+                continue
+            answer = unicodedata.normalize("NFKC", row["answer"]).casefold()
+            answer = re.sub(r"\s+", " ", answer).strip(" .")
+            if not answer or not row["question"].strip():
+                continue
+            yield {
+                "Question": row["question"].strip(), "Question_summ": answer,
+                "image_path": row["img_name"], "category": answer, "description": answer,
+                "source_split": split, "source_id": str(row["qid"]), "question_type": row["content_type"],
+            }
+
+
+def official_splits(rows):
+    precedence = {"train": 0, "dev": 1, "test": 2}
+    retained = {}
+    for row in rows:
+        group = row["group_id"]
+        split = row["source_split"]
+        if group not in retained or precedence[split] > precedence[retained[group]]:
+            retained[group] = split
+    result = {split: [] for split in precedence}
+    for row in rows:
+        split = row["source_split"]
+        if retained[row["group_id"]] == split:
+            result[split].append(row)
+    if not all(result.values()):
+        raise ValueError("Official splits are empty after image-overlap filtering")
+    return result
+
+
+def read_dataset(dataset, metadata, image_root, duplicate_pairs=None):
+    if dataset == "slake":
+        rows = list(read_slake(metadata))
+    else:
+        with Path(metadata).open(encoding="utf-8-sig", newline="") as stream:
+            raw = [{key.strip(): (value or "").strip() for key, value in row.items()}
+                   for row in csv.DictReader(stream)]
+        rows = [pad_ufes_row(row) for row in raw] if dataset == "pad-ufes-20" else raw
     if not rows:
         raise ValueError("The source manifest has no records")
 
@@ -77,6 +121,14 @@ def read_dataset(dataset, metadata, image_root):
         row["image_hash"] = image_key
         if row.get("patient_id"):
             parents[root(image_key)] = root(f"patient:{row['patient_id']}")
+
+    if duplicate_pairs is not None:
+        with Path(duplicate_pairs).open(newline="", encoding="utf-8") as stream:
+            for pair in csv.DictReader(stream):
+                left, right = (resolve_image_path(image_root, pair[key]) for key in ("left", "right"))
+                if left not in hashes or right not in hashes:
+                    raise ValueError(f"Reviewed images must occur in the source manifest: {left}, {right}")
+                parents[root(f"image:{hashes[left]}")] = root(f"image:{hashes[right]}")
 
     for row in rows:
         group = root(row["image_hash"])

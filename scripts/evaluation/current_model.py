@@ -5,6 +5,9 @@ from collections import Counter
 import json
 from pathlib import Path
 import random
+import re
+from tempfile import TemporaryDirectory
+from time import perf_counter
 
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -14,6 +17,10 @@ from configs.eval_contract import load_eval_contract
 from core.kb.image_loader import content_hash
 from core.reasoning.counterfactuals.model_stack import ConceptModelStack
 from core.reasoning.counterfactuals.stability.stability_metrics import js_divergence
+from core.reasoning.counterfactuals.reliability import (
+    ReliabilityGate, decide_for_embeddings, evaluate_probes, reliability_features, score_input_probes,
+)
+from core.reasoning.counterfactuals.input_probes import IMAGE_PROBES, occlude_image, truncate_text
 from scripts.utils.eval_query_loader import EvaluationQueryDataset
 
 
@@ -21,7 +28,7 @@ def dump_json(path, data):
     path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
 
 
-def load_queries(stack, path, image_hashes):
+def load_queries(stack, path, image_hashes, *, allow_unseen=False):
     rows = EvaluationQueryDataset(path).queries
     for row in rows:
         image = stack.resolve_image(row["image_path"])
@@ -29,7 +36,7 @@ def load_queries(stack, path, image_hashes):
             image_hashes[image] = content_hash(image)
         row["resolved_image"] = image
         row["image_hash"] = image_hashes[image]
-        if not row["question"] or row["diagnosis_label"] not in stack.labels:
+        if not row["question"] or (not allow_unseen and row["diagnosis_label"] not in stack.labels):
             raise ValueError(f"Invalid question or category in {path} at query {row['query_id']}")
     return rows
 
@@ -73,6 +80,8 @@ def fit_calibration(stack, rows, images, texts, train_path, batch_size):
     return {
         "centroid": centroid.tolist(),
         "distance_p95": float(np.quantile(distances, 0.95)),
+        "distance_quantiles": {str(percentile): float(np.quantile(distances, percentile / 100))
+                               for percentile in (90, 95, 99)},
         "num_training_queries": len(rows),
         "num_training_image_groups": len({row["image_hash"] for row in rows}),
         "selection": "one seeded training question per independent group, excluding image overlaps",
@@ -89,15 +98,13 @@ def entropy_confidence(probabilities):
     return float(sum(p * np.log(p) for p in probabilities if p > 0))
 
 
-def evaluate_query(stack, runner, zero_runner, row, image, text, overlaps):
+def evaluate_query(stack, runner, zero_runner, row, image, text, overlaps, gate=None, replacements=None):
     seed = stack.noise_seed(row["image_hash"], row["question"])
-    result = runner.run(image, text, noise_seed=seed)
-    zero = zero_runner.run(image, text, noise_seed=seed)
+    result, zero, image_only, text_only = evaluate_probes(stack, runner, zero_runner, image, text, seed)
     baseline = result["baseline_distribution"]
-    modes = {
-        mode: stack.retrievers[mode].posterior_distribution(embedding)
-        for mode, embedding in (("image_only", image), ("text_only", text))
-    }
+    modes = {"image_only": image_only, "text_only": text_only}
+    extra = score_input_probes(stack, runner, image, text, replacements)
+    features = reliability_features(result, zero, image_only, text_only, extra)
     scores = {"adaptive_fusion": baseline["scores"]}
     scores.update({mode: output["scores"] for mode, output in modes.items()})
     scores["mean_modal_scores"] = {
@@ -113,6 +120,7 @@ def evaluate_query(stack, runner, zero_runner, row, image, text, overlaps):
         "text_only": modes["text_only"],
     }
     variants.update({f"gaussian_{scale}": value for scale, value in result["noisy_by_scale"].items()})
+    variants.update(extra)
     top_probabilities = sorted(baseline["distribution"].values(), reverse=True)
     constraints = result["constraints"]
     output = {
@@ -124,8 +132,11 @@ def evaluate_query(stack, runner, zero_runner, row, image, text, overlaps):
         "category_scores": scores,
         "adaptive_probabilities": baseline["distribution"],
         "decision": result["decision"],
+        "has_both_modalities": bool(torch.any(image)) and bool(torch.any(text)),
+        "reliability_features": features,
         "constraint_scores": constraints["scores"],
         "gate_triggers": constraints["triggers"],
+        "robustness_level": constraints["robustness_level"],
         "query_distance": result["query_distance"],
         "confidence": {
             "max_probability": top_probabilities[0],
@@ -142,6 +153,14 @@ def evaluate_query(stack, runner, zero_runner, row, image, text, overlaps):
             for name, value in variants.items()
         },
     }
+    if getattr(stack.fusion, "selection", None) is not None:
+        with torch.inference_mode():
+            accepted = stack.fusion.selection_probability(image.to(stack.device), text.to(stack.device))
+        output["selective_net_error_score"] = 1 - float(accepted[0])
+    if "question_type" in row:
+        output["question_type"] = row["question_type"]
+    if gate is not None:
+        output["learned_decision"] = decide_for_embeddings(gate, baseline["top_label"], features, image, text)
     if "group_id" in row:
         output["evaluation_group"] = row["group_id"]
     return output
@@ -152,13 +171,29 @@ def retrieval_metrics(rows):
     for mode in rows[0]["category_scores"]:
         ranks = np.array([
             rank(row["category_scores"][mode]).index(row["reference_category"]) + 1
+            if row["reference_category"] in row["category_scores"][mode] else np.inf
             for row in rows
         ])
+        group_ids = [row.get("evaluation_group", row["image_group"]) for row in rows]
+        labels = [row["reference_category"] for row in rows]
+        group_counts = Counter(group_ids)
+        category_counts = Counter(labels)
         metrics[mode] = {
             "recall_at_1": float(np.mean(ranks == 1)),
             "recall_at_5": float(np.mean(ranks <= 5)),
             "mean_reciprocal_rank": float(np.mean(1 / ranks)),
             "correct_top_1": int(np.sum(ranks == 1)),
+            "group_weighted_recall_at_1": float(np.average(ranks == 1,
+                                                            weights=[1 / group_counts[group] for group in group_ids])),
+            "class_macro_recall_at_1": float(np.average(ranks == 1,
+                                                         weights=[1 / category_counts[label] for label in labels])),
+            "per_category": {
+                label: {
+                    "queries": count,
+                    "recall_at_1": float(np.mean(ranks[np.asarray(labels) == label] == 1)),
+                }
+                for label, count in sorted(category_counts.items())
+            },
         }
     return metrics
 
@@ -255,11 +290,13 @@ def summarize(rows, seed, repeats):
             ),
         }
     perturbations = {}
-    for name in rows[0]["perturbations"]:
+    for name in sorted({name for row in rows for name in row["perturbations"]}):
         transitions = Counter()
         js_values = []
         for row, error in zip(rows, errors):
-            variant = row["perturbations"][name]
+            variant = row["perturbations"].get(name)
+            if variant is None:
+                continue
             js_values.append(variant["js_nats"])
             before = row["predictions"]["adaptive_fusion"]
             after = variant["top_category"]
@@ -272,7 +309,7 @@ def summarize(rows, seed, repeats):
                     transitions["wrong_to_different_wrong"] += 1
         perturbations[name] = {
             "mean_js_nats": float(np.mean(js_values)),
-            "top_category_change_rate": sum(transitions.values()) / len(rows),
+            "top_category_change_rate": sum(transitions.values()) / len(js_values),
             **{key: transitions[key] for key in (
                 "correct_to_wrong", "wrong_to_correct", "wrong_to_different_wrong"
             )},
@@ -297,19 +334,46 @@ def summarize(rows, seed, repeats):
     has_study_groups = "evaluation_group" in rows[0]
     key = "paired_group_bootstrap_95_ci" if has_study_groups else "paired_image_group_bootstrap_95_ci"
     summary[key] = clustered_intervals(rows, errors, accepted, confidence, seed, repeats)
+    if "learned_decision" in rows[0]:
+        learned = np.array([row["learned_decision"]["status"] == "accept" for row in rows])
+        summary["learned_gate"] = abstention_metrics(errors, learned)
     if has_study_groups:
         summary["evaluation_groups"] = len({row["evaluation_group"] for row in rows})
     return summary
 
 
+def audit_question_shortcuts(train, evaluated):
+    def normalize(text):
+        return " ".join(re.findall(r"[\w]+", text.casefold()))
+
+    def template(text):
+        return re.sub(r"\d+", "<number>", normalize(text))
+
+    training_templates = {template(row["question"]) for row in train}
+    mentions_label = [
+        row for row in evaluated
+        if len(label := normalize(row["diagnosis_label"])) >= 4
+        and f" {label} " in f" {normalize(row['question'])} "
+    ]
+    return {
+        "explicit_label_mentions": len(mentions_label),
+        "questions_with_training_templates": sum(template(row["question"]) in training_templates for row in evaluated),
+        "distinct_evaluated_templates": len({template(row["question"]) for row in evaluated}),
+    }
+
+
 def add_arguments(parser):
     parser.add_argument("--contract", default="configs/evaluation_contract.yaml")
     parser.add_argument("--kb-dir")
+    parser.add_argument("--gate-bundle", type=Path)
+    parser.add_argument("--masked-retriever", type=Path)
     parser.add_argument("--split", choices=("dev", "test"), default="test")
     parser.add_argument("--device")
     parser.add_argument("--output-dir", default="outputs/evaluation/current_model")
     parser.add_argument("--limit", type=int, help="Smoke-test limit for both train and evaluation rows")
     parser.add_argument("--batch-size", type=int, default=24)
+    parser.add_argument("--challenge", choices=("clean", "omit-image", "omit-text", "center-occlusion", "random-image-swap"),
+                        default="clean")
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--bootstrap-repeats", type=int, default=1000)
 
@@ -322,24 +386,38 @@ def run(args):
     output_dir = Path(args.output_dir)
     if output_dir.exists():
         raise FileExistsError(f"{output_dir} already exists. Choose a fresh --output-dir.")
-    output_dir.mkdir(parents=True, exist_ok=False)
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=f".{output_dir.name}-", dir=output_dir.parent) as scratch:
+        staging = Path(scratch) / "results"
+        staging.mkdir()
+        count = run_evaluation(args, staging)
+        staging.rename(output_dir)
+    print(f"Saved {count} predictions, calibration, and summary in {output_dir}", flush=True)
+
+
+def run_evaluation(args, output_dir):
     torch.set_num_threads(args.threads)
     contract = load_eval_contract(args.contract)
-    stack = ConceptModelStack(contract, kb_dir=args.kb_dir, device=args.device)
+    stack = ConceptModelStack(contract, kb_dir=args.kb_dir, device=args.device, masked_retriever=args.masked_retriever)
+    if args.challenge != "clean" and not (stack.has_masked_retrieval and args.gate_bundle):
+        raise ValueError("Stress evaluation requires a frozen masked gate bundle")
     train_path = contract["paths"]["train_split_csv"]
     eval_path = contract["paths"]["dev_split_csv" if args.split == "dev" else "eval_split_csv"]
     hashes = {}
     train = load_queries(stack, train_path, hashes)
-    test = load_queries(stack, eval_path, hashes)
+    test = load_queries(stack, eval_path, hashes, allow_unseen=contract.get("study", {}).get("dataset") == "slake")
     overlapping = {row["image_hash"] for row in train} & {row["image_hash"] for row in test}
     study = contract.get("study")
     if study:
+        for file, split in ((train_path, "train"), (eval_path, args.split)):
+            if content_hash(file) != study["manifests_sha256"][split]:
+                raise ValueError(f"Study {split} manifest changed")
         train_groups = {row["group_id"] for row in train}
         eval_groups = {row["group_id"] for row in test}
         if overlapping or not train_groups.isdisjoint(eval_groups):
             raise ValueError("Study evaluation overlaps the training split")
     seed = contract["environment"]["seed"]
-    calibration_rows = select_training_references(train, overlapping, seed)
+    calibration_rows = select_training_references(train, overlapping, seed) if args.gate_bundle is None else []
     if args.limit is not None:
         calibration_rows = calibration_rows[:args.limit]
         test = test[:args.limit]
@@ -348,10 +426,15 @@ def run(args):
 
     queries = calibration_rows + test
     paths_by_hash = {row["image_hash"]: row["resolved_image"] for row in queries}
+    def load_eval_image(key):
+        value = stack.image_loader.load(paths_by_hash[key])
+        return occlude_image(value) if args.challenge == "center-occlusion" else value
+
+    encoding_start = perf_counter()
     images = encode_unique(
         paths_by_hash,
         lambda keys: stack.encoder.encode_image_batch(
-            [stack.image_loader.load(paths_by_hash[key]) for key in keys]
+            [load_eval_image(key) for key in keys]
         ),
         args.batch_size, "images",
     )
@@ -359,32 +442,97 @@ def run(args):
         sorted((row["question"] for row in queries), key=len), stack.encoder.encode_text_batch,
         args.batch_size, "questions",
     )
-    calibration = fit_calibration(stack, calibration_rows, images, texts, train_path, args.batch_size)
+    gate = None
+    if args.gate_bundle is None:
+        calibration = fit_calibration(stack, calibration_rows, images, texts, train_path, args.batch_size)
+    else:
+        bundle = json.loads(args.gate_bundle.read_text())
+        if bundle["contract_sha256"] != content_hash(args.contract):
+            raise ValueError("Gate bundle belongs to a different study contract")
+        calibration = bundle["retrieval_calibration"]
+        if calibration["train_manifest_sha256"] != content_hash(train_path):
+            raise ValueError("Gate calibration belongs to a different training manifest")
+        gate = ReliabilityGate(bundle, stack.artifacts, contract.get("counterfactual", {}), calibration)
     dump_json(output_dir / "calibration.json", calibration)
     runner = stack.make_runner(calibration)
     zero_runner = stack.make_runner(calibration, perturbation_reference="zero")
+    replacement_features = {}
+    if stack.has_masked_retrieval:
+        for name, transform in IMAGE_PROBES.items():
+            replacement_features[name] = encode_unique(
+                (row["image_hash"] for row in test),
+                lambda keys: stack.encoder.encode_image_batch(
+                    [transform(load_eval_image(key)) for key in keys]
+                ),
+                args.batch_size, name,
+            )
+        replacement_features["text_truncation"] = encode_unique(
+            (row["question"] for row in test),
+            lambda keys: stack.encoder.encode_text_batch([truncate_text(key) for key in keys]),
+            args.batch_size, "truncated text",
+        )
+    encoding_seconds = perf_counter() - encoding_start
+    if args.challenge == "random-image-swap":
+        donors = stack.donors.get("image_swap")
+        if donors is None:
+            raise ValueError("The frozen masked retriever has no training donor bank")
+        for key, original in images.items():
+            acceptable = torch.nonzero((original.to(donors) @ donors.T) < 0.999).flatten()
+            if not len(acceptable):
+                raise ValueError("No distinct donor image for the stress test")
+            index = stack.noise_seed(key, "random-image-swap") % len(acceptable)
+            images[key] = donors[acceptable[index]].cpu()
+        for name in IMAGE_PROBES:
+            del replacement_features[name]
+    if args.challenge == "omit-image":
+        images = {key: torch.zeros_like(value) for key, value in images.items()}
+        for name in IMAGE_PROBES:
+            del replacement_features[name]
+    if args.challenge == "omit-text":
+        texts = {key: torch.zeros_like(value) for key, value in texts.items()}
+        del replacement_features["text_truncation"]
+
     rows = []
+    scoring_times = []
     with (output_dir / "predictions.jsonl").open("x") as stream:
         for row in test:
+            scoring_start = perf_counter()
             result = evaluate_query(
                 stack, runner, zero_runner, row,
                 images[row["image_hash"]].unsqueeze(0), texts[row["question"]].unsqueeze(0),
-                overlapping,
+                overlapping, gate,
+                {name: embeddings[row["image_hash"] if name.startswith("image_") else row["question"]].unsqueeze(0)
+                 for name, embeddings in replacement_features.items()},
             )
+            scoring_times.append(perf_counter() - scoring_start)
             rows.append(result)
             stream.write(json.dumps(result, allow_nan=False) + "\n")
 
     subsets = {args.split if study else "legacy_holdout": rows}
     nonoverlapping = [row for row in rows if not row["exact_image_in_training_manifest"]]
+    abnormality = [row for row in rows if row.get("question_type", "").casefold() == "abnormality"]
+    if abnormality and len(abnormality) < len(rows):
+        subsets["abnormality"] = abnormality
     if nonoverlapping and len(nonoverlapping) != len(rows):
         subsets["excluding_exact_train_image_duplicates"] = nonoverlapping
     summary = {
+        "challenge": args.challenge,
+        "timing": {
+            "encoding_and_setup_seconds": float(encoding_seconds),
+            "unique_image_embeddings": len(images),
+            "unique_question_embeddings": len(texts),
+            "encoded_input_probe_views": {name: len(values) for name, values in replacement_features.items()},
+            "post_encoding_query_ms_median": float(1000 * np.median(scoring_times)),
+            "post_encoding_query_ms_p95": float(1000 * np.quantile(scoring_times, 0.95)),
+        },
         "protocol": study["protocol"] if study else (
             "frozen legacy CLIPSyntel artifacts; historical split has train/test image overlap"
         ),
         "smoke_test": args.limit is not None,
         "device": stack.device,
         "contract": {"path": args.contract, "sha256": content_hash(args.contract)},
+        "question_shortcut_audit": audit_question_shortcuts(train, test),
+        "out_of_vocabulary_queries": sum(row["reference_category"] not in stack.labels for row in rows),
         "test_manifest": {"path": eval_path, "sha256": content_hash(eval_path)},
         "knowledge_base": str(stack.kb_dir),
         "knowledge_base_unique_image_support": stack.image_support,
@@ -399,11 +547,23 @@ def run(args):
             for name, subset in subsets.items()
         },
     }
+    if "selective_net_error_score" in rows[0]:
+        from scripts.training.train_reliability import errors, groups, risk_at_coverage, weights
+        weighted = weights(groups(rows))
+        error = errors(rows)
+        score = np.array([row["selective_net_error_score"] for row in rows])
+        summary["selective_net_baseline"] = {
+            "group_weighted_risk_at_70": risk_at_coverage(error, score, weighted),
+            "group_weighted_risk_at_90": risk_at_coverage(error, score, weighted, 0.9),
+        }
+    if gate is not None:
+        from scripts.training.train_reliability import evaluate
+        summary["gate_comparison"] = evaluate(rows, bundle, seed, args.bootstrap_repeats)
     if study:
         summary["study"] = study
         summary["evaluated_split"] = args.split
     dump_json(output_dir / "summary.json", summary)
-    print(f"Saved {len(rows)} predictions, calibration, and summary in {output_dir}", flush=True)
+    return len(rows)
 
 
 if __name__ == "__main__":

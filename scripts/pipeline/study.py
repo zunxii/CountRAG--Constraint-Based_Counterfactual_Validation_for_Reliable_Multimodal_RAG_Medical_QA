@@ -10,9 +10,10 @@ from configs.eval_contract import load_eval_contract
 from core.kb.image_loader import content_hash
 
 
-STAGES = ("prepare", "lora", "fusion", "kb", "eval-dev", "eval")
+STAGES = ("prepare", "lora", "fusion", "kb", "eval-dev", "masked-ranker", "selective-ranker", "gate-features", "crossfit", "train-gate", "eval", "eval-gate")
 DEFAULT_STAGES = {
     "clipsyntel": ("prepare", "lora", "fusion", "kb", "eval-dev"),
+    "slake": ("prepare", "lora", "masked-ranker"),
     "pad-ufes-20": ("prepare", "kb", "eval-dev"),
 }
 
@@ -21,20 +22,23 @@ def add_arguments(parser):
     parser.add_argument("--dataset", choices=DEFAULT_STAGES, required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, help="Source CSV for the prepare stage")
+    parser.add_argument("--duplicate-pairs", type=Path, help="Reviewed near-duplicate CSV with left and right image paths")
     parser.add_argument("--image-root", type=Path, help="Directory containing the source images")
     parser.add_argument("--reuse-models-from", type=Path, help="Contract of a completed source study")
     parser.add_argument("--device", help="Defaults to cuda for a new study")
     parser.add_argument("--stages", nargs="+", choices=STAGES,
                         help="Default ends at development evaluation. Request eval for the test split.")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--split-seed", type=int, help="Hold split assignments fixed when changing the training seed")
     parser.add_argument("--lora-epochs", type=int, default=15)
     parser.add_argument("--fusion-epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--masked-retriever", action="store_true", help="Use the supervised masked prototype retriever for gate stages")
     parser.add_argument("--eval-limit", type=int, help="Smoke test only")
 
 
 def prepare(args, root):
-    from scripts.utils.study_data import grouped_splits, read_dataset, write_splits
+    from scripts.utils.study_data import grouped_splits, official_splits, read_dataset, write_splits
 
     if root.exists():
         raise FileExistsError(f"{root} already exists. Omit prepare to continue a study.")
@@ -82,11 +86,14 @@ def prepare(args, root):
         "dataset": args.dataset,
         "protocol": "group-disjoint train, development and test splits",
         "source_model_contract": str(source.resolve()) if source else None,
-        "near_duplicate_detection": False,
+        "reviewed_duplicate_pairs_sha256": content_hash(args.duplicate_pairs) if args.duplicate_pairs else None,
+        "near_duplicate_detection": bool(args.duplicate_pairs),
     }
 
-    rows = read_dataset(args.dataset, metadata, image_root)
-    splits = grouped_splits(rows, args.seed)
+    rows = read_dataset(args.dataset, metadata, image_root, args.duplicate_pairs)
+    split_seed = args.seed if args.split_seed is None else args.split_seed
+    contract["study"]["split_seed"] = split_seed
+    splits = official_splits(rows) if args.dataset == "slake" else grouped_splits(rows, split_seed)
     write_splits(manifest_dir, splits)
     contract["study"]["manifests_sha256"] = {
         name: content_hash(manifest_dir / f"{name}.csv") for name in splits
@@ -128,6 +135,13 @@ def run(args):
         "--seed", contract["environment"]["seed"],
     ]
     eval_args = ["--contract", contract_path, "--device", device, "--batch-size", args.batch_size]
+    masked = root / "models" / "masked_ranker.pt"
+    suffix = "_masked" if args.masked_retriever else ""
+    gate_file = root / f"gate{suffix}.json"
+    gate_inputs = root / "evaluation" / f"gate_dev_input{suffix}"
+    crossfit_root = root / f"crossfit{suffix}"
+    gate_eval_args = [*eval_args, "--masked-retriever", masked] if args.masked_retriever else eval_args
+    gate_retriever_file = masked if args.masked_retriever else kb / "concept_index.faiss"
     if args.eval_limit is not None:
         eval_args += ["--limit", args.eval_limit]
 
@@ -155,6 +169,39 @@ def run(args):
                 *train, "--output-dir", kb, "--lora-dir", lora,
                 "--fusion-file", fusion, "--group-by-category",
             ], requires=(lora / "adapter_model.safetensors", fusion))
+        elif stage in {"masked-ranker", "selective-ranker"}:
+            output = masked if stage == "masked-ranker" else root / "models" / "selective_ranker.pt"
+            launch("scripts.training.train_masked_retriever", output, [
+                "--contract", contract_path, "--device", device, "--output", output, "--batch-size", args.batch_size,
+                *(["--selective"] if stage == "selective-ranker" else []),
+            ], requires=(lora / "adapter_model.safetensors",))
+        elif stage == "gate-features":
+            if args.eval_limit is not None:
+                raise ValueError("Gate training requires the full development split")
+            launch("scripts.evaluation.current_model", gate_inputs, [
+                *gate_eval_args, "--split", "dev", "--output-dir", gate_inputs,
+            ], requires=(gate_retriever_file,))
+        elif stage == "crossfit":
+            subprocess.run([sys.executable, "-m", "scripts.pipeline.crossfit",
+                            "--contract", str(contract_path), "--output", str(crossfit_root),
+                            "--device", device, "--batch-size", str(args.batch_size),
+                            "--lora-epochs", str(args.lora_epochs), "--fusion-epochs", str(args.fusion_epochs),
+                            *(["--masked-retriever"] if args.masked_retriever else [])],
+                           check=True)
+        elif stage == "train-gate":
+            launch("scripts.training.train_reliability", gate_file, [
+                "--contract", contract_path, "--crossfit", crossfit_root,
+                "--development", gate_inputs, "--output", gate_file, "--device", device,
+                "--seed", contract["environment"]["seed"],
+            ])
+        elif stage == "eval-gate":
+            if args.eval_limit is not None:
+                raise ValueError("Gate evaluation requires the full held-out split")
+            output = root / "evaluation" / f"gate_test{suffix}"
+            launch("scripts.evaluation.current_model", output, [
+                *gate_eval_args, "--split", "test", "--output-dir", output,
+                "--gate-bundle", gate_file,
+            ], requires=(gate_retriever_file, gate_file))
         elif stage in {"eval-dev", "eval"}:
             split = "dev" if stage == "eval-dev" else "test"
             output = root / "evaluation" / (f"{split}_smoke" if args.eval_limit is not None else split)

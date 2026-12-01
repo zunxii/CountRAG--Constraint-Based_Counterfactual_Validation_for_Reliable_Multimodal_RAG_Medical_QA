@@ -49,6 +49,8 @@ class EvaluationQueryDataset:
                 }
                 if row.get("group_id"):
                     query["group_id"] = row["group_id"].strip()
+                if row.get("question_type"):
+                    query["question_type"] = row["question_type"]
                 queries.append(query)
         
         return queries
