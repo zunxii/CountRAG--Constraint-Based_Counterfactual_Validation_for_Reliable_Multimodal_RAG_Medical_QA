@@ -1,0 +1,32 @@
+{
+  "start_time": "2026-12-02T07:25:23.155273",
+  "end_time": "2026-12-02T07:25:38.502489",
+  "total_rows": 219,
+  "processed_rows": 219,
+  "failed_rows": 0,
+  "category_distribution": {
+    "swollen tonsils": 11,
+    "lip swelling": 16,
+    "mouth ulcers": 15,
+    "swollen eye": 12,
+    "skin rash": 30,
+    "skin irritation": 11,
+    "skin growth": 17,
+    "neck swelling": 17,
+    "foot swelling": 16,
+    "knee swelling": 11,
+    "itichy eyelid": 6,
+    "eye redness": 11,
+    "edema": 7,
+    "dry scalp": 8,
+    "cyanosis": 5,
+    "hand lump": 10,
+    "skin dryness": 7,
+    "eye inflamation": 9
+  },
+  "anatomy_region_distribution": {
+    "unknown": 219
+  },
+  "rows_with_explicit_anatomy": 0,
+  "failures": []
+}

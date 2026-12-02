@@ -1,0 +1,107 @@
+{
+  "split_seed": 42,
+  "original_manifest_rows_preserved": true,
+  "cross_split_overlap": {
+    "group_id": 0,
+    "image_path": 0,
+    "image_hash": 0
+  },
+  "split_summary": {
+    "train": {
+      "queries": 1929,
+      "image_groups": 212,
+      "unique_exact_images": 219,
+      "image_groups_per_category": {
+        "cyanosis": 5,
+        "dry scalp": 8,
+        "edema": 7,
+        "eye inflamation": 8,
+        "eye redness": 11,
+        "foot swelling": 14,
+        "hand lump": 10,
+        "itichy eyelid": 6,
+        "knee swelling": 10,
+        "lip swelling": 14,
+        "mouth ulcers": 15,
+        "neck swelling": 17,
+        "skin dryness": 7,
+        "skin growth": 17,
+        "skin irritation": 11,
+        "skin rash": 30,
+        "swollen eye": 11,
+        "swollen tonsils": 11
+      },
+      "largest_image_group_queries": 673,
+      "largest_image_group_query_share": 0.3488854328667704,
+      "most_reused_image": "skin rash_Image_40.jpg",
+      "queries_on_most_reused_image": 673
+    },
+    "dev": {
+      "queries": 541,
+      "image_groups": 70,
+      "unique_exact_images": 71,
+      "image_groups_per_category": {
+        "cyanosis": 2,
+        "dry scalp": 3,
+        "edema": 3,
+        "eye inflamation": 2,
+        "eye redness": 4,
+        "foot swelling": 4,
+        "hand lump": 4,
+        "itichy eyelid": 2,
+        "knee swelling": 4,
+        "lip swelling": 4,
+        "mouth ulcers": 5,
+        "neck swelling": 6,
+        "skin dryness": 2,
+        "skin growth": 5,
+        "skin irritation": 3,
+        "skin rash": 10,
+        "swollen eye": 4,
+        "swollen tonsils": 3
+      },
+      "largest_image_group_queries": 126,
+      "largest_image_group_query_share": 0.23290203327171904,
+      "most_reused_image": "skin rash_Image_3.jpg",
+      "queries_on_most_reused_image": 124
+    },
+    "test": {
+      "queries": 545,
+      "image_groups": 70,
+      "unique_exact_images": 73,
+      "image_groups_per_category": {
+        "cyanosis": 2,
+        "dry scalp": 3,
+        "edema": 3,
+        "eye inflamation": 2,
+        "eye redness": 4,
+        "foot swelling": 4,
+        "hand lump": 4,
+        "itichy eyelid": 2,
+        "knee swelling": 4,
+        "lip swelling": 4,
+        "mouth ulcers": 5,
+        "neck swelling": 6,
+        "skin dryness": 2,
+        "skin growth": 5,
+        "skin irritation": 3,
+        "skin rash": 10,
+        "swollen eye": 4,
+        "swollen tonsils": 3
+      },
+      "largest_image_group_queries": 61,
+      "largest_image_group_query_share": 0.11192660550458716,
+      "most_reused_image": "skin rash_Image_2.jpg",
+      "queries_on_most_reused_image": 61
+    }
+  },
+  "flat_kb_unique_images": 219,
+  "evaluation_query_fields": [
+    "Question",
+    "image_path"
+  ],
+  "kb_text_fields": [
+    "context",
+    "description"
+  ]
+}

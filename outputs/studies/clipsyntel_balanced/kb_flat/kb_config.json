@@ -1,0 +1,6 @@
+{
+  "num_entries": 219,
+  "embedding_dim": 512,
+  "device": "cuda",
+  "mode": "flat"
+}
