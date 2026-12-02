@@ -1,0 +1,7 @@
+{
+  "num_concepts": 125,
+  "num_images": 2190,
+  "embedding_dim": 512,
+  "mode": "concept",
+  "aggregation_method": "mean"
+}

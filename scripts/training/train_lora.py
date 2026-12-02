@@ -73,7 +73,7 @@ class CycleTrainingDataset(Dataset):
       - category (kept only for diagnostics; NOT used as supervision)
       - context, description (optional)
     """
-    def __init__(self, csv_path: str, image_root: str, preprocess):
+    def __init__(self, csv_path: str, image_root: str, preprocess, *, min_clinical_length=6):
         self.image_root = Path(image_root)
         self.preprocess = preprocess
         self.samples: List[Dict] = []
@@ -113,7 +113,7 @@ class CycleTrainingDataset(Dataset):
                 # length filters to remove very short strings
                 if len(question) < 6:
                     continue
-                if USE_CLINICAL_AS_KB and len(clinical) < 6:
+                if USE_CLINICAL_AS_KB and len(clinical) < min_clinical_length:
                     continue
 
                 self.samples.append({
@@ -334,9 +334,11 @@ def train(args):
     model.print_trainable_parameters()
 
     # Dataset / loaders
-    train_ds = CycleTrainingDataset(args.train_csv, args.image_root, preprocess)
+    train_ds = CycleTrainingDataset(args.train_csv, args.image_root, preprocess,
+                                    min_clinical_length=args.min_clinical_length)
     if args.dev_csv:
-        val_ds = CycleTrainingDataset(args.dev_csv, args.image_root, preprocess)
+        val_ds = CycleTrainingDataset(args.dev_csv, args.image_root, preprocess,
+                                      min_clinical_length=args.min_clinical_length)
     else:
         val_size = int(VAL_SPLIT * len(train_ds))
         train_ds, val_ds = random_split(
@@ -414,6 +416,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--train-csv", default=CSV_PATH)
     parser.add_argument("--dev-csv")
+    parser.add_argument("--min-clinical-length", type=int, default=6)
     parser.add_argument("--image-root", default=IMAGE_ROOT)
     parser.add_argument("--device", default=DEVICE)
     parser.add_argument("--epochs", type=int, default=EPOCHS)
@@ -424,6 +427,8 @@ def main():
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 2:
         parser.error("Use at least one epoch and a batch size of at least two")
+    if args.min_clinical_length < 1:
+        parser.error("Minimum clinical text length must be positive")
     train(args)
 
 
