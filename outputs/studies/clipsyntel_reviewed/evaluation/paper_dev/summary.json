@@ -1,0 +1,633 @@
+{
+  "dataset": "clipsyntel",
+  "split": "dev",
+  "smoke_test": false,
+  "seed": 42,
+  "queries": 505,
+  "independent_groups": 63,
+  "contract_sha256": "0f21ad18efd659b828ef6a55b4a9ca6a2e2a212895326db2f476c56c57d9ef61",
+  "evaluation_manifest_sha256": "0421d0c1e7acf317057b6ea54ce80b9a34f4dee8d4fde9caf1bc276286bb2388",
+  "artifact_sha256": {
+    "lora_adapter": "11ad40c10719321d32bbbb11dbe49462458ef3cb66f45b3c1a66b0d8c0aae988",
+    "lora_config": "93e99dc619c1eb8ec9174ea1e51c1da211e6b088e6f3d19971dcea343365ae72",
+    "fusion_checkpoint": "60d509fa4535e543fa4d9bd7e7708adc459a8a51f49ef792b1d5952c07d6bfbb",
+    "metadata.json": "8ddf5283aabccb90eb9b90506c049c05d9e3eb3a2cff68bc14b2a0eedc2998c7",
+    "concept_index.faiss": "104247980640481485b03eeb40dac3b8ba767c59b18cf56252aa414618d1707d",
+    "image_index.faiss": "969a8b633d92a15d835b3879386a425e3a1875f33979f38f1b26bae8e89efba1",
+    "text_index.faiss": "e4a9472245a3ee2010063e973929a069e492aebfa700e4ba65527332ba099dd1",
+    "image_embeddings.npy": "21ed388ca97cfab50a21fbb61c06773b55750d39836ac30ab7c6177dcb537852",
+    "text_embeddings.npy": "a96433a1cfd24b10524dc538c6f8f9893ad09316874bb23167fdbe7abd8277a2"
+  },
+  "grouping": {
+    "exact_overlap": 0,
+    "near_duplicate_detection": true
+  },
+  "question_shortcuts": {
+    "explicit_label_mentions": 3,
+    "questions_with_training_templates": 0,
+    "distinct_evaluated_templates": 505
+  },
+  "oov_queries": 0,
+  "retrieval": {
+    "instance_base_text": {
+      "query_weighted": {
+        "R@1": 0.36435643564356435,
+        "R@5": 0.36435643564356435,
+        "R@10": 0.38613861386138615,
+        "MRR": 0.38433838033794404,
+        "MAP": 0.5021226020751034,
+        "NDCG@10": 0.3698599602896756,
+        "distinct_labels_at_5": 1.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.40680028956730946,
+        "R@5": 0.40680028956730946,
+        "R@10": 0.4319325646995846,
+        "MRR": 0.4240426490167894,
+        "MAP": 0.480473538655334,
+        "NDCG@10": 0.4131956261654616,
+        "distinct_labels_at_5": 1.0
+      }
+    },
+    "instance_base_image": {
+      "query_weighted": {
+        "R@1": 0.7346534653465346,
+        "R@5": 0.9207920792079208,
+        "R@10": 0.9623762376237623,
+        "MRR": 0.8130058114507103,
+        "MAP": 0.6270458935607157,
+        "NDCG@10": 0.6737099287830594,
+        "distinct_labels_at_5": 1.7663366336633664
+      },
+      "image_group_weighted": {
+        "R@1": 0.6031746031746031,
+        "R@5": 0.8412698412698413,
+        "R@10": 0.9365079365079364,
+        "MRR": 0.7100155279503105,
+        "MAP": 0.5332095734366489,
+        "NDCG@10": 0.5653486164721883,
+        "distinct_labels_at_5": 2.142857142857143
+      }
+    },
+    "instance_base_mean_fusion": {
+      "query_weighted": {
+        "R@1": 0.8118811881188119,
+        "R@5": 0.8891089108910891,
+        "R@10": 0.9326732673267327,
+        "MRR": 0.8478178477850792,
+        "MAP": 0.7127405181593148,
+        "NDCG@10": 0.755263005776123,
+        "distinct_labels_at_5": 1.5386138613861386
+      },
+      "image_group_weighted": {
+        "R@1": 0.6929517262125958,
+        "R@5": 0.8342834138486311,
+        "R@10": 0.9056228956228956,
+        "MRR": 0.7566505221068147,
+        "MAP": 0.6125362226796341,
+        "NDCG@10": 0.6193626566439506,
+        "distinct_labels_at_5": 1.841452062103627
+      }
+    },
+    "concept_base_text": {
+      "query_weighted": {
+        "R@1": 0.36435643564356435,
+        "R@5": 0.695049504950495,
+        "R@10": 0.8871287128712871,
+        "MRR": 0.5194411863616872,
+        "MAP": 0.5194411863616872,
+        "NDCG@10": 0.5995664052839506,
+        "distinct_labels_at_5": 5.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.40680028956730946,
+        "R@5": 0.6717652441876044,
+        "R@10": 0.8451114317780984,
+        "MRR": 0.5387699978778845,
+        "MAP": 0.5387699978778845,
+        "NDCG@10": 0.6025315007047781,
+        "distinct_labels_at_5": 5.0
+      }
+    },
+    "concept_base_image": {
+      "query_weighted": {
+        "R@1": 0.7247524752475247,
+        "R@5": 0.9881188118811881,
+        "R@10": 1.0,
+        "MRR": 0.8291914191419142,
+        "MAP": 0.8291914191419142,
+        "NDCG@10": 0.8717629328127864,
+        "distinct_labels_at_5": 5.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.6507936507936508,
+        "R@5": 0.9682539682539683,
+        "R@10": 1.0,
+        "MRR": 0.7882275132275132,
+        "MAP": 0.7882275132275132,
+        "NDCG@10": 0.8411275401608344,
+        "distinct_labels_at_5": 5.0
+      }
+    },
+    "concept_base_mean_fusion": {
+      "query_weighted": {
+        "R@1": 0.7821782178217822,
+        "R@5": 0.9564356435643564,
+        "R@10": 1.0,
+        "MRR": 0.8554989784692754,
+        "MAP": 0.8554989784692754,
+        "NDCG@10": 0.8905458380806593,
+        "distinct_labels_at_5": 5.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.7032138632735393,
+        "R@5": 0.963174603174603,
+        "R@10": 1.0,
+        "MRR": 0.8211721812020192,
+        "MAP": 0.8211721812020192,
+        "NDCG@10": 0.8657367553798261,
+        "distinct_labels_at_5": 5.0
+      }
+    },
+    "instance_lora_text": {
+      "query_weighted": {
+        "R@1": 0.7029702970297029,
+        "R@5": 0.7029702970297029,
+        "R@10": 0.7445544554455445,
+        "MRR": 0.7190882730763286,
+        "MAP": 0.7847278983544791,
+        "NDCG@10": 0.7135245326005126,
+        "distinct_labels_at_5": 1.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.6441501741401267,
+        "R@5": 0.6441501741401267,
+        "R@10": 0.6908871021241622,
+        "MRR": 0.6635841306997179,
+        "MAP": 0.7187119347482391,
+        "NDCG@10": 0.6561341905785665,
+        "distinct_labels_at_5": 1.0
+      }
+    },
+    "instance_lora_image": {
+      "query_weighted": {
+        "R@1": 0.7742574257425743,
+        "R@5": 0.897029702970297,
+        "R@10": 0.9643564356435643,
+        "MRR": 0.8396614264473761,
+        "MAP": 0.7285222662461394,
+        "NDCG@10": 0.7687086460509525,
+        "distinct_labels_at_5": 1.5504950495049505
+      },
+      "image_group_weighted": {
+        "R@1": 0.6507936507936508,
+        "R@5": 0.8412698412698413,
+        "R@10": 0.9206349206349206,
+        "MRR": 0.7453397822884592,
+        "MAP": 0.6294502732378958,
+        "NDCG@10": 0.6334886597421935,
+        "distinct_labels_at_5": 1.841269841269841
+      }
+    },
+    "instance_lora_mean_fusion": {
+      "query_weighted": {
+        "R@1": 0.8693069306930693,
+        "R@5": 0.9405940594059405,
+        "R@10": 0.9643564356435643,
+        "MRR": 0.8997645513072082,
+        "MAP": 0.8333338806439112,
+        "NDCG@10": 0.8341119430426529,
+        "distinct_labels_at_5": 1.3207920792079209
+      },
+      "image_group_weighted": {
+        "R@1": 0.7752067771581229,
+        "R@5": 0.888218311479181,
+        "R@10": 0.9118253968253968,
+        "MRR": 0.8189762370136845,
+        "MAP": 0.7480957712069692,
+        "NDCG@10": 0.7365784880261744,
+        "distinct_labels_at_5": 1.5033700799667185
+      }
+    },
+    "concept_lora_text": {
+      "query_weighted": {
+        "R@1": 0.7029702970297029,
+        "R@5": 0.9405940594059405,
+        "R@10": 0.9782178217821782,
+        "MRR": 0.8059278122382374,
+        "MAP": 0.8059278122382374,
+        "NDCG@10": 0.8472324288260464,
+        "distinct_labels_at_5": 5.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.6441501741401267,
+        "R@5": 0.9413820659058755,
+        "R@10": 0.9753665910808769,
+        "MRR": 0.775406090490822,
+        "MAP": 0.775406090490822,
+        "NDCG@10": 0.8239516338767894,
+        "distinct_labels_at_5": 5.0
+      }
+    },
+    "concept_lora_image": {
+      "query_weighted": {
+        "R@1": 0.7762376237623763,
+        "R@5": 0.9920792079207921,
+        "R@10": 1.0,
+        "MRR": 0.8652876001885904,
+        "MAP": 0.8652876001885904,
+        "NDCG@10": 0.8992384090656832,
+        "distinct_labels_at_5": 5.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.7301587301587301,
+        "R@5": 0.9682539682539683,
+        "R@10": 1.0,
+        "MRR": 0.8375850340136054,
+        "MAP": 0.8375850340136054,
+        "NDCG@10": 0.8780864898727051,
+        "distinct_labels_at_5": 5.0
+      }
+    },
+    "concept_lora_mean_fusion": {
+      "query_weighted": {
+        "R@1": 0.8594059405940594,
+        "R@5": 0.9920792079207921,
+        "R@10": 1.0,
+        "MRR": 0.9178429985855728,
+        "MAP": 0.9178429985855728,
+        "NDCG@10": 0.9385639513097426,
+        "distinct_labels_at_5": 5.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.8064538304990138,
+        "R@5": 0.9881481481481481,
+        "R@10": 1.0,
+        "MRR": 0.884254036276628,
+        "MAP": 0.884254036276628,
+        "NDCG@10": 0.9133237718569831,
+        "distinct_labels_at_5": 5.0
+      }
+    },
+    "concept_lora_adaptive_fusion": {
+      "query_weighted": {
+        "R@1": 0.8495049504950495,
+        "R@5": 0.9920792079207921,
+        "R@10": 1.0,
+        "MRR": 0.9130905233380481,
+        "MAP": 0.9130905233380481,
+        "NDCG@10": 0.9351139127554822,
+        "distinct_labels_at_5": 5.0
+      },
+      "image_group_weighted": {
+        "R@1": 0.7881172376386113,
+        "R@5": 0.9906676744771983,
+        "R@10": 1.0,
+        "MRR": 0.8800173079843441,
+        "MAP": 0.8800173079843441,
+        "NDCG@10": 0.9105755586729166,
+        "distinct_labels_at_5": 5.0
+      }
+    }
+  },
+  "neutrality": {
+    "fixed_vector_profiles": {
+      "neutral_image_in_image_index": {
+        "top_diagnosis": "skin dryness",
+        "max_cosine_similarity": 0.33699944615364075,
+        "entropy_bits": 3.0427854066155318,
+        "similarity_variance": 0.008084924775326182
+      },
+      "neutral_text_in_text_index": {
+        "top_diagnosis": "skin growth",
+        "max_cosine_similarity": 0.3331572711467743,
+        "entropy_bits": 3.1837494352321816,
+        "similarity_variance": 0.009441733351025293
+      },
+      "both_neutral_in_fused_index": {
+        "top_diagnosis": "skin growth",
+        "max_cosine_similarity": 0.8546353578567505,
+        "entropy_bits": 2.3042875450638727,
+        "similarity_variance": 0.01742280349841011
+      }
+    },
+    "remaining_modality_comparison": {
+      "image_neutral": {
+        "top1_agreement": 0.6865950002964374,
+        "top5_overlap": 0.7078108663214618,
+        "js_nats": 0.13249339738425528,
+        "top_diagnosis_counts": {
+          "skin irritation": 16,
+          "swollen eye": 30,
+          "skin rash": 85,
+          "skin growth": 48,
+          "neck swelling": 59,
+          "mouth ulcers": 41,
+          "lip swelling": 29,
+          "cyanosis": 2,
+          "foot swelling": 24,
+          "knee swelling": 9,
+          "itichy eyelid": 6,
+          "eye inflamation": 19,
+          "skin dryness": 47,
+          "eye redness": 5,
+          "dry scalp": 4,
+          "hand lump": 21,
+          "swollen tonsils": 21,
+          "edema": 39
+        }
+      },
+      "text_neutral": {
+        "top1_agreement": 0.6031746031746031,
+        "top5_overlap": 0.8349206349206348,
+        "js_nats": 0.10725653916598363,
+        "top_diagnosis_counts": {
+          "swollen tonsils": 34,
+          "itichy eyelid": 34,
+          "skin irritation": 142,
+          "skin growth": 42,
+          "neck swelling": 54,
+          "mouth ulcers": 36,
+          "lip swelling": 37,
+          "knee swelling": 20,
+          "hand lump": 43,
+          "edema": 16,
+          "eye inflamation": 15,
+          "dry scalp": 8,
+          "cyanosis": 20,
+          "eye redness": 2,
+          "skin rash": 2
+        }
+      },
+      "zero_image": {
+        "top1_agreement": 0.8695899844347049,
+        "top5_overlap": 0.86856574292386,
+        "js_nats": 0.01995379386417447,
+        "top_diagnosis_counts": {
+          "edema": 26,
+          "swollen eye": 30,
+          "skin rash": 106,
+          "skin growth": 16,
+          "neck swelling": 72,
+          "mouth ulcers": 47,
+          "lip swelling": 39,
+          "foot swelling": 33,
+          "knee swelling": 18,
+          "itichy eyelid": 4,
+          "hand lump": 35,
+          "eye redness": 18,
+          "dry scalp": 9,
+          "eye inflamation": 5,
+          "cyanosis": 1,
+          "swollen tonsils": 23,
+          "skin irritation": 11,
+          "skin dryness": 12
+        }
+      },
+      "zero_text": {
+        "top1_agreement": 0.9365079365079365,
+        "top5_overlap": 0.9142857142857141,
+        "js_nats": 0.016530064849354476,
+        "top_diagnosis_counts": {
+          "swollen tonsils": 34,
+          "swollen eye": 27,
+          "skin rash": 138,
+          "skin irritation": 6,
+          "skin growth": 4,
+          "neck swelling": 55,
+          "mouth ulcers": 39,
+          "lip swelling": 37,
+          "knee swelling": 33,
+          "itichy eyelid": 2,
+          "hand lump": 50,
+          "foot swelling": 33,
+          "eye redness": 14,
+          "eye inflamation": 9,
+          "dry scalp": 20,
+          "cyanosis": 1,
+          "skin dryness": 3
+        }
+      }
+    }
+  },
+  "counterfactual": {
+    "text_neutral": {
+      "mean_js_nats": 0.1605225348965098,
+      "mean_fused_top5_retention": 0.7793931767858208,
+      "transitions": {
+        "unchanged": 251,
+        "correct_to_wrong": 212,
+        "wrong_to_correct": 21,
+        "wrong_to_different_wrong": 21
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.5628877954343792,
+        "correct_to_wrong": 0.26689988816039234,
+        "wrong_to_correct": 0.08195725369638412,
+        "wrong_to_different_wrong": 0.08825506270884423
+      }
+    },
+    "image_neutral": {
+      "mean_js_nats": 0.15826917539512123,
+      "mean_fused_top5_retention": 0.7476790617398946,
+      "transitions": {
+        "unchanged": 335,
+        "correct_to_wrong": 124,
+        "wrong_to_correct": 11,
+        "wrong_to_different_wrong": 35
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.6257833187214505,
+        "correct_to_wrong": 0.25488302551632225,
+        "wrong_to_correct": 0.07043771043771044,
+        "wrong_to_different_wrong": 0.04889594532451675
+      }
+    },
+    "zero_text": {
+      "mean_js_nats": 0.065188654341179,
+      "mean_fused_top5_retention": 0.8625725437433511,
+      "transitions": {
+        "unchanged": 411,
+        "correct_to_wrong": 44,
+        "wrong_to_correct": 34,
+        "wrong_to_different_wrong": 16
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.8091404119951191,
+        "correct_to_wrong": 0.06759882093215427,
+        "wrong_to_correct": 0.041386345198304766,
+        "wrong_to_different_wrong": 0.08187442187442186
+      }
+    },
+    "zero_image": {
+      "mean_js_nats": 0.08300272360247377,
+      "mean_fused_top5_retention": 0.8291493259871654,
+      "transitions": {
+        "unchanged": 390,
+        "correct_to_wrong": 79,
+        "wrong_to_correct": 10,
+        "wrong_to_different_wrong": 26
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.7223596289410441,
+        "correct_to_wrong": 0.1843285682233435,
+        "wrong_to_correct": 0.0453615520282187,
+        "wrong_to_different_wrong": 0.04795025080739367
+      }
+    },
+    "image_only": {
+      "mean_js_nats": 0.07739164720243294,
+      "mean_fused_top5_retention": 0.8276293652287441,
+      "transitions": {
+        "unchanged": 391,
+        "correct_to_wrong": 67,
+        "wrong_to_correct": 30,
+        "wrong_to_different_wrong": 17
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.7816944280273959,
+        "correct_to_wrong": 0.09658432817853108,
+        "wrong_to_correct": 0.038625820698649824,
+        "wrong_to_different_wrong": 0.0830954230954231
+      }
+    },
+    "text_only": {
+      "mean_js_nats": 0.08921019767181065,
+      "mean_fused_top5_retention": 0.7610260046768389,
+      "transitions": {
+        "unchanged": 383,
+        "correct_to_wrong": 82,
+        "wrong_to_correct": 8,
+        "wrong_to_different_wrong": 32
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.7425518573475581,
+        "correct_to_wrong": 0.17149792769601563,
+        "wrong_to_correct": 0.027530864197530865,
+        "wrong_to_different_wrong": 0.058419350758895275
+      }
+    },
+    "noise_0.01": {
+      "mean_js_nats": 0.0002849124480822419,
+      "mean_fused_top5_retention": 0.9781220776972208,
+      "transitions": {
+        "unchanged": 501,
+        "correct_to_wrong": 0,
+        "wrong_to_correct": 2,
+        "wrong_to_different_wrong": 2
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.9989871504157218,
+        "correct_to_wrong": 0.0,
+        "wrong_to_correct": 0.00025195263290501383,
+        "wrong_to_different_wrong": 0.0007608969513731419
+      }
+    },
+    "noise_0.05": {
+      "mean_js_nats": 0.019411168086585905,
+      "mean_fused_top5_retention": 0.9193988413085357,
+      "transitions": {
+        "unchanged": 458,
+        "correct_to_wrong": 25,
+        "wrong_to_correct": 8,
+        "wrong_to_different_wrong": 14
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.8851354201354201,
+        "correct_to_wrong": 0.04812244193196574,
+        "wrong_to_correct": 0.020389266817838245,
+        "wrong_to_different_wrong": 0.04635287111477587
+      }
+    },
+    "noise_0.1": {
+      "mean_js_nats": 0.0897409117616092,
+      "mean_fused_top5_retention": 0.8418017510101908,
+      "transitions": {
+        "unchanged": 437,
+        "correct_to_wrong": 39,
+        "wrong_to_correct": 10,
+        "wrong_to_different_wrong": 19
+      },
+      "group_weighted_transition_rate": {
+        "unchanged": 0.859536477699308,
+        "correct_to_wrong": 0.06294569391329835,
+        "wrong_to_correct": 0.032269655043982166,
+        "wrong_to_different_wrong": 0.04524817334341144
+      }
+    }
+  },
+  "flagging": {
+    "maximum_probability": {
+      "wrong_flagged": 60,
+      "wrong_passed": 16,
+      "correct_flagged": 86,
+      "correct_passed": 343,
+      "flagged_fraction": 0.34838780241441303,
+      "wrong_flag_rate": 0.7582335986450291,
+      "correct_flag_rate": 0.23820208980681043,
+      "error_among_passes": 0.07861444760406751,
+      "error_detection_auroc": 0.8454416555601352,
+      "error_detection_average_precision": 0.6000858081977629
+    },
+    "probability_margin": {
+      "wrong_flagged": 56,
+      "wrong_passed": 20,
+      "correct_flagged": 68,
+      "correct_passed": 361,
+      "flagged_fraction": 0.31145137023988567,
+      "wrong_flag_rate": 0.6842231803493606,
+      "correct_flag_rate": 0.21123287851763203,
+      "error_among_passes": 0.09717202525053552,
+      "error_detection_auroc": 0.8465742434095215,
+      "error_detection_average_precision": 0.6335365882217262
+    },
+    "entropy": {
+      "wrong_flagged": 27,
+      "wrong_passed": 49,
+      "correct_flagged": 21,
+      "correct_passed": 408,
+      "flagged_fraction": 0.15956087122753787,
+      "wrong_flag_rate": 0.4880399980565686,
+      "correct_flag_rate": 0.07125032370147764,
+      "error_among_passes": 0.12907002508171472,
+      "error_detection_auroc": 0.850880522772528,
+      "error_detection_average_precision": 0.6014624257281694
+    },
+    "confidence_mlp": {
+      "wrong_flagged": 60,
+      "wrong_passed": 16,
+      "correct_flagged": 85,
+      "correct_passed": 344,
+      "flagged_fraction": 0.3461202287182679,
+      "wrong_flag_rate": 0.7582335986450291,
+      "correct_flag_rate": 0.2353248862794021,
+      "error_among_passes": 0.07834182248037767,
+      "error_detection_auroc": 0.8513290934085923,
+      "error_detection_average_precision": 0.6397566512181103
+    },
+    "probe_mlp": {
+      "wrong_flagged": 71,
+      "wrong_passed": 5,
+      "correct_flagged": 219,
+      "correct_passed": 210,
+      "flagged_fraction": 0.4914011546647644,
+      "wrong_flag_rate": 0.9488859451017981,
+      "correct_flag_rate": 0.368407853025335,
+      "error_among_passes": 0.021294163851638584,
+      "error_detection_auroc": 0.9019500386524778,
+      "error_detection_average_precision": 0.710285540494259
+    },
+    "plain_fused": {
+      "wrong_flagged": 0,
+      "wrong_passed": 76,
+      "correct_flagged": 0,
+      "correct_passed": 429,
+      "flagged_fraction": 0.0,
+      "wrong_flag_rate": 0.0,
+      "correct_flag_rate": 0.0,
+      "error_among_passes": 0.21188276236138862
+    }
+  },
+  "flagging_abnormality": null,
+  "historical_holdout_inspection": null
+}
