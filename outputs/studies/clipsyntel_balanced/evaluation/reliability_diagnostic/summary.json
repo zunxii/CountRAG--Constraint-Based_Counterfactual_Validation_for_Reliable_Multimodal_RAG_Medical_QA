@@ -1,0 +1,530 @@
+{
+  "scope": "Exploratory, frozen seed 42 diagnostic. No model fitted. This test has already been inspected.",
+  "geometry_bin_cutoffs_from_dev": [
+    0.04270820347468151,
+    0.10065434988817167,
+    0.2016350312105481,
+    0.28251731331562197
+  ],
+  "boundary_threshold_from_dev": -0.11034168041147845,
+  "false_flag_target_from_dev": 0.27808754408845066,
+  "splits": {
+    "dev": {
+      "num_queries": 541,
+      "num_groups": 70,
+      "error_queries": 94,
+      "error_groups": 32,
+      "mixed_correctness_groups": 22,
+      "wrong_reference_ranks": {
+        "2": 57,
+        "3": 23,
+        "4": 11,
+        "5": 2,
+        "7": 1
+      },
+      "top_confusions": [
+        {
+          "reference": "skin rash",
+          "prediction": "skin irritation",
+          "queries": 16,
+          "prototype_similarity": 0.8802378177642822
+        },
+        {
+          "reference": "eye redness",
+          "prediction": "swollen eye",
+          "queries": 11,
+          "prototype_similarity": 0.9605154991149902
+        },
+        {
+          "reference": "skin irritation",
+          "prediction": "skin rash",
+          "queries": 9,
+          "prototype_similarity": 0.8802378177642822
+        },
+        {
+          "reference": "edema",
+          "prediction": "foot swelling",
+          "queries": 9,
+          "prototype_similarity": 0.8256474733352661
+        },
+        {
+          "reference": "lip swelling",
+          "prediction": "mouth ulcers",
+          "queries": 6,
+          "prototype_similarity": 0.6900840997695923
+        },
+        {
+          "reference": "hand lump",
+          "prediction": "knee swelling",
+          "queries": 3,
+          "prototype_similarity": 0.4858952760696411
+        },
+        {
+          "reference": "eye redness",
+          "prediction": "itichy eyelid",
+          "queries": 3,
+          "prototype_similarity": 0.9577678442001343
+        },
+        {
+          "reference": "mouth ulcers",
+          "prediction": "swollen tonsils",
+          "queries": 3,
+          "prototype_similarity": 0.6757900714874268
+        }
+      ],
+      "percent_of_wrong_weighted": {
+        "both_native_unimodal_wrong": 0.5456929550440961,
+        "either_modality_drop_recovers_reference": 0.3688648589675712,
+        "any_probe_recovers_reference": 0.4122189682282474,
+        "no_probe_flips": 0.2127841904899939
+      },
+      "wrong_and_never_flips": [
+        45,
+        47,
+        48,
+        76,
+        94,
+        104,
+        112,
+        116,
+        121,
+        138,
+        201,
+        240,
+        263,
+        345,
+        429,
+        481,
+        495,
+        504,
+        510,
+        516
+      ],
+      "low_boundary_distance_any_probe_flips": {
+        "wrong_queries": 49,
+        "correct_queries": 33,
+        "wrong_rate": 1.0,
+        "correct_rate": 1.0
+      },
+      "boundary_auc_predicting_small_noise_flip": 0.9749016845218762,
+      "scalar_diagnostics": {
+        "boundary": {
+          "error_auroc": 0.8450409646155799,
+          "error_average_precision": 0.5771046455441763,
+          "within_boundary_bin_error_auroc": 0.5048682309756577
+        },
+        "probability_margin": {
+          "error_auroc": 0.8507169476719084,
+          "error_average_precision": 0.610191313907264,
+          "within_boundary_bin_error_auroc": 0.5709113573784482
+        },
+        "entropy": {
+          "error_auroc": 0.8617985456582073,
+          "error_average_precision": 0.6398978030334552,
+          "within_boundary_bin_error_auroc": 0.6308657164206235
+        },
+        "any_probe_flip": {
+          "error_auroc": 0.6888570643639261,
+          "error_average_precision": 0.35642397483130456,
+          "within_boundary_bin_error_auroc": 0.4437849824639195
+        },
+        "number_of_probe_flips": {
+          "error_auroc": 0.736563361188719,
+          "error_average_precision": 0.4260120766410913,
+          "within_boundary_bin_error_auroc": 0.4338209137272272
+        },
+        "modality_flip_count": {
+          "error_auroc": 0.6998969474821917,
+          "error_average_precision": 0.3791790736408402,
+          "within_boundary_bin_error_auroc": 0.4610788899162467
+        },
+        "small_noise_js": {
+          "error_auroc": 0.6291210177579111,
+          "error_average_precision": 0.33301767389541304,
+          "within_boundary_bin_error_auroc": 0.43230820245075724
+        },
+        "large_noise_js": {
+          "error_auroc": 0.3202198808970381,
+          "error_average_precision": 0.19795244994642616,
+          "within_boundary_bin_error_auroc": 0.37323834829737057
+        },
+        "modality_max_js": {
+          "error_auroc": 0.5814564132538851,
+          "error_average_precision": 0.32665386152295317,
+          "within_boundary_bin_error_auroc": 0.48889221034744407
+        },
+        "rival_best_modality_margin": {
+          "error_auroc": 0.7529263322200335,
+          "error_average_precision": 0.4445925370951118,
+          "within_boundary_bin_error_auroc": 0.4961079292553767
+        },
+        "rival_best_agreed_margin": {
+          "error_auroc": 0.830010046427567,
+          "error_average_precision": 0.5381152271498855,
+          "within_boundary_bin_error_auroc": 0.5796076985648856
+        },
+        "rival_largest_modality_gain": {
+          "error_auroc": 0.43668517736190443,
+          "error_average_precision": 0.27006401715183564,
+          "within_boundary_bin_error_auroc": 0.5018017316007467
+        },
+        "runner_up_wins_a_modality_drop": {
+          "error_auroc": 0.6093984583945355,
+          "error_average_precision": 0.311138031636992,
+          "within_boundary_bin_error_auroc": 0.43392524468684857
+        },
+        "runner_up_wins_two_or_more_probes": {
+          "error_auroc": 0.5855380765770233,
+          "error_average_precision": 0.32257370382358286,
+          "within_boundary_bin_error_auroc": 0.5213199889989999
+        }
+      },
+      "matched_false_flag_comparison": {
+        "bootstrap_requested": 2000,
+        "bootstrap_valid": 2000,
+        "target_correct_flag_rate_by_seed": [
+          0.27808754408845066
+        ],
+        "baseline": "boundary",
+        "baseline_wrong_flag_rate_by_seed": [
+          0.8695461503226121
+        ],
+        "comparisons": {
+          "probability_margin": {
+            "wrong_flag_rate_by_seed": [
+              0.8655486433257977
+            ],
+            "mean_wrong_flag_gain": -0.003997506996814337,
+            "gain_ci95": [
+              -0.03419274136785525,
+              0.23322481841597043
+            ]
+          },
+          "entropy": {
+            "wrong_flag_rate_by_seed": [
+              0.8216770543922427
+            ],
+            "mean_wrong_flag_gain": -0.047869095930369365,
+            "gain_ci95": [
+              -0.08643897607852875,
+              0.21842865905664194
+            ]
+          },
+          "number_of_probe_flips": {
+            "wrong_flag_rate_by_seed": [
+              0.6601327361151444
+            ],
+            "mean_wrong_flag_gain": -0.20941341420746762,
+            "gain_ci95": [
+              -0.31651828245154445,
+              0.047704683445194074
+            ]
+          },
+          "small_noise_js": {
+            "wrong_flag_rate_by_seed": [
+              0.44509710244456974
+            ],
+            "mean_wrong_flag_gain": -0.42444904787804233,
+            "gain_ci95": [
+              -0.5992157960355846,
+              -0.12798447917266087
+            ]
+          },
+          "modality_flip_count": {
+            "wrong_flag_rate_by_seed": [
+              0.5771031155428091
+            ],
+            "mean_wrong_flag_gain": -0.29244303477980294,
+            "gain_ci95": [
+              -0.4223446422551644,
+              -0.019494221334620893
+            ]
+          },
+          "rival_best_modality_margin": {
+            "wrong_flag_rate_by_seed": [
+              0.6527020062086127
+            ],
+            "mean_wrong_flag_gain": -0.21684414411399933,
+            "gain_ci95": [
+              -0.46664827068476544,
+              0.057111041881270176
+            ]
+          },
+          "rival_best_agreed_margin": {
+            "wrong_flag_rate_by_seed": [
+              0.8080443096767514
+            ],
+            "mean_wrong_flag_gain": -0.06150184064586062,
+            "gain_ci95": [
+              -0.1425862831277324,
+              0.20385558791628589
+            ]
+          },
+          "runner_up_wins_a_modality_drop": {
+            "wrong_flag_rate_by_seed": [
+              0.48207749479260015
+            ],
+            "mean_wrong_flag_gain": -0.3874686555300119,
+            "gain_ci95": [
+              -0.5257159517299023,
+              -0.11458444000632073
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "num_queries": 545,
+      "num_groups": 70,
+      "error_queries": 50,
+      "error_groups": 24,
+      "mixed_correctness_groups": 15,
+      "wrong_reference_ranks": {
+        "2": 23,
+        "3": 16,
+        "4": 6,
+        "5": 2,
+        "6": 1,
+        "7": 1,
+        "9": 1
+      },
+      "top_confusions": [
+        {
+          "reference": "skin irritation",
+          "prediction": "skin rash",
+          "queries": 7,
+          "prototype_similarity": 0.8802378177642822
+        },
+        {
+          "reference": "skin rash",
+          "prediction": "skin irritation",
+          "queries": 5,
+          "prototype_similarity": 0.8802378177642822
+        },
+        {
+          "reference": "skin dryness",
+          "prediction": "skin growth",
+          "queries": 5,
+          "prototype_similarity": 0.877446174621582
+        },
+        {
+          "reference": "skin dryness",
+          "prediction": "skin irritation",
+          "queries": 4,
+          "prototype_similarity": 0.9084187746047974
+        },
+        {
+          "reference": "eye redness",
+          "prediction": "swollen eye",
+          "queries": 4,
+          "prototype_similarity": 0.9605154991149902
+        },
+        {
+          "reference": "foot swelling",
+          "prediction": "edema",
+          "queries": 2,
+          "prototype_similarity": 0.8256474733352661
+        },
+        {
+          "reference": "edema",
+          "prediction": "foot swelling",
+          "queries": 2,
+          "prototype_similarity": 0.8256474733352661
+        },
+        {
+          "reference": "eye redness",
+          "prediction": "eye inflamation",
+          "queries": 2,
+          "prototype_similarity": 0.9751861691474915
+        }
+      ],
+      "percent_of_wrong_weighted": {
+        "both_native_unimodal_wrong": 0.7435455200647026,
+        "either_modality_drop_recovers_reference": 0.3615580290369032,
+        "any_probe_recovers_reference": 0.43712267218184847,
+        "no_probe_flips": 0.15799879930306737
+      },
+      "wrong_and_never_flips": [
+        48,
+        49,
+        50,
+        235,
+        344,
+        410,
+        460
+      ],
+      "low_boundary_distance_any_probe_flips": {
+        "wrong_queries": 26,
+        "correct_queries": 22,
+        "wrong_rate": 1.0,
+        "correct_rate": 1.0
+      },
+      "boundary_auc_predicting_small_noise_flip": 0.9926199563633984,
+      "scalar_diagnostics": {
+        "boundary": {
+          "error_auroc": 0.8704755024875801,
+          "error_average_precision": 0.581281105253871,
+          "within_boundary_bin_error_auroc": 0.5075189773159333
+        },
+        "probability_margin": {
+          "error_auroc": 0.8813090091511412,
+          "error_average_precision": 0.5693028411851256,
+          "within_boundary_bin_error_auroc": 0.6050737500577538
+        },
+        "entropy": {
+          "error_auroc": 0.8438668387972582,
+          "error_average_precision": 0.4835344543168319,
+          "within_boundary_bin_error_auroc": 0.5385339578542627
+        },
+        "any_probe_flip": {
+          "error_auroc": 0.7627795917684564,
+          "error_average_precision": 0.35221720811856083,
+          "within_boundary_bin_error_auroc": 0.505526643102542
+        },
+        "number_of_probe_flips": {
+          "error_auroc": 0.8184158048229643,
+          "error_average_precision": 0.49011091444967997,
+          "within_boundary_bin_error_auroc": 0.5492813902966948
+        },
+        "modality_flip_count": {
+          "error_auroc": 0.7997243070456179,
+          "error_average_precision": 0.468655244042737,
+          "within_boundary_bin_error_auroc": 0.5822138350622899
+        },
+        "small_noise_js": {
+          "error_auroc": 0.6413222509750889,
+          "error_average_precision": 0.26187681134765406,
+          "within_boundary_bin_error_auroc": 0.4156554547134267
+        },
+        "large_noise_js": {
+          "error_auroc": 0.3155964992353983,
+          "error_average_precision": 0.13637623116773503,
+          "within_boundary_bin_error_auroc": 0.383582848362439
+        },
+        "modality_max_js": {
+          "error_auroc": 0.6218579207677015,
+          "error_average_precision": 0.26260463981260973,
+          "within_boundary_bin_error_auroc": 0.5202015351224076
+        },
+        "rival_best_modality_margin": {
+          "error_auroc": 0.8077680935169538,
+          "error_average_precision": 0.43616589532833155,
+          "within_boundary_bin_error_auroc": 0.55974203262792
+        },
+        "rival_best_agreed_margin": {
+          "error_auroc": 0.7854454730737745,
+          "error_average_precision": 0.4792286400135201,
+          "within_boundary_bin_error_auroc": 0.5434866601191243
+        },
+        "rival_largest_modality_gain": {
+          "error_auroc": 0.42104364341995365,
+          "error_average_precision": 0.19850014126805257,
+          "within_boundary_bin_error_auroc": 0.4552281246881717
+        },
+        "runner_up_wins_a_modality_drop": {
+          "error_auroc": 0.7345931872346267,
+          "error_average_precision": 0.3791097114062746,
+          "within_boundary_bin_error_auroc": 0.5475831886963274
+        },
+        "runner_up_wins_two_or_more_probes": {
+          "error_auroc": 0.6712999626898543,
+          "error_average_precision": 0.38411731481604605,
+          "within_boundary_bin_error_auroc": 0.5523079655382949
+        }
+      },
+      "matched_false_flag_comparison": {
+        "bootstrap_requested": 2000,
+        "bootstrap_valid": 2000,
+        "target_correct_flag_rate_by_seed": [
+          0.27808754408845066
+        ],
+        "baseline": "boundary",
+        "baseline_wrong_flag_rate_by_seed": [
+          0.8608923614831688
+        ],
+        "comparisons": {
+          "probability_margin": {
+            "wrong_flag_rate_by_seed": [
+              0.8533358971686743
+            ],
+            "mean_wrong_flag_gain": -0.0075564643144945265,
+            "gain_ci95": [
+              -0.06146705816040286,
+              0.10919405053809604
+            ]
+          },
+          "entropy": {
+            "wrong_flag_rate_by_seed": [
+              0.8474586471462897
+            ],
+            "mean_wrong_flag_gain": -0.013433714336879121,
+            "gain_ci95": [
+              -0.2825101552531697,
+              0.0866860218197414
+            ]
+          },
+          "number_of_probe_flips": {
+            "wrong_flag_rate_by_seed": [
+              0.7979491672048566
+            ],
+            "mean_wrong_flag_gain": -0.06294319427831219,
+            "gain_ci95": [
+              -0.1942851736309216,
+              0.06391196507026979
+            ]
+          },
+          "small_noise_js": {
+            "wrong_flag_rate_by_seed": [
+              0.3085864509130728
+            ],
+            "mean_wrong_flag_gain": -0.552305910570096,
+            "gain_ci95": [
+              -0.7765263425393529,
+              -0.22024336235370595
+            ]
+          },
+          "modality_flip_count": {
+            "wrong_flag_rate_by_seed": [
+              0.7914818235687101
+            ],
+            "mean_wrong_flag_gain": -0.06941053791445873,
+            "gain_ci95": [
+              -0.2181572115698174,
+              0.06402401239591583
+            ]
+          },
+          "rival_best_modality_margin": {
+            "wrong_flag_rate_by_seed": [
+              0.7537543796815068
+            ],
+            "mean_wrong_flag_gain": -0.10713798180166201,
+            "gain_ci95": [
+              -0.4396487365488152,
+              0.12355162177665983
+            ]
+          },
+          "rival_best_agreed_margin": {
+            "wrong_flag_rate_by_seed": [
+              0.7118430110778237
+            ],
+            "mean_wrong_flag_gain": -0.14904935040534517,
+            "gain_ci95": [
+              -0.35181959898726833,
+              0.022998170454804987
+            ]
+          },
+          "runner_up_wins_a_modality_drop": {
+            "wrong_flag_rate_by_seed": [
+              0.6733142298863423
+            ],
+            "mean_wrong_flag_gain": -0.18757813159682657,
+            "gain_ci95": [
+              -0.3563434054527594,
+              -0.037550528894979264
+            ]
+          }
+        }
+      }
+    }
+  }
+}

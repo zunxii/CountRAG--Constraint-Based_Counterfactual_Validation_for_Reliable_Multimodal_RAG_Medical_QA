@@ -1,0 +1,66 @@
+{
+  "scope": "Exploratory seed 42. Average top three independent training-image-group similarities per concept in the frozen Flat KB. Gate diagnostic only, original fused Top-5 fixed.",
+  "flat_index_sha256": "fcf5fceea2ec47d02fa347cc2d992081b88da5684cdfc76bb67635beb395c8b2",
+  "results": {
+    "dev": {
+      "group_weighted_flat_class_r1": 0.7910067602115656,
+      "raw_flat_fixes_fused_errors": 23,
+      "raw_flat_loses_fused_correct": 6,
+      "flat_only_gap_error_auroc": 0.8538895439216072,
+      "within_boundary_bin_error_auroc": 0.6272014394423001,
+      "matched": {
+        "bootstrap_requested": 2000,
+        "bootstrap_valid": 2000,
+        "target_correct_flag_rate_by_seed": [
+          0.27808754408845066
+        ],
+        "baseline": "boundary",
+        "baseline_wrong_flag_rate_by_seed": [
+          0.8695461503226121
+        ],
+        "comparisons": {
+          "flat_rival_margin": {
+            "wrong_flag_rate_by_seed": [
+              0.8462332555358822
+            ],
+            "mean_wrong_flag_gain": -0.02331289478672982,
+            "gain_ci95": [
+              -0.08818903691623917,
+              0.21284904861594567
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "group_weighted_flat_class_r1": 0.7969243851386707,
+      "raw_flat_fixes_fused_errors": 9,
+      "raw_flat_loses_fused_correct": 7,
+      "flat_only_gap_error_auroc": 0.8881120415936724,
+      "within_boundary_bin_error_auroc": 0.6600913981820222,
+      "matched": {
+        "bootstrap_requested": 2000,
+        "bootstrap_valid": 2000,
+        "target_correct_flag_rate_by_seed": [
+          0.27808754408845066
+        ],
+        "baseline": "boundary",
+        "baseline_wrong_flag_rate_by_seed": [
+          0.8608923614831688
+        ],
+        "comparisons": {
+          "flat_rival_margin": {
+            "wrong_flag_rate_by_seed": [
+              0.8533358971686743
+            ],
+            "mean_wrong_flag_gain": -0.0075564643144945265,
+            "gain_ci95": [
+              -0.10574492197919559,
+              0.08903112549054963
+            ]
+          }
+        }
+      }
+    }
+  }
+}
