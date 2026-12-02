@@ -5,7 +5,9 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import defaultdict
 from pathlib import Path
+from random import Random
 
 from sklearn.model_selection import StratifiedGroupKFold
 
@@ -160,6 +162,47 @@ def grouped_splits(rows, seed):
                 if all({row["category"] for row in subset} == categories for subset in split.values()):
                     return split
     raise ValueError("Could not make group-disjoint train, dev and test splits covering every category")
+
+
+def balanced_image_splits(rows, seed):
+    """Allocate image groups per category before balancing query counts within the quotas."""
+    grouped = defaultdict(list)
+    for row in rows:
+        grouped[row["group_id"]].append(row)
+    by_category = defaultdict(list)
+    for group, subset in sorted(grouped.items()):
+        labels = {row["category"] for row in subset}
+        if len(labels) != 1:
+            raise ValueError("Image-group balancing requires one category per image group")
+        by_category[labels.pop()].append(group)
+
+    rng = Random(seed)
+    assignments = {}
+    for category, groups in sorted(by_category.items()):
+        evaluation_count = max(2, round(len(groups) / 5))
+        quotas = {"train": len(groups) - 2 * evaluation_count,
+                  "dev": evaluation_count, "test": evaluation_count}
+        if quotas["train"] < 1:
+            raise ValueError(f"Too few image groups to balance {category}")
+        remaining = quotas.copy()
+        query_counts = dict.fromkeys(quotas, 0)
+        rng.shuffle(groups)
+        split_order = list(quotas)
+        rng.shuffle(split_order)
+        for group in sorted(groups, key=lambda group: -len(grouped[group])):
+            size = len(grouped[group])
+            split = min(
+                (name for name in split_order if remaining[name]),
+                key=lambda name: (query_counts[name] + size) / quotas[name],
+            )
+            assignments[group] = split
+            remaining[split] -= 1
+            query_counts[split] += size
+
+    splits = {"train": [], "dev": [], "test": []}
+    for row in rows:
+        splits[assignments[row["group_id"]]].append(row)
+    return splits
 
 
 def write_splits(directory, splits):
