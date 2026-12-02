@@ -1,0 +1,590 @@
+Question,Question_summ,image_path,category,context,description,group_id,question_type,source_id
+What modality is used to take this image?,mri,xmlab1/source.jpg,mri,,mri,075311677e404868c030c13093c5ffd26624e3c1752ca68f25abac1a10dd3649,Modality,0
+Which part of the body does this image belong to?,abdomen,xmlab1/source.jpg,abdomen,,abdomen,075311677e404868c030c13093c5ffd26624e3c1752ca68f25abac1a10dd3649,Position,1
+What is the mr weighting in this image?,t2,xmlab1/source.jpg,t2,,t2,075311677e404868c030c13093c5ffd26624e3c1752ca68f25abac1a10dd3649,Modality,2
+Does the picture contain liver?,yes,xmlab1/source.jpg,yes,,yes,075311677e404868c030c13093c5ffd26624e3c1752ca68f25abac1a10dd3649,Organ,3
+Does the picture contain kidney?,no,xmlab1/source.jpg,no,,no,075311677e404868c030c13093c5ffd26624e3c1752ca68f25abac1a10dd3649,Organ,4
+Does the picture contain spleen?,no,xmlab1/source.jpg,no,,no,075311677e404868c030c13093c5ffd26624e3c1752ca68f25abac1a10dd3649,Organ,5
+Where is the liver?,right,xmlab1/source.jpg,right,,right,075311677e404868c030c13093c5ffd26624e3c1752ca68f25abac1a10dd3649,Position,6
+What modality is used to take this image?,ct,xmlab100/source.jpg,ct,,ct,0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Modality,7
+Which part of the body does this image belong to?,chest,xmlab100/source.jpg,chest,,chest,0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Position,8
+What is the main organ in the image?,"liver, heart, spleen, lung",xmlab100/source.jpg,"liver, heart, spleen, lung",,"liver, heart, spleen, lung",0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Organ,9
+What is the largest organ in the picture?,liver,xmlab100/source.jpg,liver,,liver,0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Size,10
+Does the picture contain liver?,yes,xmlab100/source.jpg,yes,,yes,0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Organ,11
+Does the picture contain lung?,yes,xmlab100/source.jpg,yes,,yes,0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Organ,12
+Does the picture contain heart?,yes,xmlab100/source.jpg,yes,,yes,0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Organ,13
+Is the lung healthy?,yes,xmlab100/source.jpg,yes,,yes,0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Abnormality,14
+"Which is the biggest in this image,lung,liver or heart?",liver,xmlab100/source.jpg,liver,,liver,0a7d13d406dd8a340c5f419676e934bff326c9abf75c4445406ca8504a76a236,Size,15
+What modality is used to take this image?,ct,xmlab104/source.jpg,ct,,ct,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Modality,22
+Which part of the body does this image belong to?,chest,xmlab104/source.jpg,chest,,chest,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Position,23
+What is the main organ in the image?,lung,xmlab104/source.jpg,lung,,lung,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Organ,24
+What is the largest organ in the picture?,lung,xmlab104/source.jpg,lung,,lung,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Size,25
+Does the picture contain liver?,no,xmlab104/source.jpg,no,,no,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Organ,26
+Does the picture contain lung?,yes,xmlab104/source.jpg,yes,,yes,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Organ,27
+Does the picture contain heart?,no,xmlab104/source.jpg,no,,no,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Organ,28
+What diseases are included in the picture?,lung cancer,xmlab104/source.jpg,lung cancer,,lung cancer,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Abnormality,29
+Does the lung look abnormal?,yes,xmlab104/source.jpg,yes,,yes,1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Abnormality,30
+Where is/are the abnormality located?,"right lung, left",xmlab104/source.jpg,"right lung, left",,"right lung, left",1a4d26fafd978beca2e5c8016820d6cb07c038f2ed8a6ddf7e3c7ddf6c1d1fda,Position,31
+What modality is used to take this image?,ct,xmlab111/source.jpg,ct,,ct,985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Modality,83
+Which part of the body does this image belong to?,chest,xmlab111/source.jpg,chest,,chest,985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Position,84
+What is the main organ in the image?,"lung, liver",xmlab111/source.jpg,"lung, liver",,"lung, liver",985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Organ,85
+What is the largest organ in the picture?,liver,xmlab111/source.jpg,liver,,liver,985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Size,86
+Does the picture contain liver?,yes,xmlab111/source.jpg,yes,,yes,985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Organ,87
+Does the picture contain lung?,yes,xmlab111/source.jpg,yes,,yes,985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Organ,88
+Does the picture contain heart?,no,xmlab111/source.jpg,no,,no,985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Organ,89
+Is the lung healthy?,yes,xmlab111/source.jpg,yes,,yes,985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Abnormality,90
+"Which is the biggest in this image,lung,liver or heart?",liver,xmlab111/source.jpg,liver,,liver,985d54bedfe781e7955e9384c757801f5c8ffc2275544c9a01f2ca0c96939de2,Size,91
+What modality is used to take this image?,ct,xmlab114/source.jpg,ct,,ct,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Modality,102
+Which part of the body does this image belong to?,chest,xmlab114/source.jpg,chest,,chest,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Position,103
+What is the main organ in the image?,"lung, heart",xmlab114/source.jpg,"lung, heart",,"lung, heart",2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Organ,104
+What is the largest organ in the picture?,lung,xmlab114/source.jpg,lung,,lung,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Size,105
+Does the picture contain liver?,no,xmlab114/source.jpg,no,,no,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Organ,106
+Does the picture contain lung?,yes,xmlab114/source.jpg,yes,,yes,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Organ,107
+Does the picture contain heart?,yes,xmlab114/source.jpg,yes,,yes,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Organ,108
+What diseases are included in the picture?,none,xmlab114/source.jpg,none,,none,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Abnormality,109
+Is the lung healthy?,yes,xmlab114/source.jpg,yes,,yes,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Abnormality,110
+"Which is bigger in this image,lung or heart?",lung,xmlab114/source.jpg,lung,,lung,2d7e7cf5110a5baac7f809af515ca122c35dec308b39f529c09e1dcc75a64ab0,Size,111
+What modality is used to take this image?,x-ray,xmlab120/source.jpg,x-ray,,x-ray,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Modality,151
+Which part of the body does this image belong to?,chest,xmlab120/source.jpg,chest,,chest,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Position,152
+Are there abnormalities in this image?,yes,xmlab120/source.jpg,yes,,yes,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Abnormality,153
+What is the largest organ in the picture?,lung,xmlab120/source.jpg,lung,,lung,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Size,154
+What diseases are included in the picture?,effusion,xmlab120/source.jpg,effusion,,effusion,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Abnormality,155
+Where is/are the abnormality located?,"right lung, lower left",xmlab120/source.jpg,"right lung, lower left",,"right lung, lower left",2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Position,156
+Is the lung healthy?,no,xmlab120/source.jpg,no,,no,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Abnormality,157
+What modality is used to take this image?,x-ray,xmlab122/source.jpg,x-ray,,x-ray,203f70d1af5b7c889b9bb2d637a8815a2575876d2a6f397536a328d6e8594d3f,Modality,158
+Which part of the body does this image belong to?,chest,xmlab122/source.jpg,chest,,chest,203f70d1af5b7c889b9bb2d637a8815a2575876d2a6f397536a328d6e8594d3f,Position,159
+Are there abnormalities in this image?,yes,xmlab122/source.jpg,yes,,yes,203f70d1af5b7c889b9bb2d637a8815a2575876d2a6f397536a328d6e8594d3f,Abnormality,160
+What is the largest organ in the picture?,lung,xmlab122/source.jpg,lung,,lung,203f70d1af5b7c889b9bb2d637a8815a2575876d2a6f397536a328d6e8594d3f,Size,161
+What diseases are included in the picture?,noudle,xmlab122/source.jpg,noudle,,noudle,203f70d1af5b7c889b9bb2d637a8815a2575876d2a6f397536a328d6e8594d3f,Abnormality,162
+Where is/are the abnormality located?,"left lung, upper right",xmlab122/source.jpg,"left lung, upper right",,"left lung, upper right",203f70d1af5b7c889b9bb2d637a8815a2575876d2a6f397536a328d6e8594d3f,Position,163
+Is the lung healthy?,no,xmlab122/source.jpg,no,,no,203f70d1af5b7c889b9bb2d637a8815a2575876d2a6f397536a328d6e8594d3f,Abnormality,164
+What modality is used to take this image?,x-ray,xmlab136/source.jpg,x-ray,,x-ray,e7222c22a5e222c1158d8ff3fc93798f7a3491a4b1bf8edae435f991c4159ed4,Modality,216
+Which part of the body does this image belong to?,chest,xmlab136/source.jpg,chest,,chest,e7222c22a5e222c1158d8ff3fc93798f7a3491a4b1bf8edae435f991c4159ed4,Position,217
+What is the largest organ in the picture?,lung,xmlab136/source.jpg,lung,,lung,e7222c22a5e222c1158d8ff3fc93798f7a3491a4b1bf8edae435f991c4159ed4,Size,218
+What diseases are included in the picture?,atelectasis,xmlab136/source.jpg,atelectasis,,atelectasis,e7222c22a5e222c1158d8ff3fc93798f7a3491a4b1bf8edae435f991c4159ed4,Abnormality,219
+Where is/are the abnormality located?,"left lung, right",xmlab136/source.jpg,"left lung, right",,"left lung, right",e7222c22a5e222c1158d8ff3fc93798f7a3491a4b1bf8edae435f991c4159ed4,Position,220
+Are there abnormalities in this image?,yes,xmlab136/source.jpg,yes,,yes,e7222c22a5e222c1158d8ff3fc93798f7a3491a4b1bf8edae435f991c4159ed4,Abnormality,221
+Does the lung look abnormal?,yes,xmlab136/source.jpg,yes,,yes,e7222c22a5e222c1158d8ff3fc93798f7a3491a4b1bf8edae435f991c4159ed4,Abnormality,222
+"Which organ is abnormal, heart or lung?",lung,xmlab136/source.jpg,lung,,lung,e7222c22a5e222c1158d8ff3fc93798f7a3491a4b1bf8edae435f991c4159ed4,Abnormality,223
+What modality is used to take this image?,x-ray,xmlab141/source.jpg,x-ray,,x-ray,39672f56369cf94b43ce7d41b2bdbee009e08af6f5e7495aa75ccbcb5d993f6b,Modality,255
+Which part of the body does this image belong to?,chest,xmlab141/source.jpg,chest,,chest,39672f56369cf94b43ce7d41b2bdbee009e08af6f5e7495aa75ccbcb5d993f6b,Position,256
+What is the largest organ in the picture?,lung,xmlab141/source.jpg,lung,,lung,39672f56369cf94b43ce7d41b2bdbee009e08af6f5e7495aa75ccbcb5d993f6b,Size,257
+What diseases are included in the picture?,mass,xmlab141/source.jpg,mass,,mass,39672f56369cf94b43ce7d41b2bdbee009e08af6f5e7495aa75ccbcb5d993f6b,Abnormality,258
+Where is/are the abnormality located?,"right lung, left",xmlab141/source.jpg,"right lung, left",,"right lung, left",39672f56369cf94b43ce7d41b2bdbee009e08af6f5e7495aa75ccbcb5d993f6b,Position,259
+Are there abnormalities in this image?,yes,xmlab141/source.jpg,yes,,yes,39672f56369cf94b43ce7d41b2bdbee009e08af6f5e7495aa75ccbcb5d993f6b,Abnormality,260
+Is the lung healthy?,no,xmlab141/source.jpg,no,,no,39672f56369cf94b43ce7d41b2bdbee009e08af6f5e7495aa75ccbcb5d993f6b,Abnormality,261
+"Which organ is abnormal, heart or lung?",lung,xmlab141/source.jpg,lung,,lung,39672f56369cf94b43ce7d41b2bdbee009e08af6f5e7495aa75ccbcb5d993f6b,Abnormality,262
+What modality is used to take this image?,x-ray,xmlab149/source.jpg,x-ray,,x-ray,55f1cd04379a05f282085a37a52db6d582ac104cf06371fae07c5fbdf53386b1,Modality,296
+Which part of the body does this image belong to?,chest,xmlab149/source.jpg,chest,,chest,55f1cd04379a05f282085a37a52db6d582ac104cf06371fae07c5fbdf53386b1,Position,297
+Are there abnormalities in this image?,yes,xmlab149/source.jpg,yes,,yes,55f1cd04379a05f282085a37a52db6d582ac104cf06371fae07c5fbdf53386b1,Abnormality,298
+What is the largest organ in the picture?,lung,xmlab149/source.jpg,lung,,lung,55f1cd04379a05f282085a37a52db6d582ac104cf06371fae07c5fbdf53386b1,Size,299
+What diseases are included in the picture?,pneumonia,xmlab149/source.jpg,pneumonia,,pneumonia,55f1cd04379a05f282085a37a52db6d582ac104cf06371fae07c5fbdf53386b1,Abnormality,300
+Where is/are the abnormality located?,"left lung, right",xmlab149/source.jpg,"left lung, right",,"left lung, right",55f1cd04379a05f282085a37a52db6d582ac104cf06371fae07c5fbdf53386b1,Position,301
+Is the lung healthy?,no,xmlab149/source.jpg,no,,no,55f1cd04379a05f282085a37a52db6d582ac104cf06371fae07c5fbdf53386b1,Abnormality,302
+"Which organ is abnormal, heart or lung?",lung,xmlab149/source.jpg,lung,,lung,55f1cd04379a05f282085a37a52db6d582ac104cf06371fae07c5fbdf53386b1,Abnormality,303
+What modality is used to take this image?,x-ray,xmlab150/source.jpg,x-ray,,x-ray,dc64bfaedd04d5ea2b774b4231cf81271ab7f6ab52255cf13f4e5d0f07c0360c,Modality,311
+Which part of the body does this image belong to?,chest,xmlab150/source.jpg,chest,,chest,dc64bfaedd04d5ea2b774b4231cf81271ab7f6ab52255cf13f4e5d0f07c0360c,Position,312
+Are there abnormalities in this image?,yes,xmlab150/source.jpg,yes,,yes,dc64bfaedd04d5ea2b774b4231cf81271ab7f6ab52255cf13f4e5d0f07c0360c,Abnormality,313
+What is the largest organ in the picture?,lung,xmlab150/source.jpg,lung,,lung,dc64bfaedd04d5ea2b774b4231cf81271ab7f6ab52255cf13f4e5d0f07c0360c,Size,314
+What diseases are included in the picture?,cardiomegaly,xmlab150/source.jpg,cardiomegaly,,cardiomegaly,dc64bfaedd04d5ea2b774b4231cf81271ab7f6ab52255cf13f4e5d0f07c0360c,Abnormality,315
+Where is/are the abnormality located?,center,xmlab150/source.jpg,center,,center,dc64bfaedd04d5ea2b774b4231cf81271ab7f6ab52255cf13f4e5d0f07c0360c,Position,316
+"Which organ is abnormal, heart or lung?",heart,xmlab150/source.jpg,heart,,heart,dc64bfaedd04d5ea2b774b4231cf81271ab7f6ab52255cf13f4e5d0f07c0360c,Abnormality,317
+What modality is used to take this image?,x-ray,xmlab175/source.jpg,x-ray,,x-ray,513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Modality,468
+Which part of the body does this image belong to?,chest,xmlab175/source.jpg,chest,,chest,513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Position,469
+Does this image look abnormal?,yes,xmlab175/source.jpg,yes,,yes,513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Abnormality,470
+What is the largest organ in the picture?,lung,xmlab175/source.jpg,lung,,lung,513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Size,471
+What diseases are included in the picture?,nodule,xmlab175/source.jpg,nodule,,nodule,513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Abnormality,472
+Where is/are the abnormality located?,"left lung, upper right",xmlab175/source.jpg,"left lung, upper right",,"left lung, upper right",513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Position,473
+Is the lung unhealthy?,yes,xmlab175/source.jpg,yes,,yes,513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Abnormality,474
+Are there abnormalities in this image?,yes,xmlab175/source.jpg,yes,,yes,513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Abnormality,475
+"Which organ is abnormal, heart or lung?",lung,xmlab175/source.jpg,lung,,lung,513d3d4af34788ebc52af737ee555e8208391eb6380fd087ac6cca9d4d9e7b1e,Abnormality,476
+What modality is used to take this image?,x-ray,xmlab181/source.jpg,x-ray,,x-ray,434fe76a404f32acd9ff0cf1d89ee7fd08db556d922d8e998509340366a9a812,Modality,516
+Which part of the body does this image belong to?,chest,xmlab181/source.jpg,chest,,chest,434fe76a404f32acd9ff0cf1d89ee7fd08db556d922d8e998509340366a9a812,Position,517
+Does this image look abnormal?,yes,xmlab181/source.jpg,yes,,yes,434fe76a404f32acd9ff0cf1d89ee7fd08db556d922d8e998509340366a9a812,Abnormality,518
+What is the largest organ in the picture?,lung,xmlab181/source.jpg,lung,,lung,434fe76a404f32acd9ff0cf1d89ee7fd08db556d922d8e998509340366a9a812,Size,519
+What diseases are included in the picture?,nodule,xmlab181/source.jpg,nodule,,nodule,434fe76a404f32acd9ff0cf1d89ee7fd08db556d922d8e998509340366a9a812,Abnormality,520
+Where is/are the abnormality located?,"right lung, upper left",xmlab181/source.jpg,"right lung, upper left",,"right lung, upper left",434fe76a404f32acd9ff0cf1d89ee7fd08db556d922d8e998509340366a9a812,Position,521
+Is the lung healthy?,no,xmlab181/source.jpg,no,,no,434fe76a404f32acd9ff0cf1d89ee7fd08db556d922d8e998509340366a9a812,Abnormality,522
+"Which organ is abnormal, heart or lung?",lung,xmlab181/source.jpg,lung,,lung,434fe76a404f32acd9ff0cf1d89ee7fd08db556d922d8e998509340366a9a812,Abnormality,523
+What modality is used to take this image?,x-ray,xmlab184/source.jpg,x-ray,,x-ray,23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Modality,542
+Which part of the body does this image belong to?,chest,xmlab184/source.jpg,chest,,chest,23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Position,543
+Does this image look abnormal?,yes,xmlab184/source.jpg,yes,,yes,23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Abnormality,544
+What is the largest organ in the picture?,lung,xmlab184/source.jpg,lung,,lung,23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Size,545
+What diseases are included in the picture?,pneumothorax,xmlab184/source.jpg,pneumothorax,,pneumothorax,23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Abnormality,546
+Where is/are the abnormality located?,"right lung,upper left",xmlab184/source.jpg,"right lung,upper left",,"right lung,upper left",23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Position,547
+Is the lung healthy?,no,xmlab184/source.jpg,no,,no,23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Abnormality,548
+Are there abnormalities in this image?,yes,xmlab184/source.jpg,yes,,yes,23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Abnormality,549
+"Which organ is abnormal, heart or lung?",lung,xmlab184/source.jpg,lung,,lung,23c85f7bb5447b830e11ff2625c67ee1497383227022506fc11a0346df9619b2,Abnormality,550
+What modality is used to take this image?,x-ray,xmlab186/source.jpg,x-ray,,x-ray,dcaa59207e0c74dc11833b615ffc3c11b502ceaa51c49c8d59797c1ab9fbb2cb,Modality,551
+Which part of the body does this image belong to?,chest,xmlab186/source.jpg,chest,,chest,dcaa59207e0c74dc11833b615ffc3c11b502ceaa51c49c8d59797c1ab9fbb2cb,Position,552
+Does this image look abnormal?,yes,xmlab186/source.jpg,yes,,yes,dcaa59207e0c74dc11833b615ffc3c11b502ceaa51c49c8d59797c1ab9fbb2cb,Abnormality,553
+What is the largest organ in the picture?,lung,xmlab186/source.jpg,lung,,lung,dcaa59207e0c74dc11833b615ffc3c11b502ceaa51c49c8d59797c1ab9fbb2cb,Size,554
+What diseases are included in the picture?,cardiomegaly,xmlab186/source.jpg,cardiomegaly,,cardiomegaly,dcaa59207e0c74dc11833b615ffc3c11b502ceaa51c49c8d59797c1ab9fbb2cb,Abnormality,555
+Where is/are the abnormality located?,center,xmlab186/source.jpg,center,,center,dcaa59207e0c74dc11833b615ffc3c11b502ceaa51c49c8d59797c1ab9fbb2cb,Position,556
+Are there abnormalities in this image?,yes,xmlab186/source.jpg,yes,,yes,dcaa59207e0c74dc11833b615ffc3c11b502ceaa51c49c8d59797c1ab9fbb2cb,Abnormality,557
+"Which organ is abnormal, heart or lung?",heart,xmlab186/source.jpg,heart,,heart,dcaa59207e0c74dc11833b615ffc3c11b502ceaa51c49c8d59797c1ab9fbb2cb,Abnormality,558
+What modality is used to take this image?,x-ray,xmlab188/source.jpg,x-ray,,x-ray,fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Modality,568
+Which part of the body does this image belong to?,chest,xmlab188/source.jpg,chest,,chest,fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Position,569
+Does this image look abnormal?,yes,xmlab188/source.jpg,yes,,yes,fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Abnormality,570
+What is the largest organ in the picture?,lung,xmlab188/source.jpg,lung,,lung,fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Size,571
+What diseases are included in the picture?,infiltration,xmlab188/source.jpg,infiltration,,infiltration,fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Abnormality,572
+Where is/are the abnormality located?,"left lung, right",xmlab188/source.jpg,"left lung, right",,"left lung, right",fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Position,573
+Is the lung healthy?,no,xmlab188/source.jpg,no,,no,fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Abnormality,574
+Are there abnormalities in this image?,yes,xmlab188/source.jpg,yes,,yes,fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Abnormality,575
+"Which organ is abnormal, heart or lung?",lung,xmlab188/source.jpg,lung,,lung,fc49b2c68790048e6e8458acaa8918f9da14e05c3977461da11c14d0a3c47f02,Abnormality,576
+What modality is used to take this image?,x-ray,xmlab192/source.jpg,x-ray,,x-ray,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Modality,609
+Which part of the body does this image belong to?,chest,xmlab192/source.jpg,chest,,chest,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Position,610
+Does this image look abnormal?,yes,xmlab192/source.jpg,yes,,yes,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Abnormality,611
+What is the largest organ in the picture?,lung,xmlab192/source.jpg,lung,,lung,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Size,612
+What diseases are included in the picture?,atelectasis,xmlab192/source.jpg,atelectasis,,atelectasis,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Abnormality,613
+Where is/are the abnormality located?,"left lung, right",xmlab192/source.jpg,"left lung, right",,"left lung, right",2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Position,614
+Is the lung healthy?,no,xmlab192/source.jpg,no,,no,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Abnormality,615
+Are there abnormalities in this image?,yes,xmlab192/source.jpg,yes,,yes,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Abnormality,616
+"Which organ is abnormal, heart or lung?",lung,xmlab192/source.jpg,lung,,lung,2a105b79d86be954294976dec90b4848187473aa1ea62e7f76d5481db803d011,Abnormality,617
+What modality is used to take this image?,ct,xmlab202/source.jpg,ct,,ct,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Modality,710
+Which part of the body does this image belong to?,abdomen,xmlab202/source.jpg,abdomen,,abdomen,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Position,711
+Does this image look abnormal?,yes,xmlab202/source.jpg,yes,,yes,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Abnormality,712
+What is the largest organ in the picture?,liver,xmlab202/source.jpg,liver,,liver,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Size,713
+Does the picture contain liver?,yes,xmlab202/source.jpg,yes,,yes,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Organ,714
+Does the picture contain kidney?,no,xmlab202/source.jpg,no,,no,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Organ,715
+Does the picture contain spleen?,yes,xmlab202/source.jpg,yes,,yes,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Organ,716
+What diseases are included in the picture?,liver cancer,xmlab202/source.jpg,liver cancer,,liver cancer,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Abnormality,717
+Where is the liver?,left,xmlab202/source.jpg,left,,left,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Position,718
+Where is/are the abnormality located?,"liver, left",xmlab202/source.jpg,"liver, left",,"liver, left",09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Position,719
+How many kidneys in this image?,0,xmlab202/source.jpg,0,,0,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Quantity,720
+Is the liver healthy?,no,xmlab202/source.jpg,no,,no,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Abnormality,721
+"Which is bigger in this image, liver or spleen?",liver,xmlab202/source.jpg,liver,,liver,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Size,722
+What is the organ on the left side of this image?,liver,xmlab202/source.jpg,liver,,liver,09e96d5b6daa0cf71144d8aa6ea91ced2900ab5869bfe06a82a58264a6d35053,Organ,723
+What modality is used to take this image?,ct,xmlab212/source.jpg,ct,,ct,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Modality,826
+Which part of the body does this image belong to?,abdomen,xmlab212/source.jpg,abdomen,,abdomen,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Position,827
+Does this image look normal?,no,xmlab212/source.jpg,no,,no,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Abnormality,828
+What is the largest organ in the picture?,lung,xmlab212/source.jpg,lung,,lung,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Size,829
+Does the picture contain liver?,yes,xmlab212/source.jpg,yes,,yes,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Organ,830
+Does the picture contain kidney?,no,xmlab212/source.jpg,no,,no,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Organ,831
+Does the picture contain spleen?,no,xmlab212/source.jpg,no,,no,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Organ,832
+Does the picture contain lung?,yes,xmlab212/source.jpg,yes,,yes,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Organ,833
+Does the picture contain heart?,yes,xmlab212/source.jpg,yes,,yes,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Organ,834
+What diseases are included in the picture?,liver cancer,xmlab212/source.jpg,liver cancer,,liver cancer,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Abnormality,835
+Where is the liver?,top,xmlab212/source.jpg,top,,top,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Position,836
+Where is/are the abnormality located?,liver,xmlab212/source.jpg,liver,,liver,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Position,837
+How many kidneys in this image?,0,xmlab212/source.jpg,0,,0,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Quantity,838
+Is the liver healthy?,no,xmlab212/source.jpg,no,,no,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Abnormality,839
+"Which is the biggest in this image, lung, heart or liver?",lung,xmlab212/source.jpg,lung,,lung,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Size,840
+What is the rightmost organ in this image?,left lung,xmlab212/source.jpg,left lung,,left lung,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Organ,841
+What is the organ on the left side of this image?,right lung,xmlab212/source.jpg,right lung,,right lung,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Organ,842
+What is the organ on the top of the body in this image?,liver and heart,xmlab212/source.jpg,liver and heart,,liver and heart,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Organ,843
+What is the scanning plane of this image?,transverse plane,xmlab212/source.jpg,transverse plane,,transverse plane,a4dfe8e2ce1dbcf3fb970fb3ed986323b372a45b97dc0591baedf416dcd0d59f,Plane,844
+What modality is used to take this image?,ct,xmlab214/source.jpg,ct,,ct,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Modality,845
+Which part of the body does this image belong to?,abdomen,xmlab214/source.jpg,abdomen,,abdomen,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Position,846
+Does the picture contain liver?,yes,xmlab214/source.jpg,yes,,yes,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Organ,847
+Does the picture contain kidney?,yes,xmlab214/source.jpg,yes,,yes,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Organ,848
+Does the picture contain spleen?,yes,xmlab214/source.jpg,yes,,yes,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Organ,849
+Does the picture contain lung?,no,xmlab214/source.jpg,no,,no,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Organ,850
+Does the picture contain heart?,no,xmlab214/source.jpg,no,,no,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Organ,851
+Where is the liver?,left,xmlab214/source.jpg,left,,left,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Position,852
+How many kidneys in this image?,2,xmlab214/source.jpg,2,,2,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Quantity,853
+Is the liver healthy?,yes,xmlab214/source.jpg,yes,,yes,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Abnormality,854
+"Which is bigger in this image, kidney or liver?",liver,xmlab214/source.jpg,liver,,liver,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Size,855
+What is the organ on the lower right side of this image?,spleen,xmlab214/source.jpg,spleen,,spleen,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Organ,856
+What is the organ on the left side of this image?,liver,xmlab214/source.jpg,liver,,liver,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Organ,857
+What is the scanning plane of this image?,transverse plane,xmlab214/source.jpg,transverse plane,,transverse plane,dfb282e4205d07f5079a780c84f3c522ac46c1c29feeee38205da82e7fef7b17,Plane,858
+What modality is used to take this image?,ct,xmlab231/source.jpg,ct,,ct,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Modality,1043
+Which part of the body does this image belong to?,abdomen,xmlab231/source.jpg,abdomen,,abdomen,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Position,1044
+Does the picture contain liver?,no,xmlab231/source.jpg,no,,no,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1045
+Does the picture contain kidney?,yes,xmlab231/source.jpg,yes,,yes,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1046
+Does the picture contain spleen?,no,xmlab231/source.jpg,no,,no,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1047
+Does the picture contain lung?,no,xmlab231/source.jpg,no,,no,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1048
+Does the picture contain heart?,no,xmlab231/source.jpg,no,,no,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1049
+How many kidneys in this image?,2,xmlab231/source.jpg,2,,2,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Quantity,1050
+What is the organ on the left side of this image?,right kidney,xmlab231/source.jpg,right kidney,,right kidney,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1051
+What is the scanning plane of this image?,transverse plane,xmlab231/source.jpg,transverse plane,,transverse plane,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Plane,1052
+What is the shape of the kidney in the picture?,oval,xmlab231/source.jpg,oval,,oval,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Shape,1053
+What modality is used to take this image?,ct,xmlab232/source.jpg,ct,,ct,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Modality,1054
+Which part of the body does this image belong to?,abdomen,xmlab232/source.jpg,abdomen,,abdomen,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Position,1055
+Does the picture contain liver?,no,xmlab232/source.jpg,no,,no,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1056
+Does the picture contain kidney?,yes,xmlab232/source.jpg,yes,,yes,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1057
+Does the picture contain spleen?,no,xmlab232/source.jpg,no,,no,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1058
+How many kidneys in this image?,2,xmlab232/source.jpg,2,,2,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Quantity,1059
+Does the picture contain lung?,no,xmlab232/source.jpg,no,,no,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1060
+Does the picture contain heart?,no,xmlab232/source.jpg,no,,no,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Organ,1061
+What is the scanning plane of this image?,transverse plane,xmlab232/source.jpg,transverse plane,,transverse plane,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Plane,1062
+What is the shape of the kidney in the picture?,oval,xmlab232/source.jpg,oval,,oval,b3b45369aa065b4a9a93b13fba9ebad80d97b300489177cd9a6202688422442c,Shape,1063
+What modality is used to take this image?,ct,xmlab240/source.jpg,ct,,ct,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Modality,1131
+Which part of the body does this image belong to?,abdomen,xmlab240/source.jpg,abdomen,,abdomen,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Position,1132
+What is the largest organ in the picture?,lung,xmlab240/source.jpg,lung,,lung,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Size,1133
+Does the picture contain liver?,no,xmlab240/source.jpg,no,,no,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Organ,1134
+Does the picture contain kidney?,no,xmlab240/source.jpg,no,,no,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Organ,1135
+Does the picture contain spleen?,no,xmlab240/source.jpg,no,,no,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Organ,1136
+Does the picture contain lung?,yes,xmlab240/source.jpg,yes,,yes,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Organ,1137
+Does the picture contain heart?,no,xmlab240/source.jpg,no,,no,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Organ,1138
+What is the scanning plane of this image?,transverse plane,xmlab240/source.jpg,transverse plane,,transverse plane,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Plane,1139
+What are the white veins in the black part of the body?,pulmonary bronchus,xmlab240/source.jpg,pulmonary bronchus,,pulmonary bronchus,6e3180ad52bdbc6ef5a81c19d2bc0eda2950b8cfb2161308524985ca7a9b9652,Organ,1140
+What modality is used to take this image?,ct,xmlab246/source.jpg,ct,,ct,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Modality,1194
+Which part of the body does this image belong to?,abdomen,xmlab246/source.jpg,abdomen,,abdomen,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Position,1195
+Does this image look normal?,no,xmlab246/source.jpg,no,,no,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Abnormality,1196
+Does the picture contain liver?,yes,xmlab246/source.jpg,yes,,yes,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Organ,1197
+Does the picture contain kidney?,yes,xmlab246/source.jpg,yes,,yes,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Organ,1198
+Does the picture contain spleen?,yes,xmlab246/source.jpg,yes,,yes,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Organ,1199
+Does the picture contain lung?,no,xmlab246/source.jpg,no,,no,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Organ,1200
+Does the picture contain heart?,no,xmlab246/source.jpg,no,,no,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Organ,1201
+What diseases are included in the picture?,liver cancer,xmlab246/source.jpg,liver cancer,,liver cancer,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Abnormality,1202
+Where is the liver?,left,xmlab246/source.jpg,left,,left,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Position,1203
+Where is/are the abnormality located?,liver,xmlab246/source.jpg,liver,,liver,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Position,1204
+How many kidneys in this image?,2,xmlab246/source.jpg,2,,2,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Quantity,1205
+"Which is the biggest in this image, liver, spleen or kidney?",liver,xmlab246/source.jpg,liver,,liver,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Size,1206
+What is the rightmost organ in this image?,spleen,xmlab246/source.jpg,spleen,,spleen,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Organ,1207
+What organ is the gray part on the left of the image?,liver,xmlab246/source.jpg,liver,,liver,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Organ,1208
+What is the organ on the top of the body in this image?,intestine,xmlab246/source.jpg,intestine,,intestine,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Organ,1209
+What is the scanning plane of this image?,transverse plane,xmlab246/source.jpg,transverse plane,,transverse plane,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Plane,1210
+What is the shape of the kidney in the picture?,irregular,xmlab246/source.jpg,irregular,,irregular,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Shape,1211
+Which is the kidney?,symmetrical to the bone marrow,xmlab246/source.jpg,symmetrical to the bone marrow,,symmetrical to the bone marrow,8e5f5cf5303256c1567d4ce45ff96312447685d6a3d059808ceb4004318d7e86,Position,1212
+What modality is used to take this image?,ct,xmlab248/source.jpg,ct,,ct,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Modality,1223
+Which part of the body does this image belong to?,abdomen,xmlab248/source.jpg,abdomen,,abdomen,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Position,1224
+Is this image normal?,no,xmlab248/source.jpg,no,,no,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Abnormality,1225
+What is the largest organ in the picture?,liver,xmlab248/source.jpg,liver,,liver,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Size,1226
+Does the picture contain liver?,yes,xmlab248/source.jpg,yes,,yes,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Organ,1227
+Does the picture contain kidney?,no,xmlab248/source.jpg,no,,no,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Organ,1228
+Does the picture contain spleen?,yes,xmlab248/source.jpg,yes,,yes,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Organ,1229
+Does the picture contain lung?,yes,xmlab248/source.jpg,yes,,yes,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Organ,1230
+Does the picture contain heart?,no,xmlab248/source.jpg,no,,no,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Organ,1231
+What diseases are included in the picture?,liver cancer,xmlab248/source.jpg,liver cancer,,liver cancer,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Abnormality,1232
+Where is the liver?,lower left,xmlab248/source.jpg,lower left,,lower left,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Position,1233
+Where is/are the abnormality located?,liver,xmlab248/source.jpg,liver,,liver,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Position,1234
+How many kidneys in this image?,0,xmlab248/source.jpg,0,,0,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Quantity,1235
+"Which is bigger in this image, liver or spleen?",liver,xmlab248/source.jpg,liver,,liver,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Size,1236
+What is the lower right organ with the gray color in this image?,spleen,xmlab248/source.jpg,spleen,,spleen,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Organ,1237
+What organ is on the left of the image?,liver,xmlab248/source.jpg,liver,,liver,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Organ,1238
+What is the organ on the top of the body in this image?,intestine,xmlab248/source.jpg,intestine,,intestine,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Organ,1239
+What is the scanning plane of this image?,transverse plane,xmlab248/source.jpg,transverse plane,,transverse plane,74e16bc2ee624cdf3019d46209e137195be1d41276135c9ea1f01cd2c0ee7571,Plane,1240
+What modality is used to take this image?,ct,xmlab280/source.jpg,ct,,ct,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Modality,1602
+Which part of the body does this image belong to?,abdomen,xmlab280/source.jpg,abdomen,,abdomen,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Position,1603
+What is the largest organ in the picture?,liver,xmlab280/source.jpg,liver,,liver,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Size,1604
+Does the picture contain liver?,yes,xmlab280/source.jpg,yes,,yes,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1605
+Does the picture contain kidney?,no,xmlab280/source.jpg,no,,no,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1606
+Does the picture contain spleen?,yes,xmlab280/source.jpg,yes,,yes,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1607
+Does the picture contain lung?,yes,xmlab280/source.jpg,yes,,yes,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1608
+Does the picture contain heart?,no,xmlab280/source.jpg,no,,no,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1609
+Does the picture contain stomach?,yes,xmlab280/source.jpg,yes,,yes,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1610
+How many kidneys in this image?,0,xmlab280/source.jpg,0,,0,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Quantity,1611
+"Which is bigger in this image, liver or spleen?",liver,xmlab280/source.jpg,liver,,liver,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Size,1612
+What organ is the gray part on the left of the image?,liver,xmlab280/source.jpg,liver,,liver,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1613
+What organ is the black part on the left of the image?,right lung,xmlab280/source.jpg,right lung,,right lung,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1614
+What is the organ on the top of the body in this image?,liver,xmlab280/source.jpg,liver,,liver,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Organ,1615
+What is the scanning plane of this image?,transverse plane,xmlab280/source.jpg,transverse plane,,transverse plane,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Plane,1616
+What organ is the black hole in the upper right corner?,stomach,xmlab280/source.jpg,stomach,,stomach,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Plane,1617
+Which is the liver?,left and top,xmlab280/source.jpg,left and top,,left and top,a77d755dab465b7008652885c945d9e36ffa27e1f503a875cc65e9305fa15bc5,Position,1618
+What modality is used to take this image?,ct,xmlab288/source.jpg,ct,,ct,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Modality,1702
+Which part of the body does this image belong to?,abdomen,xmlab288/source.jpg,abdomen,,abdomen,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Position,1703
+What is the largest organ in the picture?,liver,xmlab288/source.jpg,liver,,liver,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Size,1704
+Does the picture contain liver?,yes,xmlab288/source.jpg,yes,,yes,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Organ,1705
+Does the picture contain kidney?,no,xmlab288/source.jpg,no,,no,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Organ,1706
+Does the picture contain spleen?,yes,xmlab288/source.jpg,yes,,yes,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Organ,1707
+Does the picture contain lung?,yes,xmlab288/source.jpg,yes,,yes,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Organ,1708
+Where is the liver?,upper left,xmlab288/source.jpg,upper left,,upper left,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Position,1709
+What organ is the gray part on the right of the image?,spleen,xmlab288/source.jpg,spleen,,spleen,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Organ,1710
+What organ is the black part on the left of the image?,right lung,xmlab288/source.jpg,right lung,,right lung,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Organ,1711
+What is the organ on the top of the body in this image?,"liver, stomach",xmlab288/source.jpg,"liver, stomach",,"liver, stomach",63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Organ,1712
+What is the scanning plane of this image?,transverse plane,xmlab288/source.jpg,transverse plane,,transverse plane,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Plane,1713
+Does the patient have liver cancer?,no,xmlab288/source.jpg,no,,no,63c6dd038f10f90c7439e9b5eb4864063296e964625d8790834479ffefa6106c,Abnormality,1714
+What modality is used to take this image?,mri,xmlab29/source.jpg,mri,,mri,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Modality,1734
+Which part of the body does this image belong to?,abdomen,xmlab29/source.jpg,abdomen,,abdomen,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Position,1735
+What is the mr weighting in this image?,t1,xmlab29/source.jpg,t1,,t1,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Modality,1736
+Does the picture contain liver?,yes,xmlab29/source.jpg,yes,,yes,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Organ,1737
+Does the picture contain kidney?,no,xmlab29/source.jpg,no,,no,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Organ,1738
+Does the picture contain spleen?,yes,xmlab29/source.jpg,yes,,yes,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Organ,1739
+Where is the liver?,left,xmlab29/source.jpg,left,,left,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Position,1740
+Is the liver healthy?,yes,xmlab29/source.jpg,yes,,yes,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Abnormality,1741
+Does the spleen look normal?,yes,xmlab29/source.jpg,yes,,yes,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Abnormality,1742
+What is the organ on the right side of this image?,spleen,xmlab29/source.jpg,spleen,,spleen,7400f6e2744d495e6daeee1315e23725ff75a77875582d4a7afffbd557c48540,Organ,1743
+What modality is used to take this image?,ct,xmlab290/source.jpg,ct,,ct,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Modality,1744
+Which part of the body does this image belong to?,abdomen,xmlab290/source.jpg,abdomen,,abdomen,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Position,1745
+Does the picture contain liver?,yes,xmlab290/source.jpg,yes,,yes,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Organ,1746
+Does the picture contain kidney?,no,xmlab290/source.jpg,no,,no,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Organ,1747
+Does the picture contain spleen?,yes,xmlab290/source.jpg,yes,,yes,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Organ,1748
+Does the picture contain lung?,no,xmlab290/source.jpg,no,,no,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Organ,1749
+Does the picture contain heart?,no,xmlab290/source.jpg,no,,no,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Organ,1750
+How many kidneys in this image?,2,xmlab290/source.jpg,2,,2,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Quantity,1751
+What is the rightmost organ in this image?,spleen,xmlab290/source.jpg,spleen,,spleen,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Organ,1752
+What organ is the gray part on the left of the image?,liver,xmlab290/source.jpg,liver,,liver,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Organ,1753
+What is the organ on the top of the body in this image?,large bowel,xmlab290/source.jpg,large bowel,,large bowel,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Organ,1754
+What is the scanning plane of this image?,transverse plane,xmlab290/source.jpg,transverse plane,,transverse plane,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Plane,1755
+Does the patient have liver cancer?,no,xmlab290/source.jpg,no,,no,709ec4bbe2895f513be85f817fc9035dc8665290f0a941c9534457c62c8c0103,Abnormality,1756
+What modality is used to take this image?,ct,xmlab293/source.jpg,ct,,ct,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Modality,1767
+Which part of the body does this image belong to?,abdomen,xmlab293/source.jpg,abdomen,,abdomen,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Position,1768
+What is the largest organ in the picture?,liver,xmlab293/source.jpg,liver,,liver,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Size,1769
+Does the picture contain liver?,yes,xmlab293/source.jpg,yes,,yes,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1770
+Does the picture contain kidney?,no,xmlab293/source.jpg,no,,no,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1771
+Does the picture contain spleen?,no,xmlab293/source.jpg,no,,no,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1772
+Does the picture contain lung?,yes,xmlab293/source.jpg,yes,,yes,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1773
+Does the picture contain heart?,yes,xmlab293/source.jpg,yes,,yes,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1774
+"Which is bigger in this image, liver, heart or lung?",lung,xmlab293/source.jpg,lung,,lung,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Size,1775
+What is the rightmost organ in this image?,left lung,xmlab293/source.jpg,left lung,,left lung,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1776
+What organ is the gray part on the left of the image?,liver,xmlab293/source.jpg,liver,,liver,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1777
+What organ is the black part on the left of the image?,right lung,xmlab293/source.jpg,right lung,,right lung,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1778
+What is the organ on the top of the body in this image?,heart,xmlab293/source.jpg,heart,,heart,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Organ,1779
+What is the scanning plane of this image?,transverse plane,xmlab293/source.jpg,transverse plane,,transverse plane,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Plane,1780
+Does the patient have liver cancer?,no,xmlab293/source.jpg,no,,no,1a8cd1991456c576325ac4b289dc22a566d0c7d739a7e2220d1e352cab503361,Abnormality,1781
+Is this image taken via CT?,no,xmlab296/source.jpg,no,,no,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Modality,1807
+Is this sagittal plane?,no,xmlab296/source.jpg,no,,no,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Plane,1808
+Which part do the organs in this image locate from the aspect of the whole body?,chest,xmlab296/source.jpg,chest,,chest,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Position,1809
+Where is the abnormality in this image?,lower left lung,xmlab296/source.jpg,lower left lung,,lower left lung,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Position,1810
+Where is/are the mass located?,lower left lung,xmlab296/source.jpg,lower left lung,,lower left lung,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Position,1811
+Is this a study of the pelvic cavity?,no,xmlab296/source.jpg,no,,no,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Organ,1812
+What is the main organ in the image?,lung,xmlab296/source.jpg,lung,,lung,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Organ,1813
+Are there abnormalities in this image?,yes,xmlab296/source.jpg,yes,,yes,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Abnormality,1814
+What diseases are included in the picture?,pulmonary mass,xmlab296/source.jpg,pulmonary mass,,pulmonary mass,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Abnormality,1815
+Can mass be observed on the lower right lung in this picture?,no,xmlab296/source.jpg,no,,no,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Abnormality,1816
+What color does the left lung show in the picture?,black,xmlab296/source.jpg,black,,black,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Color,1817
+How many existing heart in this image?,1,xmlab296/source.jpg,1,,1,cfc86b9f1fa2d85f2f7395b953668a8ae9061bb29b7b8f45bc7626e1db8c6215,Quantity,1818
+What modality is used to take this image?,mri,xmlab30/source.jpg,mri,,mri,fcc5bb4e1781fd508163cb2f6ac30be12133ccd6ca894b5b1b79dcb8a666d9ba,Modality,1859
+Which part of the body does this image belong to?,abdomen,xmlab30/source.jpg,abdomen,,abdomen,fcc5bb4e1781fd508163cb2f6ac30be12133ccd6ca894b5b1b79dcb8a666d9ba,Position,1860
+What is the mr weighting in this image?,t1,xmlab30/source.jpg,t1,,t1,fcc5bb4e1781fd508163cb2f6ac30be12133ccd6ca894b5b1b79dcb8a666d9ba,Modality,1861
+Does the picture contain liver?,yes,xmlab30/source.jpg,yes,,yes,fcc5bb4e1781fd508163cb2f6ac30be12133ccd6ca894b5b1b79dcb8a666d9ba,Organ,1862
+Does the picture contain kidney?,no,xmlab30/source.jpg,no,,no,fcc5bb4e1781fd508163cb2f6ac30be12133ccd6ca894b5b1b79dcb8a666d9ba,Organ,1863
+Does the picture contain spleen?,no,xmlab30/source.jpg,no,,no,fcc5bb4e1781fd508163cb2f6ac30be12133ccd6ca894b5b1b79dcb8a666d9ba,Organ,1864
+Where is the liver?,upper left,xmlab30/source.jpg,upper left,,upper left,fcc5bb4e1781fd508163cb2f6ac30be12133ccd6ca894b5b1b79dcb8a666d9ba,Position,1865
+Is the liver healthy?,yes,xmlab30/source.jpg,yes,,yes,fcc5bb4e1781fd508163cb2f6ac30be12133ccd6ca894b5b1b79dcb8a666d9ba,Abnormality,1866
+What modality is used to take this image?,x-ray,xmlab300/source.jpg,x-ray,,x-ray,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Modality,1867
+"Which plane is the image scanned, transverse plane or coronal plane?",coronal plane,xmlab300/source.jpg,coronal plane,,coronal plane,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Plane,1868
+Do the organs in the image exist in the pelvic cavity?,no,xmlab300/source.jpg,no,,no,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Position,1869
+Where is/are the abnormality located in this picture?,heart,xmlab300/source.jpg,heart,,heart,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Position,1870
+Where is/are the cardiomegaly located?,heart,xmlab300/source.jpg,heart,,heart,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Position,1871
+What organ system is primarily present in this image?,chest,xmlab300/source.jpg,chest,,chest,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Organ,1872
+What is the organ system visualized?,chest,xmlab300/source.jpg,chest,,chest,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Organ,1873
+Does the lung look abnormal?,yes,xmlab300/source.jpg,yes,,yes,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Abnormality,1874
+Is/Are there abnormalities in the patient's left lung?,yes,xmlab300/source.jpg,yes,,yes,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Abnormality,1875
+Can cardiomegaly be observed on the lower right lung in this picture?,no,xmlab300/source.jpg,no,,no,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Abnormality,1876
+What color is the lung in the picture?,black,xmlab300/source.jpg,black,,black,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Color,1877
+How many lungs are shown in this image?,2,xmlab300/source.jpg,2,,2,c0a2b4ed086699988ed14d186c9aeb3e1a528991813fa2921fd11ff83f58cdde,Quantity,1878
+Is this image taken via CT?,no,xmlab306/source.jpg,no,,no,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Modality,1927
+Is this a transverse plane?,no,xmlab306/source.jpg,no,,no,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Plane,1928
+Which part do the organs in this image locate from the aspect of the whole body?,chest,xmlab306/source.jpg,chest,,chest,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Position,1929
+Where is the abnormality in this image?,heart,xmlab306/source.jpg,heart,,heart,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Position,1930
+Where is the cardiomegaly in this image?,heart,xmlab306/source.jpg,heart,,heart,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Position,1931
+Which organs appear in pairs?,lung,xmlab306/source.jpg,lung,,lung,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Organ,1932
+What organ system is primarily present in this image?,chest,xmlab306/source.jpg,chest,,chest,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Organ,1933
+Is the lung normal appearing?,no,xmlab306/source.jpg,no,,no,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Abnormality,1934
+What diseases are included in the picture?,cardiomegaly,xmlab306/source.jpg,cardiomegaly,,cardiomegaly,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Abnormality,1935
+Can cardiomegaly be observed on the upper left lung in this picture?,no,xmlab306/source.jpg,no,,no,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Abnormality,1936
+What color does the left lung show in the picture?,black,xmlab306/source.jpg,black,,black,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Color,1937
+How many lungs are shown in this image?,2,xmlab306/source.jpg,2,,2,390445481229c67d112824471ed976c0c49548ad55d20842f9659510244f0de1,Quantity,1938
+What imaging modality was used?,x-ray,xmlab323/source.jpg,x-ray,,x-ray,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Modality,2099
+"Which plane is the image scanned, transverse plane or coronal plane?",coronal plane,xmlab323/source.jpg,coronal plane,,coronal plane,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Plane,2100
+Do the organs in the image exist in the chest?,yes,xmlab323/source.jpg,yes,,yes,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Position,2101
+Where is the abnormality in this image?,lower left lung,xmlab323/source.jpg,lower left lung,,lower left lung,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Position,2102
+Where is the pneumonia in the lung of this image?,lower left lung,xmlab323/source.jpg,lower left lung,,lower left lung,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Position,2103
+Which organ system is imaged?,chest,xmlab323/source.jpg,chest,,chest,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Organ,2104
+What organ system is primarily present in this image?,chest,xmlab323/source.jpg,chest,,chest,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Organ,2105
+Does the patient have any abnormalities?,yes,xmlab323/source.jpg,yes,,yes,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Abnormality,2106
+Is the lung normal appearing?,no,xmlab323/source.jpg,no,,no,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Abnormality,2107
+Can pneumonia be observed on the upper right lung in this picture?,no,xmlab323/source.jpg,no,,no,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Abnormality,2108
+What color does the right lung show in the picture?,black,xmlab323/source.jpg,black,,black,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Color,2109
+How many existing lungs in this image?,2,xmlab323/source.jpg,2,,2,7fdf34cbac413db1a0723f623d61c0630a1ca5e4ce6b25076cdb9376b24a196d,Quantity,2110
+Is this image taken via X-Ray?,yes,xmlab326/source.jpg,yes,,yes,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Modality,2129
+Is this a coronal section?,yes,xmlab326/source.jpg,yes,,yes,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Plane,2130
+Which part do the organs in this image locate from the aspect of the whole body?,chest,xmlab326/source.jpg,chest,,chest,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Position,2131
+"Which side of lung is abnormal in this image,left or right?",right,xmlab326/source.jpg,right,,right,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Position,2132
+Where is the mass in this image?,upper right lung,xmlab326/source.jpg,upper right lung,,upper right lung,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Position,2133
+What is the main organ in the image?,lung,xmlab326/source.jpg,lung,,lung,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Organ,2134
+Which organs appear in pairs?,lung,xmlab326/source.jpg,lung,,lung,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Organ,2135
+Does the patient have any abnormalities?,yes,xmlab326/source.jpg,yes,,yes,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Abnormality,2136
+Is/Are there abnormalities in the patient's right lung?,yes,xmlab326/source.jpg,yes,,yes,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Abnormality,2137
+Can mass be observed on the upper right lung in this picture?,yes,xmlab326/source.jpg,yes,,yes,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Abnormality,2138
+What color does the right lung show in the picture?,black,xmlab326/source.jpg,black,,black,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Color,2139
+How many organs are there in this image?,2,xmlab326/source.jpg,2,,2,fa73f0080174a5574ef86511bb9a4a0087e043cea18ad28178cf718117543399,Quantity,2140
+What imaging modality was used?,x-ray,xmlab327/source.jpg,x-ray,,x-ray,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Modality,2144
+What is the scanning plane of this image?,coronal plane,xmlab327/source.jpg,coronal plane,,coronal plane,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Plane,2145
+Do the organs in the image exist in the head?,no,xmlab327/source.jpg,no,,no,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Position,2146
+Where is the abnormality in this image?,right chest,xmlab327/source.jpg,right chest,,right chest,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Position,2147
+Where is the pleural effusion in this image?,right chest,xmlab327/source.jpg,right chest,,right chest,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Position,2148
+What organ system is primarily present in this image?,chest,xmlab327/source.jpg,chest,,chest,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Organ,2149
+What organ system is pictured?,chest,xmlab327/source.jpg,chest,,chest,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Organ,2150
+What disease is/are shown on the right of chest?,pleural effusion,xmlab327/source.jpg,pleural effusion,,pleural effusion,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Abnormality,2151
+Are there abnormalities in this image?,yes,xmlab327/source.jpg,yes,,yes,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Abnormality,2152
+Can pleural effusion be observed on the left chest in this picture?,no,xmlab327/source.jpg,no,,no,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Abnormality,2153
+What color is the right lung in the picture?,gray,xmlab327/source.jpg,gray,,gray,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Color,2154
+How many lungs are shown in this image?,2,xmlab327/source.jpg,2,,2,69701ece2590a711a078166617b5fa9089e92f25fc761cf28de048d0ddf23bb5,Quantity,2155
+How was this image taken?,x-ray,xmlab337/source.jpg,x-ray,,x-ray,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Modality,2274
+What is the scanning plane of this image?,coronal plane,xmlab337/source.jpg,coronal plane,,coronal plane,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Plane,2275
+Which part of the human body is the organ located in the image?,chest,xmlab337/source.jpg,chest,,chest,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Position,2276
+Where is the heart in this image?,center,xmlab337/source.jpg,center,,center,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Position,2277
+Where is the mass in the lung?,left lung,xmlab337/source.jpg,left lung,,left lung,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Position,2278
+Is this a study of the chest?,yes,xmlab337/source.jpg,yes,,yes,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Organ,2279
+Which organ system is imaged?,chest,xmlab337/source.jpg,chest,,chest,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Organ,2280
+Does the patient have any abnormalities?,yes,xmlab337/source.jpg,yes,,yes,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Abnormality,2281
+Is the lung normal appearing?,no,xmlab337/source.jpg,no,,no,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Abnormality,2282
+Can mass be observed on the left lung in this picture?,yes,xmlab337/source.jpg,yes,,yes,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Abnormality,2283
+What color does the left lung show in the picture?,black,xmlab337/source.jpg,black,,black,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Color,2284
+How many lungs are shown in this image?,2,xmlab337/source.jpg,2,,2,37729765a44b91b678d49382270568a1b09069dbb4f7c9331a16a4701c647c0b,Quantity,2285
+Is this image taken via X-Ray?,yes,xmlab342/source.jpg,yes,,yes,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Modality,2334
+In what plane is this image scanned?,coronal plane,xmlab342/source.jpg,coronal plane,,coronal plane,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Plane,2335
+Which part do the organs in this image locate from the aspect of the whole body?,chest,xmlab342/source.jpg,chest,,chest,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Position,2336
+Where is the abnormality in this image?,upper left lung,xmlab342/source.jpg,upper left lung,,upper left lung,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Position,2337
+Where is the nodule?,upper left lung,xmlab342/source.jpg,upper left lung,,upper left lung,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Position,2338
+What is the organ system visualized?,chest,xmlab342/source.jpg,chest,,chest,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Organ,2339
+What organ system is pictured?,chest,xmlab342/source.jpg,chest,,chest,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Organ,2340
+What diseases are included in the picture?,pulmonary nodule,xmlab342/source.jpg,pulmonary nodule,,pulmonary nodule,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Abnormality,2341
+Is the lung abnormal?,yes,xmlab342/source.jpg,yes,,yes,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Abnormality,2342
+Can nodule be observed on the upper right lung in this picture?,no,xmlab342/source.jpg,no,,no,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Abnormality,2343
+What color is the lung in the picture?,black,xmlab342/source.jpg,black,,black,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Color,2344
+How many lungs are shown in this image?,2,xmlab342/source.jpg,2,,2,8a977bf465952addc38e4a349209835aed9d92d7b2551646ab43dcf0916a7f07,Quantity,2345
+What modality is shown in this image?,x-ray,xmlab358/source.jpg,x-ray,,x-ray,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Modality,2466
+What scanning plane does this image belong to?,coronal plane,xmlab358/source.jpg,coronal plane,,coronal plane,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Plane,2467
+Where does the picture show?,chest,xmlab358/source.jpg,chest,,chest,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Position,2468
+"Which side of lung is abnormal in this image,left or right?",right,xmlab358/source.jpg,right,,right,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Position,2469
+Where is the pneumonia in this image?,lower right lung,xmlab358/source.jpg,lower right lung,,lower right lung,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Position,2470
+What organ system is primarily present in this image?,chest,xmlab358/source.jpg,chest,,chest,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Organ,2471
+Is this a study of the abdomen?,no,xmlab358/source.jpg,no,,no,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Organ,2472
+What diseases are included in the picture?,pneumonia,xmlab358/source.jpg,pneumonia,,pneumonia,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Abnormality,2473
+Is the lung healthy?,no,xmlab358/source.jpg,no,,no,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Abnormality,2474
+Can pneumonia be observed on the lower right lung in this picture?,yes,xmlab358/source.jpg,yes,,yes,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Abnormality,2475
+What color does the left lung show in the picture?,black,xmlab358/source.jpg,black,,black,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Color,2476
+How many existing lungs in this image?,2,xmlab358/source.jpg,2,,2,726c5b0dc309176ef0128eb66ddf5a2ef31676f5bc474e6c6d03f8c09ec04860,Quantity,2477
+What modality is used to take this image?,mri,xmlab36/source.jpg,mri,,mri,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Modality,2481
+Which part of the body does this image belong to?,abdomen,xmlab36/source.jpg,abdomen,,abdomen,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Position,2482
+What is the mr weighting in this image?,t1,xmlab36/source.jpg,t1,,t1,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Modality,2483
+Does the picture contain liver?,yes,xmlab36/source.jpg,yes,,yes,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Organ,2484
+Does the picture contain kidney?,yes,xmlab36/source.jpg,yes,,yes,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Organ,2485
+Does the picture contain spleen?,no,xmlab36/source.jpg,no,,no,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Organ,2486
+Where is the liver?,upper left,xmlab36/source.jpg,upper left,,upper left,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Position,2487
+How many kidneys in this image?,2,xmlab36/source.jpg,2,,2,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Quantity,2488
+Is the liver healthy?,yes,xmlab36/source.jpg,yes,,yes,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Abnormality,2489
+Does the kidneys look normal?,yes,xmlab36/source.jpg,yes,,yes,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Abnormality,2490
+"Which is bigger in this image, kidney or liver?",liver,xmlab36/source.jpg,liver,,liver,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Size,2491
+What is the organ located in the lower right corner?,left kidney,xmlab36/source.jpg,left kidney,,left kidney,7e51acdcefc22553796f64d054261af9428c315dc3bee11cd2af4f24013b1f72,Organ,2492
+How was this image taken?,x-ray,xmlab364/source.jpg,x-ray,,x-ray,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Modality,2523
+What is the scanning plane of this image?,coronal plane,xmlab364/source.jpg,coronal plane,,coronal plane,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Plane,2524
+Which part of the human body is the organ located in the image?,chest,xmlab364/source.jpg,chest,,chest,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Position,2525
+Where is the heart in this image?,center,xmlab364/source.jpg,center,,center,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Position,2526
+Where is the pneumonia in the lung?,left lung,xmlab364/source.jpg,left lung,,left lung,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Position,2527
+Which organs appear in pairs?,lung,xmlab364/source.jpg,lung,,lung,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Organ,2528
+What is the main organ in the image?,lung,xmlab364/source.jpg,lung,,lung,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Organ,2529
+What diseases are included in the picture?,pneumonia,xmlab364/source.jpg,pneumonia,,pneumonia,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Abnormality,2530
+Is/Are there abnormalities in the patient's left lung?,yes,xmlab364/source.jpg,yes,,yes,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Abnormality,2531
+Can pneumonia be observed on the lower right lung in this picture?,no,xmlab364/source.jpg,no,,no,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Abnormality,2532
+What color does the right lung show in the picture?,black,xmlab364/source.jpg,black,,black,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Color,2533
+How many organs are there in this image?,2,xmlab364/source.jpg,2,,2,f9c7fa553c2864ecd233d301c2d2cb770ca5fae537207429d6e77f3e54e3bc9d,Quantity,2534
+Is this a CT?,no,xmlab377/source.jpg,no,,no,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Modality,2667
+What scanning plane does this image belong to?,coronal plane,xmlab377/source.jpg,coronal plane,,coronal plane,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Plane,2668
+Where does the picture show?,chest,xmlab377/source.jpg,chest,,chest,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Position,2669
+Which side of lung is abnormal in this image?,both,xmlab377/source.jpg,both,,both,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Position,2670
+What part of the lung is the nodule located in?,left lung,xmlab377/source.jpg,left lung,,left lung,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Position,2671
+Which organ system is imaged?,chest,xmlab377/source.jpg,chest,,chest,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Organ,2672
+What organ system is pictured?,chest,xmlab377/source.jpg,chest,,chest,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Organ,2673
+Is the lung healthy?,no,xmlab377/source.jpg,no,,no,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Abnormality,2674
+Does the patient have any abnormalities?,yes,xmlab377/source.jpg,yes,,yes,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Abnormality,2675
+Can nodule be observed on the lower right lung in this picture?,no,xmlab377/source.jpg,no,,no,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Abnormality,2676
+What color is the lung in the picture?,black,xmlab377/source.jpg,black,,black,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Color,2677
+How many existing heart in this image?,1,xmlab377/source.jpg,1,,1,4412bf0bf6d68655f37217366890b04e8c196fbd0e32669c7a4126969392a29c,Quantity,2678
+How was this image taken?,x-ray,xmlab388/source.jpg,x-ray,,x-ray,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Modality,2754
+Is this sagittal plane?,no,xmlab388/source.jpg,no,,no,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Plane,2755
+Where does the image represent in the body?,chest,xmlab388/source.jpg,chest,,chest,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Position,2756
+Which lobe is abnormal in this image?,right,xmlab388/source.jpg,right,,right,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Position,2757
+Where is/are the effusion located?,lower right lung,xmlab388/source.jpg,lower right lung,,lower right lung,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Position,2758
+What organ system is primarily present in this image?,chest,xmlab388/source.jpg,chest,,chest,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Organ,2759
+What organ system is pictured?,chest,xmlab388/source.jpg,chest,,chest,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Organ,2760
+Is the lung healthy?,no,xmlab388/source.jpg,no,,no,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Abnormality,2761
+Is the lung abnormal?,yes,xmlab388/source.jpg,yes,,yes,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Abnormality,2762
+Can effusion be observed on the lower left lung in this picture?,no,xmlab388/source.jpg,no,,no,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Abnormality,2763
+What color does the right lung show in the picture?,black,xmlab388/source.jpg,black,,black,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Color,2764
+How many lungs are shown in this image?,2,xmlab388/source.jpg,2,,2,feee73ea6362dcd310ed5ee1a8e77ea933117c6e492085fdb3921f0a13cdbc94,Quantity,2765
+What modality is used to take this image?,mri,xmlab43/source.jpg,mri,,mri,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Modality,3171
+Which part of the body does this image belong to?,brain,xmlab43/source.jpg,brain,,brain,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Position,3172
+What is the mr weighting in this image?,t2,xmlab43/source.jpg,t2,,t2,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Modality,3173
+What is the main organ in the image?,brain,xmlab43/source.jpg,brain,,brain,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Organ,3174
+What is the largest organ in the picture?,barin,xmlab43/source.jpg,barin,,barin,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Size,3175
+Does the picture contain brian?,yes,xmlab43/source.jpg,yes,,yes,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Organ,3176
+What diseases are included in the picture?,brian edema,xmlab43/source.jpg,brian edema,,brian edema,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Abnormality,3177
+Does the brain look abnormal?,yes,xmlab43/source.jpg,yes,,yes,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Abnormality,3178
+Where is/are the abnormality located?,left,xmlab43/source.jpg,left,,left,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Position,3179
+What modality is used to take this image?,mri,xmlab44/source.jpg,mri,,mri,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Modality,3276
+Which part of the body does this image belong to?,brain,xmlab44/source.jpg,brain,,brain,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Position,3277
+What is the mr weighting in this image?,t2,xmlab44/source.jpg,t2,,t2,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Modality,3278
+What is the main organ in the image?,brain,xmlab44/source.jpg,brain,,brain,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Organ,3279
+What is the largest organ in the picture?,brain,xmlab44/source.jpg,brain,,brain,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Size,3280
+Does the picture contain brian?,yes,xmlab44/source.jpg,yes,,yes,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Organ,3281
+What diseases are included in the picture?,brain edema,xmlab44/source.jpg,brain edema,,brain edema,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Abnormality,3282
+Is the brain healthy?,no,xmlab44/source.jpg,no,,no,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Abnormality,3283
+Where is/are the abnormality located?,left,xmlab44/source.jpg,left,,left,be8fa9b637c6cd570be2a940aaf2c48d38c56c5649bf226f3b9fc19c84180344,Position,3284
+What modality is shown in this image?,mri,xmlab449/source.jpg,mri,,mri,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Modality,3339
+Is this an MRI image with T2 weighted?,yes,xmlab449/source.jpg,yes,,yes,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Modality,3340
+"Which plane is the image scanned, transverse plane or coronal plane?",transverse plane,xmlab449/source.jpg,transverse plane,,transverse plane,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Plane,3341
+Do the organs in the image exist in the head?,yes,xmlab449/source.jpg,yes,,yes,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Position,3342
+Where are the abnormalities in this image?,right lobe,xmlab449/source.jpg,right lobe,,right lobe,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Position,3343
+Which organ system is imaged?,head,xmlab449/source.jpg,head,,head,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Organ,3344
+What diseases are included in the picture?,"brain edema, brain enhancing tumor",xmlab449/source.jpg,"brain edema, brain enhancing tumor",,"brain edema, brain enhancing tumor",e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Abnormality,3345
+How was this image taken?,mri,xmlab450/source.jpg,mri,,mri,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Modality,3355
+What type of MRI is shown in this image?,t2,xmlab450/source.jpg,t2,,t2,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Modality,3356
+In what plane is this image scanned?,transverse plane,xmlab450/source.jpg,transverse plane,,transverse plane,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Plane,3357
+Where does the image represent in the body?,head,xmlab450/source.jpg,head,,head,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Position,3358
+Where is the brain edema?,right lobe,xmlab450/source.jpg,right lobe,,right lobe,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Position,3359
+What organ system is primarily present in this image?,head,xmlab450/source.jpg,head,,head,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Organ,3360
+What disease is/are shown on the right of brain?,brain edema,xmlab450/source.jpg,brain edema,,brain edema,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Abnormality,3361
+Is the abnormality hyperdense or hypodense?,hypodense,xmlab450/source.jpg,hypodense,,hypodense,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Color,3362
+How many kinds of abnormalities are there in this image?,1,xmlab450/source.jpg,1,,1,e71b61f77e71e1b96d50290468053f047a0021490754a1b7a566ee9c80f8d6f9,Quantity,3363
+How was this image taken?,mri,xmlab456/source.jpg,mri,,mri,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Modality,3399
+Is this an MRI image with T1 weighted?,no,xmlab456/source.jpg,no,,no,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Modality,3400
+Is this a coronal section?,no,xmlab456/source.jpg,no,,no,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Plane,3401
+Which part of the body does this image belong to?,head,xmlab456/source.jpg,head,,head,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Position,3402
+Where is/are the abnormality located?,left lobe,xmlab456/source.jpg,left lobe,,left lobe,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Position,3403
+Is this a study of the pelvic cavity?,no,xmlab456/source.jpg,no,,no,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Organ,3404
+Does the patient have brain tumor?,yes,xmlab456/source.jpg,yes,,yes,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Abnormality,3405
+What color does the brain edema show in the picture?,light grey,xmlab456/source.jpg,light grey,,light grey,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Color,3406
+How many kinds of abnormalities are there in this image?,3,xmlab456/source.jpg,3,,3,010324a96cdf02ad5910d029c27ba5096fac25b1e6233ea006681fd0f7461357,Quantity,3407
+Is this a CT?,no,xmlab466/source.jpg,no,,no,6967b30a08a2d978764b1e48d78047c7590a8144b54116a2e861669ecbadd1cc,Modality,3446
+What type of MRI is shown in this image?,t2,xmlab466/source.jpg,t2,,t2,6967b30a08a2d978764b1e48d78047c7590a8144b54116a2e861669ecbadd1cc,Modality,3447
+What is the scanning plane of this image?,transverse plane,xmlab466/source.jpg,transverse plane,,transverse plane,6967b30a08a2d978764b1e48d78047c7590a8144b54116a2e861669ecbadd1cc,Plane,3448
+Which part of the body does this image belong to?,head,xmlab466/source.jpg,head,,head,6967b30a08a2d978764b1e48d78047c7590a8144b54116a2e861669ecbadd1cc,Position,3449
+"Which lobe is abnormal,left or right?",left,xmlab466/source.jpg,left,,left,6967b30a08a2d978764b1e48d78047c7590a8144b54116a2e861669ecbadd1cc,Position,3450
+Is this a study of the head?,yes,xmlab466/source.jpg,yes,,yes,6967b30a08a2d978764b1e48d78047c7590a8144b54116a2e861669ecbadd1cc,Organ,3451
+Is this image normal?,no,xmlab466/source.jpg,no,,no,6967b30a08a2d978764b1e48d78047c7590a8144b54116a2e861669ecbadd1cc,Abnormality,3452
+How many kinds of abnormalities are there in this image?,2,xmlab466/source.jpg,2,,2,6967b30a08a2d978764b1e48d78047c7590a8144b54116a2e861669ecbadd1cc,Quantity,3453
+What modality is used to take this image?,mri,xmlab5/source.jpg,mri,,mri,2c3cf5f059492d3abcda7ddbd5f683a33e507426ff7121099d5662ca9cfc1ddb,Modality,3645
+Which part of the body does this image belong to?,abdomen,xmlab5/source.jpg,abdomen,,abdomen,2c3cf5f059492d3abcda7ddbd5f683a33e507426ff7121099d5662ca9cfc1ddb,Position,3646
+What is the mr weighting in this image?,t2,xmlab5/source.jpg,t2,,t2,2c3cf5f059492d3abcda7ddbd5f683a33e507426ff7121099d5662ca9cfc1ddb,Modality,3647
+What is the largest organ in the picture?,liver,xmlab5/source.jpg,liver,,liver,2c3cf5f059492d3abcda7ddbd5f683a33e507426ff7121099d5662ca9cfc1ddb,Size,3648
+Does the picture contain liver?,yes,xmlab5/source.jpg,yes,,yes,2c3cf5f059492d3abcda7ddbd5f683a33e507426ff7121099d5662ca9cfc1ddb,Organ,3649
+Does the picture contain kidney?,yes,xmlab5/source.jpg,yes,,yes,2c3cf5f059492d3abcda7ddbd5f683a33e507426ff7121099d5662ca9cfc1ddb,Organ,3650
+Does the picture contain spleen?,yes,xmlab5/source.jpg,yes,,yes,2c3cf5f059492d3abcda7ddbd5f683a33e507426ff7121099d5662ca9cfc1ddb,Organ,3651
+Is this image taken via CT?,no,xmlab501/source.jpg,no,,no,1229f968863bd373ccf860f8d915a91ef43f58f71e3d4e9a1bee0536efb8c85e,Modality,3670
+What is the mr weighting in this image?,t1,xmlab501/source.jpg,t1,,t1,1229f968863bd373ccf860f8d915a91ef43f58f71e3d4e9a1bee0536efb8c85e,Modality,3671
+In what plane is this image scanned?,transverse plane,xmlab501/source.jpg,transverse plane,,transverse plane,1229f968863bd373ccf860f8d915a91ef43f58f71e3d4e9a1bee0536efb8c85e,Plane,3672
+Which part of the body does this image belong to?,head,xmlab501/source.jpg,head,,head,1229f968863bd373ccf860f8d915a91ef43f58f71e3d4e9a1bee0536efb8c85e,Position,3673
+Where is the brain edema located?,lower right lobe,xmlab501/source.jpg,lower right lobe,,lower right lobe,1229f968863bd373ccf860f8d915a91ef43f58f71e3d4e9a1bee0536efb8c85e,Position,3674
+What is the organ system visualized?,head,xmlab501/source.jpg,head,,head,1229f968863bd373ccf860f8d915a91ef43f58f71e3d4e9a1bee0536efb8c85e,Organ,3675
+What diseases are included in the picture?,"brain edema, brain enhancing tumor, brain non-enhancing tumor",xmlab501/source.jpg,"brain edema, brain enhancing tumor, brain non-enhancing tumor",,"brain edema, brain enhancing tumor, brain non-enhancing tumor",1229f968863bd373ccf860f8d915a91ef43f58f71e3d4e9a1bee0536efb8c85e,Abnormality,3676
+What is the color of brain enhancing tumor in this image?,white,xmlab501/source.jpg,white,,white,1229f968863bd373ccf860f8d915a91ef43f58f71e3d4e9a1bee0536efb8c85e,Color,3677
+What imaging modality was used?,mri,xmlab509/source.jpg,mri,,mri,57d33c975a61b7ccfb316ef97019d18ac0c79d2d3453765dc080366be1e5e031,Modality,3707
+What is the mr weighting in this image?,t1,xmlab509/source.jpg,t1,,t1,57d33c975a61b7ccfb316ef97019d18ac0c79d2d3453765dc080366be1e5e031,Modality,3708
+Is this a coronal plane?,no,xmlab509/source.jpg,no,,no,57d33c975a61b7ccfb316ef97019d18ac0c79d2d3453765dc080366be1e5e031,Plane,3709
+Where does the image represent in the body?,head,xmlab509/source.jpg,head,,head,57d33c975a61b7ccfb316ef97019d18ac0c79d2d3453765dc080366be1e5e031,Position,3710
+Where is the brain non-enhancing tumor?,left lobe,xmlab509/source.jpg,left lobe,,left lobe,57d33c975a61b7ccfb316ef97019d18ac0c79d2d3453765dc080366be1e5e031,Position,3711
+Which organ system is imaged?,head,xmlab509/source.jpg,head,,head,57d33c975a61b7ccfb316ef97019d18ac0c79d2d3453765dc080366be1e5e031,Organ,3712
+Does the brain look normal?,no,xmlab509/source.jpg,no,,no,57d33c975a61b7ccfb316ef97019d18ac0c79d2d3453765dc080366be1e5e031,Abnormality,3713
+What is the color of abnormality in this image?,white,xmlab509/source.jpg,white,,white,57d33c975a61b7ccfb316ef97019d18ac0c79d2d3453765dc080366be1e5e031,Color,3714
+What modality is used to take this image?,mri,xmlab60/source.jpg,mri,,mri,fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Modality,4384
+Which part of the body does this image belong to?,brain,xmlab60/source.jpg,brain,,brain,fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Position,4385
+What is the mr weighting in this image?,t2,xmlab60/source.jpg,t2,,t2,fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Modality,4386
+What is the main organ in the image?,brain,xmlab60/source.jpg,brain,,brain,fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Organ,4387
+What is the largest organ in the picture?,brain,xmlab60/source.jpg,brain,,brain,fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Size,4388
+Does the picture contain brian?,yes,xmlab60/source.jpg,yes,,yes,fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Organ,4389
+What diseases are included in the picture?,"brain tumor, brain edema",xmlab60/source.jpg,"brain tumor, brain edema",,"brain tumor, brain edema",fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Abnormality,4390
+Is the brain healthy?,no,xmlab60/source.jpg,no,,no,fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Abnormality,4391
+Where is/are the abnormality located?,lower left,xmlab60/source.jpg,lower left,,lower left,fae2bc02aa4c34a9b6d09471bebb2f37933e41039378bae7557f02f618672539,Position,4392
+What modality is used to take this image?,mri,xmlab67/source.jpg,mri,,mri,fb1ea715c12b15a8395e2b45464b3643522a6b78d5337c08c6904da741e0a89b,Modality,4667
+Which part of the body does this image belong to?,brain,xmlab67/source.jpg,brain,,brain,fb1ea715c12b15a8395e2b45464b3643522a6b78d5337c08c6904da741e0a89b,Position,4668
+What is the mr weighting in this image?,t2,xmlab67/source.jpg,t2,,t2,fb1ea715c12b15a8395e2b45464b3643522a6b78d5337c08c6904da741e0a89b,Modality,4669
+What is the main organ in the image?,brain,xmlab67/source.jpg,brain,,brain,fb1ea715c12b15a8395e2b45464b3643522a6b78d5337c08c6904da741e0a89b,Organ,4670
+What is the largest organ in the picture?,brain,xmlab67/source.jpg,brain,,brain,fb1ea715c12b15a8395e2b45464b3643522a6b78d5337c08c6904da741e0a89b,Size,4671
+Does the picture contain brian?,yes,xmlab67/source.jpg,yes,,yes,fb1ea715c12b15a8395e2b45464b3643522a6b78d5337c08c6904da741e0a89b,Organ,4672
+What diseases are included in the picture?,none,xmlab67/source.jpg,none,,none,fb1ea715c12b15a8395e2b45464b3643522a6b78d5337c08c6904da741e0a89b,Abnormality,4673
+Is the brain healthy?,yes,xmlab67/source.jpg,yes,,yes,fb1ea715c12b15a8395e2b45464b3643522a6b78d5337c08c6904da741e0a89b,Abnormality,4674
+What modality is used to take this image?,ct,xmlab86/source.jpg,ct,,ct,cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Modality,4806
+Which part of the body does this image belong to?,chest,xmlab86/source.jpg,chest,,chest,cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Position,4807
+What is the main organ in the image?,"lung, heart",xmlab86/source.jpg,"lung, heart",,"lung, heart",cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Organ,4808
+What is the largest organ in the picture?,lung,xmlab86/source.jpg,lung,,lung,cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Size,4809
+Does the picture contain liver?,yes,xmlab86/source.jpg,yes,,yes,cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Organ,4810
+Does the picture contain lung?,yes,xmlab86/source.jpg,yes,,yes,cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Organ,4811
+Does the picture contain heart?,yes,xmlab86/source.jpg,yes,,yes,cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Organ,4812
+Is the lung healthy?,yes,xmlab86/source.jpg,yes,,yes,cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Abnormality,4813
+"Which is bigger in this image, liver or heart?",heart,xmlab86/source.jpg,heart,,heart,cb4d9be78bfe3b42d4aa67d58836935151d294530089067e1da437758262f29c,Size,4814

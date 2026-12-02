@@ -1,0 +1,2198 @@
+{
+  "challenge": "clean",
+  "timing": {
+    "encoding_and_setup_seconds": 3.427500480999697,
+    "unique_image_embeddings": 335,
+    "unique_question_embeddings": 192,
+    "encoded_input_probe_views": {},
+    "post_encoding_query_ms_median": 3.5733140002776054,
+    "post_encoding_query_ms_p95": 4.386261000036029
+  },
+  "protocol": "group-disjoint train, development and test splits",
+  "smoke_test": false,
+  "device": "cuda",
+  "contract": {
+    "path": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/slake_paper/contract.yaml",
+    "sha256": "22df72262fdd2c6b29ce2663b36d6f91d9d427bd2c6a08f247fb5850d7e30a49"
+  },
+  "question_shortcut_audit": {
+    "explicit_label_mentions": 29,
+    "questions_with_training_templates": 642,
+    "distinct_evaluated_templates": 169
+  },
+  "out_of_vocabulary_queries": 10,
+  "test_manifest": {
+    "path": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/slake_paper/manifests/dev.csv",
+    "sha256": "e3644dd387de1e7bb333ad5e1ca8dee68820f9c530f27c0e92940bec3fc235ed"
+  },
+  "knowledge_base": "/home/proxpc/Downloads/CountRAG--Constraint-Based_Counterfactual_Validation_for_Reliable_Multimodal_RAG_Medical_QA-main/outputs/studies/slake_paper/kb",
+  "knowledge_base_unique_image_support": {
+    "mri": 63,
+    "abdomen": 85,
+    "t2": 43,
+    "yes": 264,
+    "no": 240,
+    "right": 19,
+    "ct": 87,
+    "chest": 149,
+    "liver, heart, spleen, lung": 2,
+    "liver": 62,
+    "spinal cord": 2,
+    "lung": 116,
+    "lung cancer": 8,
+    "right lung, left": 11,
+    "lung, heart": 11,
+    "none": 11,
+    "left lung, right": 18,
+    "left lung, lower right": 5,
+    "lower right": 4,
+    "lung, liver": 1,
+    "heart": 32,
+    "not seen": 2,
+    "x-ray": 97,
+    "effusion": 3,
+    "right lung, lower left": 2,
+    "noudle": 1,
+    "left lung, upper right": 6,
+    "cardiomegaly, pneumothorax": 1,
+    "center, left lung": 1,
+    "both": 8,
+    "nodule": 9,
+    "atelectasis": 10,
+    "cardiomegal": 1,
+    "center": 20,
+    "pneumonia": 11,
+    "cardiomega": 1,
+    "mass, atelectasis": 1,
+    "both lung": 5,
+    "cardiomegaly": 14,
+    "infiltration": 4,
+    "mass": 6,
+    "cardiomegaly, infiltration, effusion": 1,
+    "atelectasis, effusion": 1,
+    "both lungs": 1,
+    "pneumothorax": 8,
+    "right lung,upper left": 2,
+    "right lung, upper left": 5,
+    "left lung": 21,
+    "liver cancer": 21,
+    "left": 42,
+    "liver, left": 2,
+    "0": 26,
+    "spleen": 24,
+    "top": 5,
+    "liver, top": 1,
+    "transverse plane": 81,
+    "2": 80,
+    "kidney": 6,
+    "left kidney": 6,
+    "right kidney": 3,
+    "1": 22,
+    "left and top": 4,
+    "right lung": 23,
+    "liver and heart": 1,
+    "upper left": 11,
+    "stomach": 8,
+    "oval": 5,
+    "irregular": 6,
+    "intestine": 3,
+    "pulmonary bronchus": 4,
+    "symmetrical to the spine": 1,
+    "symmetrical to the bone marrow": 6,
+    "lower left": 7,
+    "t1": 24,
+    "large bowel": 6,
+    "large bowel and stomach": 1,
+    "4": 2,
+    "heart and liver": 2,
+    "5": 1,
+    "small bowel": 4,
+    "upper left of spleen": 1,
+    "esophagus": 2,
+    "body": 1,
+    "almost the same": 1,
+    "liver cancer, kidney cancer": 1,
+    "liver, kidney": 1,
+    "liver, stomach": 1,
+    "upper right lung": 3,
+    "black": 59,
+    "lower left lung": 15,
+    "pulmonary mass": 6,
+    "coronal plane": 31,
+    "upper left lung": 5,
+    "lower right lung": 9,
+    "pulmonary infiltration": 2,
+    "pulmonary nodule": 4,
+    "pleural effusion": 5,
+    "right chest": 1,
+    "gray": 4,
+    "lower left chest": 1,
+    "brain": 18,
+    "brain edema, brain tumor": 4,
+    "barin": 1,
+    "brian edema": 1,
+    "lower right lobe": 7,
+    "head": 29,
+    "brain edema": 10,
+    "brain edema, brain enhancing tumor": 2,
+    "hyperdense": 3,
+    "upper left lobe": 3,
+    "3": 4,
+    "right lobe": 6,
+    "hypodense": 2,
+    "left lobe": 7,
+    "light grey": 1,
+    "brain edema, brain enhancing tumor, brain non-enhancing tumor": 5,
+    "dark gray": 2,
+    "white": 6,
+    "lower left lobe": 1,
+    "brain edema, brain non-enhancing tumor": 3,
+    "brain tumor, brain edema": 5,
+    "lower middle": 1,
+    "liver, heart, spleen": 1,
+    "liver, heart, lung": 1,
+    "lung, liver, heart": 1
+  },
+  "artifact_sha256": {
+    "lora_adapter": "48e70506b3d7bbfdbe69588cd9f87762ccf703851fec0176f78ec4b7c64e7941",
+    "lora_config": "bb1dbadc74b9c214d8af0a8df5bfa3347657cc54576af74f7c4fb13d78a4ee05",
+    "fusion_checkpoint": "f23a268b64193e68f17f654cb912214aa68e7f95c37dcf22ba0727ae293a9b38",
+    "metadata.json": "dd1d61b0a8bfa3d2e5abcbbf961f4e4ac81d6eac7938b4fd9ae988bdd450a67d",
+    "concept_index.faiss": "ecd73eb428deb9ec9452b996a76a25bd1482e430a32b49d55b39788a1ebbfa52",
+    "image_index.faiss": "dddded0c116b403777d689f669a2266deb69b7c28288eb25bc52cf462d2f5d90",
+    "text_index.faiss": "21dd6e6f704ed98dbd757e925be669f39a236d621e3514abc641581bd50a348c",
+    "image_embeddings.npy": "c0b662904ebaa835cc0074ace1f32ca14620c18c2770cfa485ca1595f643ec4a",
+    "text_embeddings.npy": "760ec1cab0ef3f7291ce661203c6ba8a7b2e7e1802701f32bd130896e04bcc1f"
+  },
+  "exact_image_overlap": {
+    "groups": 0,
+    "training_manifest_queries": 0,
+    "evaluated_queries": 0
+  },
+  "subsets": {
+    "dev": {
+      "queries": 681,
+      "image_groups": 68,
+      "reference_category_counts": {
+        "mri": 19,
+        "abdomen": 15,
+        "t2": 11,
+        "no": 94,
+        "liver": 20,
+        "yes": 133,
+        "none": 2,
+        "right": 7,
+        "2": 22,
+        "ct": 17,
+        "chest": 53,
+        "lung": 35,
+        "lung cancer": 3,
+        "right lung, left": 2,
+        "right lung, lower left": 3,
+        "right lung, upper left": 1,
+        "x-ray": 19,
+        "atelectasis": 6,
+        "left lung, lower right": 2,
+        "left lung, right": 1,
+        "mass": 1,
+        "cardiomegaly": 5,
+        "center": 4,
+        "heart": 16,
+        "nodule": 1,
+        "left": 11,
+        "kidney": 2,
+        "left kidney": 4,
+        "transverse plane": 17,
+        "3": 7,
+        "left lung": 5,
+        "right lung": 7,
+        "t1": 6,
+        "irregular": 3,
+        "liver cancer": 2,
+        "spleen": 1,
+        "gray ball on the left": 2,
+        "0": 5,
+        "large bowel": 2,
+        "symmetrical to the bone marrow": 2,
+        "1": 6,
+        "small bowel": 1,
+        "right kidney": 1,
+        "coronal plane": 14,
+        "both lung": 4,
+        "lower left lung": 4,
+        "pleural effusion": 2,
+        "black": 15,
+        "lower right lung": 6,
+        "gray": 4,
+        "lower right chest": 2,
+        "pulmonary mass": 3,
+        "pneumonia": 2,
+        "both": 1,
+        "head": 15,
+        "top": 2,
+        "temporal lobe, eyes": 1,
+        "brain": 10,
+        "circular": 1,
+        "brain edema, brain tumor": 2,
+        "left lobe": 2,
+        "brain edema": 3,
+        "right lobe": 1,
+        "brain enhancing tumor, brain edema, brain non-enhancing tumor": 1,
+        "upper right lobe": 2,
+        "brain edema, brain enhancing tumor, brain non-enhancing tumor": 3,
+        "hyperdense": 2,
+        "lower right lobe": 1,
+        "upper": 1,
+        "lung, liver, heart": 1
+      },
+      "retrieval": {
+        "adaptive_fusion": {
+          "recall_at_1": 0.2261380323054332,
+          "recall_at_5": 0.355359765051395,
+          "mean_reciprocal_rank": 0.30691083696094135,
+          "correct_top_1": 154,
+          "group_weighted_recall_at_1": 0.23879937858266032,
+          "class_macro_recall_at_1": 0.19192409042546138,
+          "per_category": {
+            "0": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "1": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "2": {
+              "queries": 22,
+              "recall_at_1": 0.0
+            },
+            "3": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "abdomen": {
+              "queries": 15,
+              "recall_at_1": 0.8
+            },
+            "atelectasis": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "black": {
+              "queries": 15,
+              "recall_at_1": 0.9333333333333333
+            },
+            "both": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "both lung": {
+              "queries": 4,
+              "recall_at_1": 0.5
+            },
+            "brain": {
+              "queries": 10,
+              "recall_at_1": 0.6
+            },
+            "brain edema": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "brain edema, brain enhancing tumor, brain non-enhancing tumor": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain tumor": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "brain enhancing tumor, brain edema, brain non-enhancing tumor": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "cardiomegaly": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "center": {
+              "queries": 4,
+              "recall_at_1": 0.25
+            },
+            "chest": {
+              "queries": 53,
+              "recall_at_1": 0.18867924528301888
+            },
+            "circular": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "coronal plane": {
+              "queries": 14,
+              "recall_at_1": 1.0
+            },
+            "ct": {
+              "queries": 17,
+              "recall_at_1": 0.9411764705882353
+            },
+            "gray": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "gray ball on the left": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "head": {
+              "queries": 15,
+              "recall_at_1": 0.6
+            },
+            "heart": {
+              "queries": 16,
+              "recall_at_1": 0.0
+            },
+            "hyperdense": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "irregular": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "kidney": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "large bowel": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left": {
+              "queries": 11,
+              "recall_at_1": 0.0
+            },
+            "left kidney": {
+              "queries": 4,
+              "recall_at_1": 0.25
+            },
+            "left lobe": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left lung": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "left lung, lower right": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left lung, right": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "liver": {
+              "queries": 20,
+              "recall_at_1": 0.35
+            },
+            "liver cancer": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "lower left lung": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "lower right chest": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lower right lobe": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "lower right lung": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "lung": {
+              "queries": 35,
+              "recall_at_1": 0.11428571428571428
+            },
+            "lung cancer": {
+              "queries": 3,
+              "recall_at_1": 1.0
+            },
+            "lung, liver, heart": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "mass": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "mri": {
+              "queries": 19,
+              "recall_at_1": 0.3157894736842105
+            },
+            "no": {
+              "queries": 94,
+              "recall_at_1": 0.05319148936170213
+            },
+            "nodule": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "none": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pleural effusion": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pneumonia": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pulmonary mass": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "right": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "right kidney": {
+              "queries": 1,
+              "recall_at_1": 1.0
+            },
+            "right lobe": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "right lung": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "right lung, left": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "right lung, lower left": {
+              "queries": 3,
+              "recall_at_1": 0.3333333333333333
+            },
+            "right lung, upper left": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "small bowel": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "spleen": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "symmetrical to the bone marrow": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "t1": {
+              "queries": 6,
+              "recall_at_1": 0.3333333333333333
+            },
+            "t2": {
+              "queries": 11,
+              "recall_at_1": 0.5454545454545454
+            },
+            "temporal lobe, eyes": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "top": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "transverse plane": {
+              "queries": 17,
+              "recall_at_1": 0.7647058823529411
+            },
+            "upper": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "upper right lobe": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "x-ray": {
+              "queries": 19,
+              "recall_at_1": 0.8947368421052632
+            },
+            "yes": {
+              "queries": 133,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "image_only": {
+          "recall_at_1": 0.024963289280469897,
+          "recall_at_5": 0.1027900146842878,
+          "mean_reciprocal_rank": 0.09655492276071825,
+          "correct_top_1": 17,
+          "group_weighted_recall_at_1": 0.021745019113440168,
+          "class_macro_recall_at_1": 0.08398317221625491,
+          "per_category": {
+            "0": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "1": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "2": {
+              "queries": 22,
+              "recall_at_1": 0.0
+            },
+            "3": {
+              "queries": 7,
+              "recall_at_1": 0.14285714285714285
+            },
+            "abdomen": {
+              "queries": 15,
+              "recall_at_1": 0.0
+            },
+            "atelectasis": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "black": {
+              "queries": 15,
+              "recall_at_1": 0.06666666666666667
+            },
+            "both": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "both lung": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "brain": {
+              "queries": 10,
+              "recall_at_1": 0.0
+            },
+            "brain edema": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain enhancing tumor, brain non-enhancing tumor": {
+              "queries": 3,
+              "recall_at_1": 0.3333333333333333
+            },
+            "brain edema, brain tumor": {
+              "queries": 2,
+              "recall_at_1": 1.0
+            },
+            "brain enhancing tumor, brain edema, brain non-enhancing tumor": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "cardiomegaly": {
+              "queries": 5,
+              "recall_at_1": 0.2
+            },
+            "center": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "chest": {
+              "queries": 53,
+              "recall_at_1": 0.0
+            },
+            "circular": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "coronal plane": {
+              "queries": 14,
+              "recall_at_1": 0.0
+            },
+            "ct": {
+              "queries": 17,
+              "recall_at_1": 0.0
+            },
+            "gray": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "gray ball on the left": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "head": {
+              "queries": 15,
+              "recall_at_1": 0.0
+            },
+            "heart": {
+              "queries": 16,
+              "recall_at_1": 0.0
+            },
+            "hyperdense": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "irregular": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "kidney": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "large bowel": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left": {
+              "queries": 11,
+              "recall_at_1": 0.0
+            },
+            "left kidney": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "left lobe": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left lung": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "left lung, lower right": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left lung, right": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "liver": {
+              "queries": 20,
+              "recall_at_1": 0.0
+            },
+            "liver cancer": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lower left lung": {
+              "queries": 4,
+              "recall_at_1": 0.25
+            },
+            "lower right chest": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lower right lobe": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "lower right lung": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "lung": {
+              "queries": 35,
+              "recall_at_1": 0.0
+            },
+            "lung cancer": {
+              "queries": 3,
+              "recall_at_1": 1.0
+            },
+            "lung, liver, heart": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "mass": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "mri": {
+              "queries": 19,
+              "recall_at_1": 0.0
+            },
+            "no": {
+              "queries": 94,
+              "recall_at_1": 0.0
+            },
+            "nodule": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "none": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pleural effusion": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pneumonia": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "pulmonary mass": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "right": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "right kidney": {
+              "queries": 1,
+              "recall_at_1": 1.0
+            },
+            "right lobe": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "right lung": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "right lung, left": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "right lung, lower left": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "right lung, upper left": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "small bowel": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "spleen": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "symmetrical to the bone marrow": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "t1": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "t2": {
+              "queries": 11,
+              "recall_at_1": 0.0
+            },
+            "temporal lobe, eyes": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "top": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "transverse plane": {
+              "queries": 17,
+              "recall_at_1": 0.0
+            },
+            "upper": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "upper right lobe": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "x-ray": {
+              "queries": 19,
+              "recall_at_1": 0.05263157894736842
+            },
+            "yes": {
+              "queries": 133,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "text_only": {
+          "recall_at_1": 0.23788546255506607,
+          "recall_at_5": 0.6020558002936858,
+          "mean_reciprocal_rank": 0.414856291851059,
+          "correct_top_1": 162,
+          "group_weighted_recall_at_1": 0.22831872576454623,
+          "class_macro_recall_at_1": 0.10611251667520312,
+          "per_category": {
+            "0": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "1": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "2": {
+              "queries": 22,
+              "recall_at_1": 0.0
+            },
+            "3": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "abdomen": {
+              "queries": 15,
+              "recall_at_1": 0.0
+            },
+            "atelectasis": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "black": {
+              "queries": 15,
+              "recall_at_1": 1.0
+            },
+            "both": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "both lung": {
+              "queries": 4,
+              "recall_at_1": 0.5
+            },
+            "brain": {
+              "queries": 10,
+              "recall_at_1": 0.0
+            },
+            "brain edema": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain enhancing tumor, brain non-enhancing tumor": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain tumor": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "brain enhancing tumor, brain edema, brain non-enhancing tumor": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "cardiomegaly": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "center": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "chest": {
+              "queries": 53,
+              "recall_at_1": 0.0
+            },
+            "circular": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "coronal plane": {
+              "queries": 14,
+              "recall_at_1": 0.7857142857142857
+            },
+            "ct": {
+              "queries": 17,
+              "recall_at_1": 0.9411764705882353
+            },
+            "gray": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "gray ball on the left": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "head": {
+              "queries": 15,
+              "recall_at_1": 0.13333333333333333
+            },
+            "heart": {
+              "queries": 16,
+              "recall_at_1": 0.0
+            },
+            "hyperdense": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "irregular": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "kidney": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "large bowel": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left": {
+              "queries": 11,
+              "recall_at_1": 0.0
+            },
+            "left kidney": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "left lobe": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left lung": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "left lung, lower right": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left lung, right": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "liver": {
+              "queries": 20,
+              "recall_at_1": 0.25
+            },
+            "liver cancer": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lower left lung": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "lower right chest": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lower right lobe": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "lower right lung": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "lung": {
+              "queries": 35,
+              "recall_at_1": 0.5142857142857142
+            },
+            "lung cancer": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "lung, liver, heart": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "mass": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "mri": {
+              "queries": 19,
+              "recall_at_1": 0.15789473684210525
+            },
+            "no": {
+              "queries": 94,
+              "recall_at_1": 0.648936170212766
+            },
+            "nodule": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "none": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pleural effusion": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pneumonia": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pulmonary mass": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "right": {
+              "queries": 7,
+              "recall_at_1": 0.14285714285714285
+            },
+            "right kidney": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "right lobe": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "right lung": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "right lung, left": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "right lung, lower left": {
+              "queries": 3,
+              "recall_at_1": 1.0
+            },
+            "right lung, upper left": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "small bowel": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "spleen": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "symmetrical to the bone marrow": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "t1": {
+              "queries": 6,
+              "recall_at_1": 0.3333333333333333
+            },
+            "t2": {
+              "queries": 11,
+              "recall_at_1": 0.0
+            },
+            "temporal lobe, eyes": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "top": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "transverse plane": {
+              "queries": 17,
+              "recall_at_1": 0.7647058823529411
+            },
+            "upper": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "upper right lobe": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "x-ray": {
+              "queries": 19,
+              "recall_at_1": 0.21052631578947367
+            },
+            "yes": {
+              "queries": 133,
+              "recall_at_1": 0.045112781954887216
+            }
+          }
+        },
+        "mean_modal_scores": {
+          "recall_at_1": 0.23788546255506607,
+          "recall_at_5": 0.4185022026431718,
+          "mean_reciprocal_rank": 0.33843594145568723,
+          "correct_top_1": 162,
+          "group_weighted_recall_at_1": 0.2364673810881241,
+          "class_macro_recall_at_1": 0.18605809565129192,
+          "per_category": {
+            "0": {
+              "queries": 5,
+              "recall_at_1": 0.2
+            },
+            "1": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "2": {
+              "queries": 22,
+              "recall_at_1": 0.0
+            },
+            "3": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "abdomen": {
+              "queries": 15,
+              "recall_at_1": 0.8666666666666667
+            },
+            "atelectasis": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "black": {
+              "queries": 15,
+              "recall_at_1": 1.0
+            },
+            "both": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "both lung": {
+              "queries": 4,
+              "recall_at_1": 0.5
+            },
+            "brain": {
+              "queries": 10,
+              "recall_at_1": 0.6
+            },
+            "brain edema": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "brain edema, brain enhancing tumor, brain non-enhancing tumor": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain tumor": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "brain enhancing tumor, brain edema, brain non-enhancing tumor": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "cardiomegaly": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "center": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "chest": {
+              "queries": 53,
+              "recall_at_1": 0.18867924528301888
+            },
+            "circular": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "coronal plane": {
+              "queries": 14,
+              "recall_at_1": 1.0
+            },
+            "ct": {
+              "queries": 17,
+              "recall_at_1": 1.0
+            },
+            "gray": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "gray ball on the left": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "head": {
+              "queries": 15,
+              "recall_at_1": 0.5333333333333333
+            },
+            "heart": {
+              "queries": 16,
+              "recall_at_1": 0.0
+            },
+            "hyperdense": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "irregular": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "kidney": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "large bowel": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left": {
+              "queries": 11,
+              "recall_at_1": 0.0
+            },
+            "left kidney": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "left lobe": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left lung": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "left lung, lower right": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "left lung, right": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "liver": {
+              "queries": 20,
+              "recall_at_1": 0.4
+            },
+            "liver cancer": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "lower left lung": {
+              "queries": 4,
+              "recall_at_1": 0.0
+            },
+            "lower right chest": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lower right lobe": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "lower right lung": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "lung": {
+              "queries": 35,
+              "recall_at_1": 0.08571428571428572
+            },
+            "lung cancer": {
+              "queries": 3,
+              "recall_at_1": 1.0
+            },
+            "lung, liver, heart": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "mass": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "mri": {
+              "queries": 19,
+              "recall_at_1": 0.3157894736842105
+            },
+            "no": {
+              "queries": 94,
+              "recall_at_1": 0.1276595744680851
+            },
+            "nodule": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "none": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pleural effusion": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pneumonia": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "pulmonary mass": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "right": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "right kidney": {
+              "queries": 1,
+              "recall_at_1": 1.0
+            },
+            "right lobe": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "right lung": {
+              "queries": 7,
+              "recall_at_1": 0.0
+            },
+            "right lung, left": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "right lung, lower left": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "right lung, upper left": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "small bowel": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "spleen": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "symmetrical to the bone marrow": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "t1": {
+              "queries": 6,
+              "recall_at_1": 0.3333333333333333
+            },
+            "t2": {
+              "queries": 11,
+              "recall_at_1": 0.5454545454545454
+            },
+            "temporal lobe, eyes": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "top": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "transverse plane": {
+              "queries": 17,
+              "recall_at_1": 0.7058823529411765
+            },
+            "upper": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "upper right lobe": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "x-ray": {
+              "queries": 19,
+              "recall_at_1": 0.9473684210526315
+            },
+            "yes": {
+              "queries": 133,
+              "recall_at_1": 0.007518796992481203
+            }
+          }
+        }
+      },
+      "rule_gate": {
+        "coverage": 0.023494860499265784,
+        "accepted_risk": 0.75,
+        "accepted_wrong": 12,
+        "accepted_correct": 4,
+        "abstained_wrong": 515,
+        "abstained_correct": 150
+      },
+      "rule_gate_trigger_ablations": {
+        "low_aggregate": {
+          "coverage": 0.023494860499265784,
+          "accepted_risk": 0.75,
+          "accepted_wrong": 12,
+          "accepted_correct": 4,
+          "abstained_wrong": 515,
+          "abstained_correct": 150
+        },
+        "multiple_axis_violations": {
+          "coverage": 0.15565345080763582,
+          "accepted_risk": 0.9245283018867925,
+          "accepted_wrong": 98,
+          "accepted_correct": 8,
+          "abstained_wrong": 429,
+          "abstained_correct": 146
+        },
+        "high_perturbation_sensitivity": {
+          "coverage": 0.11894273127753303,
+          "accepted_risk": 0.5185185185185185,
+          "accepted_wrong": 42,
+          "accepted_correct": 39,
+          "abstained_wrong": 485,
+          "abstained_correct": 115
+        },
+        "moderate_sensitivity_with_axis_violation": {
+          "coverage": 0.18355359765051396,
+          "accepted_risk": 0.56,
+          "accepted_wrong": 70,
+          "accepted_correct": 55,
+          "abstained_wrong": 457,
+          "abstained_correct": 99
+        }
+      },
+      "confidence_baselines": {
+        "max_probability": {
+          "area_under_risk_coverage": 0.6605012460498315,
+          "risk_at_rule_gate_coverage": 0.625,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.744954128440367,
+            "0.9": 0.7536704730831973,
+            "0.95": 0.7635239567233385
+          },
+          "error_detection_average_precision": 0.8731537016267417,
+          "error_detection_auroc": 0.6854900317898421
+        },
+        "probability_margin": {
+          "area_under_risk_coverage": 0.639697965870366,
+          "risk_at_rule_gate_coverage": 0.375,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.7412844036697248,
+            "0.9": 0.7585644371941273,
+            "0.95": 0.7650695517774343
+          },
+          "error_detection_average_precision": 0.8795149757972932,
+          "error_detection_auroc": 0.711895315310875
+        },
+        "negative_entropy": {
+          "area_under_risk_coverage": 0.7429126180834507,
+          "risk_at_rule_gate_coverage": 0.8125,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.7798165137614679,
+            "0.9": 0.7879282218597063,
+            "0.95": 0.7882534775888718
+          },
+          "error_detection_average_precision": 0.7735162968482839,
+          "error_detection_auroc": 0.5434091525173119
+        },
+        "negative_max_perturbation_js": {
+          "area_under_risk_coverage": 0.8873922002871185,
+          "risk_at_rule_gate_coverage": 1.0,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.8183486238532112,
+            "0.9": 0.7944535073409462,
+            "0.95": 0.7851622874806802
+          },
+          "error_detection_average_precision": 0.6721318204433365,
+          "error_detection_auroc": 0.28817861455432614
+        },
+        "constraint_aggregate": {
+          "area_under_risk_coverage": 0.5890130135667648,
+          "risk_at_rule_gate_coverage": 0.1875,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.7174311926605504,
+            "0.9": 0.7487765089722676,
+            "0.95": 0.7619783616692427
+          },
+          "error_detection_average_precision": 0.9365474319683846,
+          "error_detection_auroc": 0.8028783360851672
+        },
+        "random_rejection": {
+          "area_under_risk_coverage": 0.7738619676945685,
+          "risk_at_rule_gate_coverage": 0.7738619676945666,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.7738619676945722,
+            "0.9": 0.7738619676945737,
+            "0.95": 0.7738619676945744
+          },
+          "error_detection_average_precision": 0.7738619676945668,
+          "error_detection_auroc": 0.5
+        }
+      },
+      "perturbations": {
+        "gaussian_0.01": {
+          "mean_js_nats": 0.001127946989322493,
+          "top_category_change_rate": 0.08663729809104258,
+          "correct_to_wrong": 7,
+          "wrong_to_correct": 0,
+          "wrong_to_different_wrong": 52
+        },
+        "gaussian_0.05": {
+          "mean_js_nats": 0.032782127179738337,
+          "top_category_change_rate": 0.4390602055800294,
+          "correct_to_wrong": 48,
+          "wrong_to_correct": 15,
+          "wrong_to_different_wrong": 236
+        },
+        "gaussian_0.1": {
+          "mean_js_nats": 0.10055254000288286,
+          "top_category_change_rate": 0.6725403817914831,
+          "correct_to_wrong": 90,
+          "wrong_to_correct": 14,
+          "wrong_to_different_wrong": 354
+        },
+        "image_only": {
+          "mean_js_nats": 0.09559045592187619,
+          "top_category_change_rate": 0.856093979441997,
+          "correct_to_wrong": 148,
+          "wrong_to_correct": 11,
+          "wrong_to_different_wrong": 424
+        },
+        "replace_image_with_text_prototype_mean": {
+          "mean_js_nats": 0.19111152982560614,
+          "top_category_change_rate": 0.7209985315712188,
+          "correct_to_wrong": 119,
+          "wrong_to_correct": 37,
+          "wrong_to_different_wrong": 335
+        },
+        "replace_text_with_image_prototype_mean": {
+          "mean_js_nats": 0.15297304380745733,
+          "top_category_change_rate": 0.9500734214390602,
+          "correct_to_wrong": 141,
+          "wrong_to_correct": 7,
+          "wrong_to_different_wrong": 499
+        },
+        "text_only": {
+          "mean_js_nats": 0.2623859937153871,
+          "top_category_change_rate": 0.7048458149779736,
+          "correct_to_wrong": 88,
+          "wrong_to_correct": 96,
+          "wrong_to_different_wrong": 296
+        },
+        "zero_image": {
+          "mean_js_nats": 0.17457528667282904,
+          "top_category_change_rate": 0.6372980910425844,
+          "correct_to_wrong": 87,
+          "wrong_to_correct": 44,
+          "wrong_to_different_wrong": 303
+        },
+        "zero_text": {
+          "mean_js_nats": 0.08266630322510618,
+          "top_category_change_rate": 0.8046989720998532,
+          "correct_to_wrong": 140,
+          "wrong_to_correct": 10,
+          "wrong_to_different_wrong": 398
+        }
+      },
+      "paired_group_bootstrap_95_ci": {
+        "replicates": 1000,
+        "adaptive_minus_image_recall_at_1": [
+          0.17334275254881057,
+          0.23066995903287596
+        ],
+        "rule_gate_minus_baseline_risk_at_matched_coverage": {
+          "max_probability": [
+            -0.20000000000000007,
+            0.6
+          ],
+          "probability_margin": [
+            -0.25,
+            0.7223484848484847
+          ],
+          "negative_entropy": [
+            -0.36363636363636365,
+            0.28592436974789903
+          ],
+          "negative_max_perturbation_js": [
+            -0.555952380952381,
+            -0.04761904761904767
+          ],
+          "constraint_aggregate": [
+            0.14285714285714285,
+            0.8
+          ],
+          "random_rejection": [
+            -0.3357045400590268,
+            0.17713059588626737
+          ]
+        }
+      },
+      "evaluation_groups": 66
+    },
+    "abnormality": {
+      "queries": 126,
+      "image_groups": 55,
+      "reference_category_counts": {
+        "no": 34,
+        "none": 2,
+        "yes": 51,
+        "lung cancer": 3,
+        "atelectasis": 6,
+        "mass": 1,
+        "lung": 2,
+        "cardiomegaly": 5,
+        "heart": 3,
+        "nodule": 1,
+        "liver cancer": 2,
+        "pleural effusion": 2,
+        "pulmonary mass": 3,
+        "pneumonia": 2,
+        "brain edema, brain tumor": 2,
+        "brain edema": 3,
+        "brain enhancing tumor, brain edema, brain non-enhancing tumor": 1,
+        "brain edema, brain enhancing tumor, brain non-enhancing tumor": 3
+      },
+      "retrieval": {
+        "adaptive_fusion": {
+          "recall_at_1": 0.047619047619047616,
+          "recall_at_5": 0.16666666666666666,
+          "mean_reciprocal_rank": 0.13098888472482734,
+          "correct_top_1": 6,
+          "group_weighted_recall_at_1": 0.0660377358490566,
+          "class_macro_recall_at_1": 0.12037037037037036,
+          "per_category": {
+            "atelectasis": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "brain edema": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "brain edema, brain enhancing tumor, brain non-enhancing tumor": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain tumor": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "brain enhancing tumor, brain edema, brain non-enhancing tumor": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "cardiomegaly": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "heart": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "liver cancer": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "lung": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lung cancer": {
+              "queries": 3,
+              "recall_at_1": 1.0
+            },
+            "mass": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "no": {
+              "queries": 34,
+              "recall_at_1": 0.0
+            },
+            "nodule": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "none": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pleural effusion": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pneumonia": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pulmonary mass": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "yes": {
+              "queries": 51,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "image_only": {
+          "recall_at_1": 0.07936507936507936,
+          "recall_at_5": 0.1349206349206349,
+          "mean_reciprocal_rank": 0.12805587066624685,
+          "correct_top_1": 10,
+          "group_weighted_recall_at_1": 0.07075471698113207,
+          "class_macro_recall_at_1": 0.20555555555555555,
+          "per_category": {
+            "atelectasis": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "brain edema": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain enhancing tumor, brain non-enhancing tumor": {
+              "queries": 3,
+              "recall_at_1": 0.3333333333333333
+            },
+            "brain edema, brain tumor": {
+              "queries": 2,
+              "recall_at_1": 1.0
+            },
+            "brain enhancing tumor, brain edema, brain non-enhancing tumor": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "cardiomegaly": {
+              "queries": 5,
+              "recall_at_1": 0.2
+            },
+            "heart": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "liver cancer": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lung": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lung cancer": {
+              "queries": 3,
+              "recall_at_1": 1.0
+            },
+            "mass": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "no": {
+              "queries": 34,
+              "recall_at_1": 0.0
+            },
+            "nodule": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "none": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pleural effusion": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pneumonia": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "pulmonary mass": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "yes": {
+              "queries": 51,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "text_only": {
+          "recall_at_1": 0.15079365079365079,
+          "recall_at_5": 0.42857142857142855,
+          "mean_reciprocal_rank": 0.305068604429041,
+          "correct_top_1": 19,
+          "group_weighted_recall_at_1": 0.14056603773584905,
+          "class_macro_recall_at_1": 0.028867102396514164,
+          "per_category": {
+            "atelectasis": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "brain edema": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain enhancing tumor, brain non-enhancing tumor": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain tumor": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "brain enhancing tumor, brain edema, brain non-enhancing tumor": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "cardiomegaly": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "heart": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "liver cancer": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lung": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lung cancer": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "mass": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "no": {
+              "queries": 34,
+              "recall_at_1": 0.4411764705882353
+            },
+            "nodule": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "none": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pleural effusion": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pneumonia": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pulmonary mass": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "yes": {
+              "queries": 51,
+              "recall_at_1": 0.0784313725490196
+            }
+          }
+        },
+        "mean_modal_scores": {
+          "recall_at_1": 0.07142857142857142,
+          "recall_at_5": 0.2222222222222222,
+          "mean_reciprocal_rank": 0.16347516281171856,
+          "correct_top_1": 9,
+          "group_weighted_recall_at_1": 0.08647798742138364,
+          "class_macro_recall_at_1": 0.1514161220043573,
+          "per_category": {
+            "atelectasis": {
+              "queries": 6,
+              "recall_at_1": 0.0
+            },
+            "brain edema": {
+              "queries": 3,
+              "recall_at_1": 0.6666666666666666
+            },
+            "brain edema, brain enhancing tumor, brain non-enhancing tumor": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "brain edema, brain tumor": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "brain enhancing tumor, brain edema, brain non-enhancing tumor": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "cardiomegaly": {
+              "queries": 5,
+              "recall_at_1": 0.0
+            },
+            "heart": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "liver cancer": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "lung": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "lung cancer": {
+              "queries": 3,
+              "recall_at_1": 1.0
+            },
+            "mass": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "no": {
+              "queries": 34,
+              "recall_at_1": 0.058823529411764705
+            },
+            "nodule": {
+              "queries": 1,
+              "recall_at_1": 0.0
+            },
+            "none": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pleural effusion": {
+              "queries": 2,
+              "recall_at_1": 0.0
+            },
+            "pneumonia": {
+              "queries": 2,
+              "recall_at_1": 0.5
+            },
+            "pulmonary mass": {
+              "queries": 3,
+              "recall_at_1": 0.0
+            },
+            "yes": {
+              "queries": 51,
+              "recall_at_1": 0.0
+            }
+          }
+        }
+      },
+      "rule_gate": {
+        "coverage": 0.007936507936507936,
+        "accepted_risk": 1.0,
+        "accepted_wrong": 1,
+        "accepted_correct": 0,
+        "abstained_wrong": 119,
+        "abstained_correct": 6
+      },
+      "rule_gate_trigger_ablations": {
+        "low_aggregate": {
+          "coverage": 0.007936507936507936,
+          "accepted_risk": 1.0,
+          "accepted_wrong": 1,
+          "accepted_correct": 0,
+          "abstained_wrong": 119,
+          "abstained_correct": 6
+        },
+        "multiple_axis_violations": {
+          "coverage": 0.23809523809523808,
+          "accepted_risk": 1.0,
+          "accepted_wrong": 30,
+          "accepted_correct": 0,
+          "abstained_wrong": 90,
+          "abstained_correct": 6
+        },
+        "high_perturbation_sensitivity": {
+          "coverage": 0.03968253968253968,
+          "accepted_risk": 0.6,
+          "accepted_wrong": 3,
+          "accepted_correct": 2,
+          "abstained_wrong": 117,
+          "abstained_correct": 4
+        },
+        "moderate_sensitivity_with_axis_violation": {
+          "coverage": 0.14285714285714285,
+          "accepted_risk": 0.9444444444444444,
+          "accepted_wrong": 17,
+          "accepted_correct": 1,
+          "abstained_wrong": 103,
+          "abstained_correct": 5
+        }
+      },
+      "confidence_baselines": {
+        "max_probability": {
+          "area_under_risk_coverage": 0.8917811877671106,
+          "risk_at_rule_gate_coverage": 1.0,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.9405940594059405,
+            "0.9": 0.9469026548672567,
+            "0.95": 0.95
+          },
+          "error_detection_average_precision": 0.9798156614024567,
+          "error_detection_auroc": 0.7291666666666666
+        },
+        "probability_margin": {
+          "area_under_risk_coverage": 0.9019334695787318,
+          "risk_at_rule_gate_coverage": 1.0,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.9405940594059405,
+            "0.9": 0.9469026548672567,
+            "0.95": 0.95
+          },
+          "error_detection_average_precision": 0.9802086477912447,
+          "error_detection_auroc": 0.7208333333333332
+        },
+        "negative_entropy": {
+          "area_under_risk_coverage": 0.9200844700595602,
+          "risk_at_rule_gate_coverage": 1.0,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.9504950495049505,
+            "0.9": 0.9469026548672567,
+            "0.95": 0.95
+          },
+          "error_detection_average_precision": 0.9799593976709174,
+          "error_detection_auroc": 0.7374999999999999
+        },
+        "negative_max_perturbation_js": {
+          "area_under_risk_coverage": 0.9952346044384238,
+          "risk_at_rule_gate_coverage": 1.0,
+          "risk_at_fixed_coverage": {
+            "0.8": 1.0,
+            "0.9": 0.9823008849557522,
+            "0.95": 0.9666666666666667
+          },
+          "error_detection_average_precision": 0.8836781133400684,
+          "error_detection_auroc": 0.06944444444444445
+        },
+        "constraint_aggregate": {
+          "area_under_risk_coverage": 0.8651587584227274,
+          "risk_at_rule_gate_coverage": 0.0,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.9405940594059405,
+            "0.9": 0.9469026548672567,
+            "0.95": 0.95
+          },
+          "error_detection_average_precision": 0.9904406821805016,
+          "error_detection_auroc": 0.8444444444444444
+        },
+        "random_rejection": {
+          "area_under_risk_coverage": 0.9523809523809512,
+          "risk_at_rule_gate_coverage": 0.9523809523809523,
+          "risk_at_fixed_coverage": {
+            "0.8": 0.9523809523809501,
+            "0.9": 0.95238095238095,
+            "0.95": 0.95238095238095
+          },
+          "error_detection_average_precision": 0.9523809523809523,
+          "error_detection_auroc": 0.5
+        }
+      },
+      "perturbations": {
+        "gaussian_0.01": {
+          "mean_js_nats": 0.0009625142500386907,
+          "top_category_change_rate": 0.05555555555555555,
+          "correct_to_wrong": 0,
+          "wrong_to_correct": 0,
+          "wrong_to_different_wrong": 7
+        },
+        "gaussian_0.05": {
+          "mean_js_nats": 0.028653242380120823,
+          "top_category_change_rate": 0.47619047619047616,
+          "correct_to_wrong": 1,
+          "wrong_to_correct": 5,
+          "wrong_to_different_wrong": 54
+        },
+        "gaussian_0.1": {
+          "mean_js_nats": 0.09404790554089,
+          "top_category_change_rate": 0.7777777777777778,
+          "correct_to_wrong": 6,
+          "wrong_to_correct": 2,
+          "wrong_to_different_wrong": 90
+        },
+        "image_only": {
+          "mean_js_nats": 0.0939871271926553,
+          "top_category_change_rate": 0.8174603174603174,
+          "correct_to_wrong": 3,
+          "wrong_to_correct": 7,
+          "wrong_to_different_wrong": 93
+        },
+        "replace_image_with_text_prototype_mean": {
+          "mean_js_nats": 0.1386037793722154,
+          "top_category_change_rate": 0.6904761904761905,
+          "correct_to_wrong": 5,
+          "wrong_to_correct": 7,
+          "wrong_to_different_wrong": 75
+        },
+        "replace_text_with_image_prototype_mean": {
+          "mean_js_nats": 0.1397499659470881,
+          "top_category_change_rate": 0.9523809523809523,
+          "correct_to_wrong": 5,
+          "wrong_to_correct": 1,
+          "wrong_to_different_wrong": 114
+        },
+        "text_only": {
+          "mean_js_nats": 0.20540918721114454,
+          "top_category_change_rate": 0.6825396825396826,
+          "correct_to_wrong": 6,
+          "wrong_to_correct": 19,
+          "wrong_to_different_wrong": 61
+        },
+        "zero_image": {
+          "mean_js_nats": 0.12873433134089807,
+          "top_category_change_rate": 0.6904761904761905,
+          "correct_to_wrong": 6,
+          "wrong_to_correct": 14,
+          "wrong_to_different_wrong": 67
+        },
+        "zero_text": {
+          "mean_js_nats": 0.07967467733473951,
+          "top_category_change_rate": 0.7857142857142857,
+          "correct_to_wrong": 3,
+          "wrong_to_correct": 4,
+          "wrong_to_different_wrong": 92
+        }
+      },
+      "paired_group_bootstrap_95_ci": {
+        "replicates": 1000,
+        "adaptive_minus_image_recall_at_1": [
+          -0.08477555614406779,
+          0.02290963962364636
+        ],
+        "rule_gate_minus_baseline_risk_at_matched_coverage": {
+          "max_probability": [
+            0.0,
+            1.0
+          ],
+          "probability_margin": [
+            0.0,
+            1.0
+          ],
+          "negative_entropy": [
+            0.0,
+            0.0
+          ],
+          "negative_max_perturbation_js": [
+            0.0,
+            0.0
+          ],
+          "constraint_aggregate": [
+            0.0,
+            1.0
+          ],
+          "random_rejection": [
+            0.014820342730790508,
+            0.08333333333333337
+          ]
+        }
+      },
+      "evaluation_groups": 53
+    }
+  },
+  "study": {
+    "dataset": "slake",
+    "protocol": "group-disjoint train, development and test splits",
+    "source_model_contract": null,
+    "reviewed_duplicate_pairs_sha256": "3e62bc0b7230721c55bbe84530d10daa93abb54bb8df2f8ce401c350791345b8",
+    "near_duplicate_detection": true,
+    "split_seed": 42,
+    "manifests_sha256": {
+      "train": "23e8a2c29cde1b35c24d58e7da372024af0b645c979339eeb4d30b859fa5eb9a",
+      "dev": "e3644dd387de1e7bb333ad5e1ca8dee68820f9c530f27c0e92940bec3fc235ed",
+      "test": "a26f5735973e736cc1402a063ab4808f1a604ccabb44fc64b5fd26343434951a"
+    }
+  },
+  "evaluated_split": "dev"
+}
