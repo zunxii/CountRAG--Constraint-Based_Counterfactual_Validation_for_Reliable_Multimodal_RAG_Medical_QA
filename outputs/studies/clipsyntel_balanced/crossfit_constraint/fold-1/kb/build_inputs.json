@@ -1,0 +1,8 @@
+{
+  "train_manifest_sha256": "357147fe5da3764a6439a77b8f3b740abfbe1929e7771f4e7ded52871bab87bd",
+  "model_sha256": {
+    "lora_adapter": "3f740e8f13b6fd1074e270c1cedf9278fb3b74e1f677193e701df1eccd47c160",
+    "lora_config": "265919059c3eacc41d646f673c3a83f339d8a8b560e07d1f021d26d232aeebce",
+    "fusion_checkpoint": "b3c797a3623ff8574458fde7ea268fdc174dc7c2e11ad6ab8eea237f9743f74f"
+  }
+}

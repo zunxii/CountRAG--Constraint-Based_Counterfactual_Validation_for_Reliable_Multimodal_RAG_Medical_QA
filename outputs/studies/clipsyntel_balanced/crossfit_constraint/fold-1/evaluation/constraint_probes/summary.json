@@ -1,0 +1,17 @@
+{
+  "contract_sha256": "11a756345c4c4e3ffe56acbe4b2f5b68118622b7fa181165c2f7e163a8314764",
+  "heldout_manifest_sha256": "f3588f3366933bea31be015792e4efe74844d943b708f5a3d93f8abf3a048877",
+  "artifact_sha256": {
+    "lora_adapter": "3f740e8f13b6fd1074e270c1cedf9278fb3b74e1f677193e701df1eccd47c160",
+    "lora_config": "265919059c3eacc41d646f673c3a83f339d8a8b560e07d1f021d26d232aeebce",
+    "fusion_checkpoint": "b3c797a3623ff8574458fde7ea268fdc174dc7c2e11ad6ab8eea237f9743f74f",
+    "metadata.json": "49374c3b96af5c795220a31cd77848b93c863b71e0056702adac88404d1be225",
+    "concept_index.faiss": "3ce5867b73d51317c88b3186386dd11534cf01b42cee0e2829e7aa8cb79074ae",
+    "image_index.faiss": "6e926a318b82b76c894983d691145aa5f5dbd4c719dc13cc8228151aaed35d85",
+    "text_index.faiss": "f509196d2a1616431981d00f386469d3e3a666db547f1afe8b3a6d2fab0e71eb",
+    "image_embeddings.npy": "217c49538f6c44eacd39d053dcedde388d15cb62940bb8554f83b625b4e1a770",
+    "text_embeddings.npy": "e436eee773f12d616a186a9ad0d882e56ef80d3582c21c13b968bdd3758e1e05"
+  },
+  "queries": 886,
+  "image_groups": 43
+}

@@ -3,13 +3,15 @@
 import argparse
 import csv
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
+from random import Random
 import subprocess
 import sys
 from uuid import uuid4
 
 import yaml
-from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 
 from configs.eval_contract import load_eval_contract
 from core.kb.image_loader import content_hash
@@ -40,6 +42,35 @@ def make_folds(rows, seed, require_full_label_space=True):
         if len(folds) == 5:
             return folds
     raise ValueError("Cannot construct five folds with training coverage for every category")
+
+
+def make_image_stratified_folds(rows, seed):
+    labels = defaultdict(set)
+    for row in rows:
+        labels[row["group_id"]].add(row["category"])
+    if any(len(categories) != 1 for categories in labels.values()):
+        raise ValueError("Image-group stratification requires one category per group")
+    groups = sorted(labels)
+    categories = [next(iter(labels[group])) for group in groups]
+    if any(count < 5 for count in Counter(categories).values()):
+        raise ValueError("Five stratified folds need at least five groups per category")
+    folds = []
+    for number, (fit_indices, held_indices) in enumerate(
+            StratifiedKFold(5, shuffle=True, random_state=seed).split(groups, categories)):
+        by_category = defaultdict(list)
+        for index in fit_indices:
+            by_category[categories[index]].append(groups[index])
+        rng = Random(seed + number)
+        validation = {group for choices in by_category.values()
+                      for group in rng.sample(choices, max(1, round(len(choices) / 5)))}
+        heldout = {groups[index] for index in held_indices}
+        fold = {"train": [], "dev": [], "test": []}
+        for row in rows:
+            group = row["group_id"]
+            split = "test" if group in heldout else "dev" if group in validation else "train"
+            fold[split].append(row)
+        folds.append(fold)
+    return folds
 
 
 def fold_contract(source, folder, splits, paired_folder=None):
@@ -83,8 +114,14 @@ def main():
     parser.add_argument("--batch-size", type=int, required=True)
     parser.add_argument("--lora-epochs", type=int, required=True)
     parser.add_argument("--masked-retriever", action="store_true")
+    parser.add_argument("--group-stratified", action="store_true",
+                        help="Stratify by category on unique image groups")
+    parser.add_argument("--candidate-probes", action="store_true",
+                        help="Save full candidate probe scores from the concept retriever")
     parser.add_argument("--fusion-epochs", type=int, required=True)
     args = parser.parse_args()
+    if args.masked_retriever and args.candidate_probes:
+        parser.error("Candidate probe export uses the concept retriever")
     source = args.contract.resolve()
     root = args.output.resolve()
     contract = load_eval_contract(source)
@@ -93,8 +130,10 @@ def main():
     if content_hash(train_manifest) != study["manifests_sha256"]["train"]:
         raise ValueError("Training manifest changed")
     with train_manifest.open(newline="", encoding="utf-8") as stream:
-        splits = make_folds(list(csv.DictReader(stream)), study.get("split_seed", contract["environment"]["seed"]),
-                            require_full_label_space=study["dataset"] != "slake")
+        rows = list(csv.DictReader(stream))
+    split_seed = study.get("split_seed", contract["environment"]["seed"])
+    splits = (make_image_stratified_folds(rows, split_seed) if args.group_stratified else
+              make_folds(rows, split_seed, require_full_label_space=study["dataset"] != "slake"))
     root.mkdir(parents=True, exist_ok=True)
     identity = {
         "contract_sha256": content_hash(source),
@@ -102,6 +141,10 @@ def main():
     }
     if args.masked_retriever:
         identity["masked_retriever"] = True
+    if args.group_stratified:
+        identity["group_stratified"] = True
+    if args.candidate_probes:
+        identity["candidate_probes"] = True
     settings = root / "settings.json"
     if settings.exists():
         if json.loads(settings.read_text()) != identity:
@@ -118,14 +161,16 @@ def main():
             raise ValueError("The paired cross-fit used different settings")
     predictions = {}
     for number, fold in enumerate(splits):
+        print(f"Cross-fit fold {number + 1}/{len(splits)}", flush=True)
         folder = root / f"fold-{number}"
         if not (folder / "contract.yaml").exists():
             fold_contract(source, folder, fold, (paired_root / folder.name) if reuse_paired else None)
         adapter = Path(load_eval_contract(folder / "contract.yaml")["paths"]["models"]["lora_dir"])
         if adapter == folder / "models/lora":
             quarantine_incomplete(adapter, ("adapter_model.safetensors", "training_history.json"))
-        output = folder / "evaluation/test"
-        quarantine_incomplete(output, ("summary.json", "predictions.jsonl", "calibration.json"))
+        output = folder / "evaluation" / ("constraint_probes" if args.candidate_probes else "test")
+        required = ("summary.json", "predictions.jsonl")
+        quarantine_incomplete(output, required if args.candidate_probes else (*required, "calibration.json"))
         if args.masked_retriever:
             fold_path = folder / "contract.yaml"
             base_arguments = [sys.executable, "-m", "scripts.evaluation.current_model",
@@ -143,8 +188,9 @@ def main():
                 "lora": adapter / "adapter_model.safetensors",
                 "fusion": folder / "models/fusion/fusion.pt",
                 "kb": folder / "kb/build_inputs.json",
-                "eval": output / "summary.json",
             }
+            if not args.candidate_probes:
+                artifacts["eval"] = output / "summary.json"
         stages = [stage for stage, path in artifacts.items() if not path.is_file()]
         if stages:
             subprocess.run(
@@ -156,6 +202,10 @@ def main():
             )
         if args.masked_retriever and not (output / "summary.json").exists():
             subprocess.run(base_arguments, check=True)
+        if args.candidate_probes and not (output / "summary.json").exists():
+            subprocess.run([sys.executable, "-m", "scripts.evaluation.cache_candidate_probes",
+                            "--contract", str(folder / "contract.yaml"), "--device", args.device,
+                            "--batch-size", str(args.batch_size), "--output", str(output)], check=True)
         path = output / "predictions.jsonl"
         predictions[str(path.relative_to(root))] = content_hash(path)
     (root / "complete.json").write_text(json.dumps({**identity, "predictions_sha256": predictions}, indent=2) + "\n")

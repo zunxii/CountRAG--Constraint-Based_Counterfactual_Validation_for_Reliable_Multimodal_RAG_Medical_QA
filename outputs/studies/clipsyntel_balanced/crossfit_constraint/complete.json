@@ -1,0 +1,15 @@
+{
+  "contract_sha256": "21a56b96a92e0669cabe67c9e6aa5770451dc801b3f61bee3b043242e24b8871",
+  "lora_epochs": 15,
+  "fusion_epochs": 10,
+  "batch_size": 16,
+  "group_stratified": true,
+  "candidate_probes": true,
+  "predictions_sha256": {
+    "fold-0/evaluation/constraint_probes/predictions.jsonl": "09a33bc8cebeb3bd8ce9af9c731adca2ea0571ce235fae3ff71e08fbdfe39137",
+    "fold-1/evaluation/constraint_probes/predictions.jsonl": "f08a81dcb199d02aa96bf74d9f7a19a0b822fa2c3912c1cb25cfe0a0558c2542",
+    "fold-2/evaluation/constraint_probes/predictions.jsonl": "f85547abc47f0ee214be683c51ebaa6dcd7f48f0d296bdc312dcdd533b94e466",
+    "fold-3/evaluation/constraint_probes/predictions.jsonl": "ee2f9a3300a6d2ee30935ccef3d1d80410a7ac0a4dc196b20ed31996ae9cb2d5",
+    "fold-4/evaluation/constraint_probes/predictions.jsonl": "9982374ca41384f4ccae7f112af07b7eb07df222c6843e0d910227818285699c"
+  }
+}
