@@ -1,0 +1,19 @@
+category,queries,image_groups,raw_wrong,group_weighted_R@1,group_weighted_R@5
+cyanosis,3,2,2,0.5,1.0
+dry scalp,8,3,0,1.0,1.0
+edema,25,3,3,0.6296296296296298,1.0
+eye inflamation,3,2,3,0.0,1.0
+eye redness,19,4,7,0.5048076923076923,1.0
+foot swelling,28,4,3,0.9222222222222222,1.0
+hand lump,35,4,0,1.0,1.0
+itichy eyelid,3,2,1,0.5,1.0
+knee swelling,25,4,2,0.94375,1.0
+lip swelling,34,4,1,0.9886363636363635,1.0
+mouth ulcers,38,5,0,1.0,1.0
+neck swelling,57,6,0,1.0,1.0
+skin dryness,12,2,12,0.0,0.8636363636363635
+skin growth,15,5,2,0.9600000000000002,1.0
+skin irritation,12,3,7,0.35,1.0
+skin rash,168,10,7,0.8589743589743589,1.0
+swollen eye,31,4,0,1.0,1.0
+swollen tonsils,29,3,0,1.0,1.0

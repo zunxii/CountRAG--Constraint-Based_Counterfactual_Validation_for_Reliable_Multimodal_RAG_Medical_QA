@@ -1,0 +1,40 @@
+Replayed the original CPU gate script using the saved cross-fit and evaluation inputs. Printed metrics match the original run.
+Selected epochs: conf_nn=80, combined_nn=80
+
+=== TEST DISCRIMINATION ===
+probability_margin   | AUROC=0.8813 | AP=0.5693 | TPR@20%=0.8423 | TPR@30%=0.8785
+conf_nn_80           | AUROC=0.8597 | AP=0.5128 | TPR@20%=0.8030 | TPR@30%=0.8743
+conf_nn_dev          | AUROC=0.8597 | AP=0.5128 | TPR@20%=0.8030 | TPR@30%=0.8743
+combined_nn_80       | AUROC=0.8639 | AP=0.4983 | TPR@20%=0.8230 | TPR@30%=0.8785
+combined_nn_dev      | AUROC=0.8639 | AP=0.4983 | TPR@20%=0.8230 | TPR@30%=0.8785
+combined_lr          | AUROC=0.8907 | AP=0.5705 | TPR@20%=0.8455 | TPR@30%=0.8932
+
+=== MATCHED BOOTSTRAP VS probability_margin (2000 draws) ===
+Budget 0.2 (baseline=0.8423):
+  conf_nn_80          : rate=0.8030, gain=-0.0393, CI95=[-0.2961, +0.0185]
+  conf_nn_dev         : rate=0.8030, gain=-0.0393, CI95=[-0.2961, +0.0185]
+  combined_nn_80      : rate=0.8230, gain=-0.0193, CI95=[-0.2129, +0.0652]
+  combined_nn_dev     : rate=0.8230, gain=-0.0193, CI95=[-0.2129, +0.0652]
+  combined_lr         : rate=0.8455, gain=+0.0032, CI95=[-0.0631, +0.1608]
+Budget 0.3 (baseline=0.8785):
+  conf_nn_80          : rate=0.8743, gain=-0.0042, CI95=[-0.0713, +0.0525]
+  conf_nn_dev         : rate=0.8743, gain=-0.0042, CI95=[-0.0713, +0.0525]
+  combined_nn_80      : rate=0.8785, gain=+0.0000, CI95=[-0.0822, +0.0590]
+  combined_nn_dev     : rate=0.8785, gain=+0.0000, CI95=[-0.0822, +0.0590]
+  combined_lr         : rate=0.8932, gain=+0.0147, CI95=[-0.0415, +0.1300]
+
+=== FROZEN DEV CUTOFFS ===
+Budget 0.2:
+  probability_margin  : wrong_flag=0.8354 (40/50), right_flag=0.1752 (59/495), cal_fpr=0.1843
+  conf_nn_80          : wrong_flag=0.8030 (37/50), right_flag=0.2349 (79/495), cal_fpr=0.1793
+  conf_nn_dev         : wrong_flag=0.8030 (37/50), right_flag=0.2349 (79/495), cal_fpr=0.1793
+  combined_nn_80      : wrong_flag=0.6948 (33/50), right_flag=0.1453 (44/495), cal_fpr=0.1616
+  combined_nn_dev     : wrong_flag=0.6948 (33/50), right_flag=0.1453 (44/495), cal_fpr=0.1616
+  combined_lr         : wrong_flag=0.8317 (38/50), right_flag=0.1359 (50/495), cal_fpr=0.1989
+Budget 0.3:
+  probability_margin  : wrong_flag=0.8785 (44/50), right_flag=0.2825 (106/495), cal_fpr=0.2410
+  conf_nn_80          : wrong_flag=0.8743 (43/50), right_flag=0.3089 (119/495), cal_fpr=0.2969
+  conf_nn_dev         : wrong_flag=0.8743 (43/50), right_flag=0.3089 (119/495), cal_fpr=0.2969
+  combined_nn_80      : wrong_flag=0.8785 (44/50), right_flag=0.2905 (111/495), cal_fpr=0.2910
+  combined_nn_dev     : wrong_flag=0.8785 (44/50), right_flag=0.2905 (111/495), cal_fpr=0.2910
+  combined_lr         : wrong_flag=0.8455 (40/50), right_flag=0.2405 (89/495), cal_fpr=0.2561

@@ -53,7 +53,7 @@ def full_rank_metrics(ranking, target):
     }
 
 
-def evaluate_retrieval(stack, train, rows, train_path, batch_size, outputs, ranking_path, lora_queries):
+def evaluate_retrieval(stack, train, rows, train_path, batch_size, outputs, ranking_path, lora_queries, *, full_suite=False):
     corpus = instance_rows(train, train_path)
     concept_members = defaultdict(dict)
     concept_text = {}
@@ -70,10 +70,15 @@ def evaluate_retrieval(stack, train, rows, train_path, batch_size, outputs, rank
             order = np.argsort(-scores, kind="stable")
             ranking = label_array[order].tolist()
             result = full_rank_metrics(ranking, row["diagnosis_label"])
+            distinct = list(dict.fromkeys(ranking)) if full_suite else []
+            if full_suite:
+                distinct_result = full_rank_metrics(distinct, row["diagnosis_label"])
+                result.update({f"distinct_{key}": distinct_result[key] for key in ("R@1", "R@5", "R@10", "MRR")})
             metrics.append(result)
             ranking_path.write(json.dumps({
                 "configuration": name, "query_id": row["query_id"], "group": row["group_id"],
                 "reference_category": row["diagnosis_label"], "top10": ranking[:10], "metrics": result,
+                **({"distinct_top10": distinct[:10]} if full_suite else {}),
             }) + "\n")
         return {
             "query_weighted": {k: float(np.mean([m[k] for m in metrics])) for k in metrics[0]},
@@ -120,4 +125,24 @@ def evaluate_retrieval(stack, train, rows, train_path, batch_size, outputs, rank
     adaptive = [[output["scores"]["fused"][label] for label in stack.labels] for output in outputs]
     key = "concept_lora_adaptive_fusion"
     measurements[key] = summarize(np.asarray(adaptive), stack.labels, key)
+    if full_suite:
+        from pathlib import Path
+        from scripts.evaluation.flat_evidence_resampling import flat_evidence
+
+        flat, _, _, training_groups, _ = flat_evidence(stack)
+        if training_groups & {row["group_id"] for row in rows}:
+            raise ValueError("Flat KB overlaps the test groups")
+        metadata = json.loads((Path(stack.paths["kb_flat_dir"]) / "metadata.json").read_text())
+        flat_labels = [entry["diagnosis_label"] for entry in metadata]
+        images, texts = lora_queries
+        fused = []
+        with torch.inference_mode():
+            for start in range(0, len(rows), batch_size):
+                batch = rows[start:start + batch_size]
+                image = torch.stack([images[row["image_hash"]] for row in batch]).to(stack.device)
+                text = torch.stack([texts[row["question"]] for row in batch]).to(stack.device)
+                fused.append(stack.fusion(image, text).cpu().numpy())
+        measurements["instance_lora_adaptive_fusion"] = summarize(
+            np.concatenate(fused) @ flat.T, flat_labels, "instance_lora_adaptive_fusion"
+        )
     return measurements
